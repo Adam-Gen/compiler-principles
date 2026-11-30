@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>编译原理</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Quiet Apple Light Top Navigation (52px) -->
+  <header class="top-nav" role="banner">
+    <div class="top-nav__inner">
+      <div class="top-nav__left">
+        <button class="brand" id="brandBtn" type="button" aria-label="返回知识学习">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>编译原理</span>
+        </button>
+
+        <nav class="top-nav__links" aria-label="主导航">
+          <button class="nav-tab is-active" data-view="knowledge" type="button">知识学习</button>
+          <button class="nav-tab" data-view="practice" type="button">巩固练习</button>
+          <button class="nav-tab" data-view="exams" type="button">真题模拟</button>
+          <button class="nav-tab" data-view="notebook" type="button">错题与收藏</button>
+        </nav>
+      </div>
+
+      <div class="top-nav__right">
+        <button class="nav-search-btn" id="openSearchBtn" type="button" title="搜索 (Ctrl+K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>搜索</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contextual Sub-Bar (shown only in active practice/exam/filter views) -->
+  <div class="sub-bar is-hidden" id="subNav">
+    <div class="sub-bar__inner" id="subNavInner"></div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main id="appRoot" class="app-root" role="main"></main>
+
+  <!-- Global Search Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="searchModal" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="搜索考点与题目">
+      <div class="search-modal__header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="globalSearchInput" type="search" placeholder="搜索 74 个考点或 343 道题目" autocomplete="off" />
+        <button class="icon-btn" id="closeSearchBtn" type="button" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="search-modal__body" id="globalSearchResults"></div>
+    </div>
+  </div>
+
+  <!-- Knowledge Point Quick-Read Drawer -->
+  <div class="drawer-backdrop" id="kpDrawer" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="考点速查">
+      <div class="drawer-panel__header">
+        <div>
+          <div class="drawer-panel__meta" id="kpDrawerEyebrow">关联考点</div>
+          <h3 class="drawer-panel__title" id="kpDrawerTitle"></h3>
+        </div>
+        <button class="icon-btn" id="closeKpDrawerBtn" type="button" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-panel__body" id="kpDrawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Question Navigator Drawer -->
+  <div class="drawer-backdrop" id="sheetDrawer" hidden>
+    <aside class="drawer-panel drawer-panel--narrow" role="dialog" aria-modal="true" aria-label="题目导航">
+      <div class="drawer-panel__header">
+        <div>
+          <div class="drawer-panel__meta">题目导航</div>
+          <h3 class="drawer-panel__title" id="sheetDrawerTitle"></h3>
+        </div>
+        <button class="icon-btn" id="closeSheetDrawerBtn" type="button" aria-label="关闭">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="drawer-panel__body" id="sheetDrawerBody"></div>
+    </aside>
+  </div>
+
+  <!-- Image Lightbox -->
+  <div class="lightbox-backdrop" id="lightboxModal" hidden>
+    <button class="lightbox__close" id="closeLightboxBtn" type="button" aria-label="关闭预览">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+    <figure class="lightbox__figure">
+      <img id="lightboxImg" src="" alt="原图预览" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/bundle.js"></script>
+  <script src="markdown.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
