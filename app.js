@@ -1032,7 +1032,7 @@
             <span class="mode-card__count">${DATA.stats.questionsByType['计算与构造题'] || 0} 题</span>
           </button>
           <button class="mode-card" id="modeStudyBtn" type="button">
-            <h3 class="mode-card__title">背题浏览</h3>
+            <h3 class="mode-card__title">解析浏览</h3>
             <p class="mode-card__desc">直接展开标准答案与解析，方便快速核对思路</p>
             <span class="mode-card__count">${QUESTIONS.length} 题</span>
           </button>
@@ -1102,7 +1102,7 @@
     document.getElementById('modeUnansBtn').onclick = () => startPracticeSession('未做题目', 'unanswered', unansweredIds);
     document.getElementById('modeWrongBtn').onclick = () => startPracticeSession('错题重练', 'wrong', store.wrongIds.filter((id) => QUESTION_MAP.has(id)));
     document.getElementById('modeBigBtn').onclick = () => startPracticeSession('计算与构造题', 'type', QUESTIONS.filter((q) => q.type === '计算与构造题').map((q) => q.id));
-    document.getElementById('modeStudyBtn').onclick = () => startPracticeSession('背题浏览', 'study', QUESTIONS.map((q) => q.id), true);
+    document.getElementById('modeStudyBtn').onclick = () => startPracticeSession('解析浏览', 'study', QUESTIONS.map((q) => q.id), true);
 
     document.getElementById('cbAllChBtn').onclick = () => { cb.chapters = CHAPTERS.map((c) => c.id); renderPracticeLauncher(); };
     document.getElementById('cbNoneChBtn').onclick = () => { cb.chapters = []; renderPracticeLauncher(); };
@@ -1153,7 +1153,7 @@
         ${isQuiz ? `<button class="btn btn--primary btn--sm" id="openFullPracticeBtn" type="button">进入全屏专练</button>` : `
         <div class="segmented">
           <button class="segmented__item ${!p.studyMode ? 'is-active' : ''}" id="modePracticeSeg" type="button">作答</button>
-          <button class="segmented__item ${p.studyMode ? 'is-active' : ''}" id="modeStudySeg" type="button">背题</button>
+          <button class="segmented__item ${p.studyMode ? 'is-active' : ''}" id="modeStudySeg" type="button">解析</button>
         </div>`}
         <button class="btn btn--secondary btn--sm" id="openSheetBtn" type="button">题号导航</button>
       </div>
