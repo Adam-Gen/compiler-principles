@@ -112,7 +112,6 @@
     knowledgeChapterId: store.lastChapterId,
     knowledgeFilter: 'all',
     stepWalkthrough: {},  // { [kpId]: visibleCount | null }
-    inlineQuiz: {},       // { [kpId]: { open, qIdx, selected, submitted, isCorrect } }
     openNotes: {},        // { [kpId]: boolean }
 
     practice: null,
@@ -263,7 +262,7 @@
   function render() {
     if (ui.view === 'home') renderHome();
     else if (ui.view === 'knowledge') renderKnowledge();
-    else if (ui.view === 'practice') renderPractice();
+    else if (ui.view === 'practice' || ui.view === 'quiz') renderPractice();
     else if (ui.view === 'exams') renderExams();
     else if (ui.view === 'notebook') renderNotebook();
   }
@@ -716,10 +715,11 @@
       appRoot.querySelector(`[data-select-ch="${e.target.value}"]`).click();
     };
     const resumeBtn = document.getElementById('sidebarResumeBtn');
-    if (resumeBtn) resumeBtn.onclick = () => resumeLastPractice();
+    if (resumeBtn) resumeBtn.onclick = () => resumeLastPractice(resumeBtn);
 
-    document.getElementById('drillChapterBtn').onclick = () => {
-      startPracticeSession(ch.title + ' 巩固练习', 'chapter', chQs.map((q) => q.id));
+    const drillChapterBtn = document.getElementById('drillChapterBtn');
+    drillChapterBtn.onclick = () => {
+      startPracticeSession(ch.title + ' 巩固练习', 'chapter', chQs.map((q) => q.id), false, drillChapterBtn);
     };
 
     appRoot.querySelectorAll('[data-select-ch]').forEach((btn) => {
@@ -816,58 +816,6 @@
          </div>`
       : '';
 
-    // Inline Quick-Check Quiz Panel
-    let inlineQuizHtml = '';
-    const iq = ui.inlineQuiz[kp.id];
-    if (!compact && iq && iq.open && linkedIds.length) {
-      const qId = linkedIds[iq.qIdx % linkedIds.length];
-      const q = QUESTION_MAP.get(qId);
-      if (q) {
-        let qInteract = '';
-        if (isObjective(q.type)) {
-          const opts = q.type === '判断题' ? ['正确', '错误'] : (q.options || []);
-          qInteract = '<div class="option-list">' + opts.map((opt, idx) => {
-            const key = q.type === '判断题' ? opt : normalizeOptionKey(opt, idx);
-            const label = q.type === '判断题' ? opt : stripOptionPrefix(opt);
-            let cls = '';
-            if (iq.submitted) {
-              const rightKeys = q.type === '判断题' ? [q.answer] : String(q.answer || '').toUpperCase().split('');
-              if (rightKeys.includes(key)) cls = 'is-correct';
-              else if (iq.selected === key) cls = 'is-wrong';
-            }
-            return `<button class="option-btn ${cls}" data-iq-opt="${kp.id}" data-key="${MD.escapeHtml(key)}" type="button" ${iq.submitted ? 'disabled' : ''}>
-              <span class="option-btn__key">${q.type === '判断题' ? (idx === 0 ? 'T' : 'F') : key}</span>
-              <span class="md-content" style="flex:1;">${MD.renderInline(label)}</span>
-            </button>`;
-          }).join('') + '</div>';
-        } else {
-          qInteract = iq.submitted
-            ? `<div class="analysis-box"><h4 class="analysis-box__title">标准答案</h4><div class="md-content">${MD.renderMarkdown(q.answer)}</div></div>`
-            : `<button class="btn btn--primary btn--sm" data-iq-reveal="${kp.id}" type="button">展开标准答案与解析</button>`;
-        }
-
-        inlineQuizHtml = `
-          <div class="inline-quiz">
-            <div class="inline-quiz__head">
-              <span class="inline-quiz__title">随堂自测 · 第 ${(iq.qIdx % linkedIds.length) + 1}/${linkedIds.length} 题（${MD.escapeHtml(q.type)}）</span>
-              <div style="display:flex;gap:6px;">
-                ${linkedIds.length > 1 ? `<button class="btn btn--secondary btn--sm" data-iq-next="${kp.id}" type="button">换一题</button>` : ''}
-                <button class="btn btn--ghost btn--sm" data-drill-kp="${kp.id}" type="button">进入全屏专练</button>
-              </div>
-            </div>
-            <div class="md-content">${MD.renderMarkdown(q.stem)}</div>
-            ${qInteract}
-            ${iq.submitted ? `
-              <div class="analysis-box">
-                <h4 class="analysis-box__title">解析${iq.isCorrect === true ? '（回答正确）' : iq.isCorrect === false ? '（已加入错题本）' : ''}</h4>
-                <div class="md-content">${MD.renderMarkdown(q.analysis)}</div>
-              </div>
-            ` : ''}
-          </div>
-        `;
-      }
-    }
-
     // Personal Study Note
     const savedNote = store.notes[kp.id] || '';
     const noteOpen = !compact && (ui.openNotes[kp.id] || Boolean(savedNote));
@@ -898,7 +846,6 @@
           </div>
           ${compact ? '' : `
             <div class="kp-article__actions">
-              ${linkedIds.length ? `<button class="btn ${iq && iq.open ? 'btn--primary' : 'btn--secondary'} btn--sm" data-toggle-iq="${kp.id}" type="button">${ICON.quiz} 随堂测 (${linkedIds.length})</button>` : ''}
               <button class="btn btn--ghost btn--sm" data-toggle-note="${kp.id}" type="button" title="记笔记">${ICON.note} 速记</button>
               <button class="btn ${mastered ? 'btn--correct' : 'btn--secondary'} btn--sm" data-toggle-master="${kp.id}" type="button">
                 ${mastered ? ICON.check + ' 已掌握' : '标记掌握'}
@@ -911,7 +858,13 @@
         ${pitfallsHtml}
         ${examplesHtml}
         ${imgsHtml}
-        ${inlineQuizHtml}
+        ${!compact && kp.recap ? `
+          <section class="kp-recap">
+            <h3>本节小结</h3>
+            <p class="md-content">${MD.renderInline(kp.recap)}</p>
+            ${linkedIds.length ? `<button class="btn btn--secondary btn--sm" data-start-quiz="${kp.id}" type="button">${ICON.quiz} 随堂测（${linkedIds.length} 题）</button>` : ''}
+          </section>
+        ` : ''}
         ${noteHtml}
         ${sourcesHtml}
       </article>
@@ -921,12 +874,6 @@
   function bindKnowledgeActions(container) {
     container.querySelectorAll('[data-toggle-master]').forEach((btn) => {
       btn.onclick = () => { toggleMasteredKp(btn.dataset.toggleMaster); renderKnowledge(); };
-    });
-    container.querySelectorAll('[data-drill-kp]').forEach((btn) => {
-      btn.onclick = () => {
-        const kp = KP_MAP.get(btn.dataset.drillKp);
-        startPracticeSession((kp ? kp.title : '') + ' 巩固练习', 'kp', KP_QUESTION_IDS.get(btn.dataset.drillKp) || []);
-      };
     });
     container.querySelectorAll('[data-toggle-step]').forEach((btn) => {
       btn.onclick = () => {
@@ -945,41 +892,10 @@
     container.querySelectorAll('[data-reset-step]').forEach((btn) => {
       btn.onclick = () => { ui.stepWalkthrough[btn.dataset.resetStep] = 1; renderKnowledge(); };
     });
-    container.querySelectorAll('[data-toggle-iq]').forEach((btn) => {
+    container.querySelectorAll('[data-start-quiz]').forEach((btn) => {
       btn.onclick = () => {
-        const id = btn.dataset.toggleIq;
-        const cur = ui.inlineQuiz[id];
-        ui.inlineQuiz[id] = cur && cur.open ? { ...cur, open: false } : { open: true, qIdx: cur ? cur.qIdx : 0, selected: '', submitted: false, isCorrect: null };
-        renderKnowledge();
-      };
-    });
-    container.querySelectorAll('[data-iq-opt]').forEach((btn) => {
-      btn.onclick = () => {
-        const kpId = btn.dataset.iqOpt;
-        const key = btn.dataset.key;
-        const iq = ui.inlineQuiz[kpId];
-        const linked = KP_QUESTION_IDS.get(kpId) || [];
-        const q = QUESTION_MAP.get(linked[iq.qIdx % linked.length]);
-        if (!q) return;
-        const ok = checkObjectiveAnswer(q, key);
-        ui.inlineQuiz[kpId] = { ...iq, selected: key, submitted: true, isCorrect: ok };
-        recordGlobalAnswer(q.id, ok, key);
-        renderKnowledge();
-      };
-    });
-    container.querySelectorAll('[data-iq-reveal]').forEach((btn) => {
-      btn.onclick = () => {
-        const kpId = btn.dataset.iqReveal;
-        ui.inlineQuiz[kpId] = { ...ui.inlineQuiz[kpId], submitted: true, isCorrect: null };
-        renderKnowledge();
-      };
-    });
-    container.querySelectorAll('[data-iq-next]').forEach((btn) => {
-      btn.onclick = () => {
-        const kpId = btn.dataset.iqNext;
-        const cur = ui.inlineQuiz[kpId];
-        ui.inlineQuiz[kpId] = { open: true, qIdx: (cur ? cur.qIdx : 0) + 1, selected: '', submitted: false, isCorrect: null };
-        renderKnowledge();
+        const kp = KP_MAP.get(btn.dataset.startQuiz);
+        startPracticeSession(kp.title, 'quiz', KP_QUESTION_IDS.get(kp.id), false, btn);
       };
     });
     container.querySelectorAll('[data-toggle-note]').forEach((btn) => {
@@ -1004,15 +920,44 @@
   // VIEW 2: Practice Studio
   // ========================================================================
 
-  function startPracticeSession(title, mode, questionIds, studyMode) {
-    const validIds = questionIds.filter((id) => QUESTION_MAP.has(id));
-    if (!validIds.length) { showToast('当前条件下暂无题目'); return; }
-    ui.practice = { title, mode, queue: validIds, index: 0, answers: {}, studyMode: !!studyMode };
-    persistPracticeSession();
-    setView('practice');
+  function captureLearningPosition(trigger) {
+    if (!trigger) return null;
+    return {
+      chapterId: ui.knowledgeChapterId,
+      filter: ui.knowledgeFilter,
+      scrollY: window.scrollY,
+      selector: trigger.id ? '#' + trigger.id : `[data-start-quiz="${trigger.dataset.startQuiz}"]`
+    };
   }
 
-  function resumeLastPractice() {
+  function exitPractice() {
+    const position = ui.practice && ui.practice.learningPosition;
+    ui.practice = null;
+    if (!position) {
+      setView('practice');
+      return;
+    }
+    ui.knowledgeChapterId = position.chapterId;
+    ui.knowledgeFilter = position.filter;
+    store.lastChapterId = position.chapterId;
+    saveState();
+    setView('knowledge');
+    window.scrollTo({ top: position.scrollY, behavior: 'instant' });
+    appRoot.querySelector(position.selector)?.focus({ preventScroll: true });
+  }
+
+  function startPracticeSession(title, mode, questionIds, studyMode, trigger) {
+    const validIds = questionIds.filter((id) => QUESTION_MAP.has(id));
+    if (!validIds.length) { showToast('当前条件下暂无题目'); return; }
+    ui.practice = {
+      title, mode, queue: validIds, index: 0, answers: {}, studyMode: !!studyMode,
+      learningPosition: captureLearningPosition(trigger)
+    };
+    persistPracticeSession();
+    setView(mode === 'quiz' ? 'quiz' : 'practice');
+  }
+
+  function resumeLastPractice(trigger) {
     if (!store.lastPractice || !store.lastPractice.queue || !store.lastPractice.queue.length) return;
     const lp = store.lastPractice;
     const validQueue = lp.queue.filter((id) => QUESTION_MAP.has(id));
@@ -1023,9 +968,10 @@
       queue: validQueue,
       index: Math.min(lp.index || 0, validQueue.length - 1),
       answers: lp.answers || {},
-      studyMode: !!lp.studyMode
+      studyMode: !!lp.studyMode,
+      learningPosition: captureLearningPosition(trigger)
     };
-    setView('practice');
+    setView(ui.practice.mode === 'quiz' ? 'quiz' : 'practice');
   }
 
   function renderPractice() {
@@ -1189,7 +1135,8 @@
     const p = ui.practice;
     const qId = p.queue[p.index];
     const q = QUESTION_MAP.get(qId);
-    if (!q) { ui.practice = null; renderPracticeLauncher(); return; }
+    if (!q) { exitPractice(); return; }
+    const isQuiz = p.mode === 'quiz';
 
     const ans = p.answers[qId] || { selected: q.type === '多选题' ? [] : '', submitted: false, isCorrect: null, draft: '' };
     const isStarred = store.favorites.includes(qId);
@@ -1198,22 +1145,32 @@
     subNav.classList.remove('is-hidden');
     subNavInner.innerHTML = `
       <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-        <button class="btn btn--ghost btn--sm" id="exitPracticeBtn" type="button">${ICON.arrowLeft} 返回</button>
-        <span class="sub-bar__title">${MD.escapeHtml(p.title)}</span>
+        <button class="btn btn--ghost btn--sm" id="exitPracticeBtn" type="button">${ICON.arrowLeft} ${p.learningPosition ? '返回学习' : '返回'}</button>
+        <span class="sub-bar__title">${isQuiz ? '随堂测 · ' : ''}${MD.escapeHtml(p.title)}</span>
         <span class="meta-label mono">${p.index + 1} / ${p.queue.length}</span>
       </div>
       <div class="sub-bar__controls">
+        ${isQuiz ? `<button class="btn btn--primary btn--sm" id="openFullPracticeBtn" type="button">进入全屏专练</button>` : `
         <div class="segmented">
           <button class="segmented__item ${!p.studyMode ? 'is-active' : ''}" id="modePracticeSeg" type="button">作答</button>
           <button class="segmented__item ${p.studyMode ? 'is-active' : ''}" id="modeStudySeg" type="button">背题</button>
-        </div>
+        </div>`}
         <button class="btn btn--secondary btn--sm" id="openSheetBtn" type="button">题号导航</button>
       </div>
     `;
 
-    document.getElementById('exitPracticeBtn').onclick = () => { ui.practice = null; renderPracticeLauncher(); };
-    document.getElementById('modePracticeSeg').onclick = () => { p.studyMode = false; persistPracticeSession(); renderPracticeRunner(); };
-    document.getElementById('modeStudySeg').onclick = () => { p.studyMode = true; persistPracticeSession(); renderPracticeRunner(); };
+    document.getElementById('exitPracticeBtn').onclick = exitPractice;
+    if (isQuiz) {
+      document.getElementById('openFullPracticeBtn').onclick = () => {
+        p.mode = 'kp';
+        p.title += ' 全屏专练';
+        persistPracticeSession();
+        setView('practice');
+      };
+    } else {
+      document.getElementById('modePracticeSeg').onclick = () => { p.studyMode = false; persistPracticeSession(); renderPracticeRunner(); };
+      document.getElementById('modeStudySeg').onclick = () => { p.studyMode = true; persistPracticeSession(); renderPracticeRunner(); };
+    }
     document.getElementById('openSheetBtn').onclick = () => openQuestionSheet('practice');
 
     const showAnalysis = p.studyMode || ans.submitted;
@@ -1370,7 +1327,7 @@
     document.getElementById('prevQBtn').onclick = () => { if (p.index > 0) { p.index--; persistPracticeSession(); renderPracticeRunner(); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
     document.getElementById('nextQBtn').onclick = () => {
       if (p.index < p.queue.length - 1) { p.index++; persistPracticeSession(); renderPracticeRunner(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-      else { showToast('已完成本组练习'); ui.practice = null; renderPracticeLauncher(); }
+      else { showToast(isQuiz ? '已完成随堂测' : '已完成本组练习'); exitPractice(); }
     };
   }
 
@@ -1906,10 +1863,10 @@
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (!searchModal.hidden || !kpDrawer.hidden || !sheetDrawer.hidden || !lightboxModal.hidden) return;
 
-    if (ui.view === 'practice' && ui.practice) {
+    if ((ui.view === 'practice' || ui.view === 'quiz') && ui.practice) {
       const k = e.key.toLowerCase();
       if (k === 'arrowleft') { const b = document.getElementById('prevQBtn'); if (b && !b.disabled) b.click(); }
-      else if (k === 'arrowright' || k === 'enter') { const b = document.getElementById('nextQBtn'); if (b) b.click(); }
+      else if (k === 'arrowright' || (k === 'enter' && tag !== 'BUTTON')) { const b = document.getElementById('nextQBtn'); if (b) b.click(); }
       else if (k === 's') { const b = document.getElementById('toggleStarBtn'); if (b) b.click(); }
       else if (['a', 'b', 'c', 'd', '1', '2', '3', '4'].includes(k)) {
         const map = { '1': 'A', '2': 'B', '3': 'C', '4': 'D', a: 'A', b: 'B', c: 'C', d: 'D' };

@@ -13,6 +13,7 @@ window.COMPILER_REVIEW_DATA = {
         "keyPoints": [
           {
             "id": "ch01-kp01",
+            "recap": "编译通常先生成可独立运行的目标程序，解释通常在执行时处理源程序或内部表示。字节码、解释器和 JIT 可以出现在同一套实现中。",
             "title": "翻译程序家族：编译程序与解释程序",
             "importance": 3,
             "tags": [
@@ -45,6 +46,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch01-kp02",
+            "recap": "按输入输出串起流程：字符流→Token→语法树→中间表示→目标代码。优化保持程序语义，符号表和错误处理贯穿各阶段。",
             "title": "编译程序的五个阶段与逻辑结构",
             "importance": 3,
             "tags": [
@@ -79,6 +81,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch01-kp03",
+            "recap": "前端处理源语言并生成中间表示，后端面向目标机器生成代码。“阶段”按逻辑任务划分，“遍”按扫描或处理程序表示的次数划分。",
             "title": "编译前端、后端与“遍”的划分",
             "importance": 3,
             "tags": [
@@ -112,6 +115,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch01-kp04",
+            "recap": "T 型图用源语言、目标语言和实现语言描述编译器。宿主机和目标机不同就是交叉编译，自举则借助已有编译器构建或扩展本语言的编译器。",
             "title": "T 型图、交叉编译与自举",
             "importance": 2,
             "tags": [
@@ -143,6 +147,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch01-kp05",
+            "recap": "先识别 Token，再按优先级形成表达式结构。乘法先于加法，常量折叠可把 2 × 5 化成 10，随后生成加法与赋值的目标指令。",
             "title": "编译过程实例：b := a + 2 * 5",
             "importance": 2,
             "tags": [
@@ -178,6 +183,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch01-kp06",
+            "recap": "符号表保存名字、类型、作用域和地址等信息。错误处理要能定位问题，并在可能时恢复分析，以便继续发现后续错误。",
             "title": "符号表管理与错误处理",
             "importance": 2,
             "tags": [
@@ -211,6 +217,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch01-kp07",
+            "recap": "有限自动机常用于词法分析，上下文无关文法常用于语法分析。预处理器处理宏和包含，汇编器翻译汇编，链接器解析外部符号。",
             "title": "理论基础与相关语言处理程序",
             "importance": 1,
             "tags": [
@@ -251,6 +258,7 @@ window.COMPILER_REVIEW_DATA = {
         "keyPoints": [
           {
             "id": "ch02-kp01",
+            "recap": "字母表是有限符号集，串是符号的有限序列，语言是串的集合。ε 是长度为零的串，∅ 是空语言，{ε} 含有一个串。",
             "title": "字母表、符号串与形式语言",
             "importance": 3,
             "tags": [
@@ -282,6 +290,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch02-kp02",
+            "recap": "文法由终结符、非终结符、产生式和开始符号组成。从开始符号经零步或多步推导得到的全终结符串构成文法的语言。",
             "title": "文法的形式定义与语言生成",
             "importance": 3,
             "tags": [
@@ -317,6 +326,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch02-kp03",
+            "recap": "推导按产生式右部替换左部，归约反向进行。最左或最右推导每一步都选对应方向的第一个非终结符。",
             "title": "推导、归约与最左/最右推导",
             "importance": 3,
             "tags": [
@@ -351,6 +361,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch02-kp04",
+            "recap": "从开始符号能推出的串叫句型，其中只含终结符的是句子。语法树叶子从左到右组成当前句型，推导顺序可以不同而树相同。",
             "title": "语法树、句型与句子",
             "importance": 3,
             "tags": [
@@ -385,6 +396,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch02-kp05",
+            "recap": "短语对应某棵子树的叶子串，简单短语由一次产生式展开得到。句柄是当前右句型中逆最右推导应归约的那段具体出现。",
             "title": "短语、简单短语与句柄",
             "importance": 3,
             "tags": [
@@ -420,6 +432,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch02-kp06",
+            "recap": "同一句子有两棵不同语法树就能证明文法二义。左递归和右递归看非终结符能否推导到自身出现在串的最左端或最右端。",
             "title": "二义性文法与递归文法",
             "importance": 2,
             "tags": [
@@ -453,6 +466,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch02-kp07",
+            "recap": "从限制较弱到较强依次是 0 型、上下文有关、上下文无关和正规文法。判型要看全部产生式，采用所有规则都满足的最严格类别。",
             "title": "Chomsky 四类文法与语言包含关系",
             "importance": 3,
             "tags": [
@@ -488,6 +502,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch02-kp08",
+            "recap": "化简时处理不能生成终结符串或从开始符号不可达的符号。删除 ε 产生式先求可空集合，组合省略可空符号，并保留原语言对空串的接纳。",
             "title": "文法化简与 ε 产生式删除",
             "importance": 2,
             "tags": [
@@ -520,6 +535,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch02-kp09",
+            "recap": "消除直接左递归时用新非终结符承接重复部分，间接左递归先展开相关产生式。提取左公因子把公共前缀移到外层，剩余分支交给新非终结符。",
             "title": "消除左递归与提取左公因子",
             "importance": 3,
             "tags": [
@@ -565,6 +581,7 @@ window.COMPILER_REVIEW_DATA = {
         "keyPoints": [
           {
             "id": "ch03-kp01",
+            "recap": "正规式描述串的模式，有限自动机判定串是否被接受，正规文法通过产生式生成串。三者刻画同一类语言。",
             "title": "正规语言及其三种等价表示",
             "importance": 3,
             "tags": [
@@ -598,6 +615,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch03-kp02",
+            "recap": "正规式的并、连接和闭包对应集合运算。默认优先级为闭包高于连接，连接高于并，闭包包含重复零次得到的 ε。",
             "title": "正规式与正规集",
             "importance": 3,
             "tags": [
@@ -632,6 +650,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch03-kp03",
+            "recap": "DFA 由当前状态和输入符号唯一决定下一状态。串读完后落在接受状态才被接受，缺失转移可用死状态补齐。",
             "title": "确定的有限自动机 DFA",
             "importance": 3,
             "tags": [
@@ -666,6 +685,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch03-kp04",
+            "recap": "NFA 对同一输入可有多条选择，ε 转移不消耗输入。只要存在一条路径恰好读完整个串并到达接受状态，串就被接受。",
             "title": "非确定的有限自动机 NFA 与 ε-NFA",
             "importance": 3,
             "tags": [
@@ -700,6 +720,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch03-kp05",
+            "recap": "子集构造从初态集合的 ε 闭包出发。每次先计算某个符号的 move，再取 ε 闭包，包含原接受状态的集合标为接受状态。",
             "title": "ε-closure 与子集构造法（NFA→DFA）",
             "importance": 3,
             "tags": [
@@ -737,6 +758,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch03-kp06",
+            "recap": "先删除不可达状态，再从接受与非接受两类开始细分。若同组状态对某输入转向不同组，就继续拆分，直到划分稳定。",
             "title": "DFA 最小化与等价状态划分",
             "importance": 3,
             "tags": [
@@ -771,6 +793,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch03-kp07",
+            "recap": "右线性文法和有限自动机可按产生式与状态边互译。正规式常先构造 ε-NFA，反向则可用状态消除求正规式。",
             "title": "正规文法、正规式与有限自动机的相互转换",
             "importance": 3,
             "tags": [
@@ -806,6 +829,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch03-kp08",
+            "recap": "表驱动实现用“当前状态 × 输入类别”查下一状态。词法扫描还要保存最近一次接受位置，以便在转移失败时回退并输出最长匹配。",
             "title": "有限自动机的表驱动实现",
             "importance": 1,
             "tags": [
@@ -851,6 +875,7 @@ window.COMPILER_REVIEW_DATA = {
         "keyPoints": [
           {
             "id": "ch04-kp01",
+            "recap": "词法分析器读取字符流，忽略规定的空白与注释，按需向语法分析器返回 Token，并报告非法词素。",
             "title": "词法分析的任务、接口与组织方式",
             "importance": 3,
             "tags": [
@@ -885,6 +910,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch04-kp02",
+            "recap": "Token 是类别，模式描述这一类串的规则，词素是源码中实际出现的字符片段。识别出标识符形状后再查关键字表。",
             "title": "单词分类与 Token、模式、词素",
             "importance": 3,
             "tags": [
@@ -921,6 +947,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch04-kp03",
+            "recap": "Token 常用“类别码、属性值”二元式表示。标识符属性可引用符号表，常数属性可记录常量值或常数表索引。",
             "title": "二元式、符号表与关键字/常数表",
             "importance": 2,
             "tags": [
@@ -955,6 +982,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch04-kp04",
+            "recap": "转换图用状态和带字符条件的边描述扫描过程。实现时区分读入、退回和接受动作，确保分隔字符留给后续扫描。",
             "title": "状态转换图与词法分析器的实现",
             "importance": 3,
             "tags": [
@@ -989,6 +1017,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch04-kp05",
+            "recap": "数值扫描要区分整数、小数和指数部分。识别格式后执行求值，并单独处理指数缺位或数值溢出等情况。",
             "title": "算术常数处理机与语义动作",
             "importance": 2,
             "tags": [
@@ -1023,6 +1052,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch04-kp06",
+            "recap": "扫描时记录最近的接受状态及位置，到达无法转移处就回退到该位置。输入缓冲负责让超前读取和回退跨越缓冲边界时仍然正确。",
             "title": "超前搜索、最长匹配与输入缓冲",
             "importance": 3,
             "tags": [
@@ -1058,6 +1088,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch04-kp07",
+            "recap": "Lex 用正规式和动作指定扫描规则，生成器把规则转换为自动机。多个规则同时匹配时先取最长，同长再按规则顺序决定。",
             "title": "Lex 原理与词法分析器的自动生成",
             "importance": 2,
             "tags": [
@@ -1091,6 +1122,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch04-kp08",
+            "recap": "词法错误应带上源码位置。恢复时可跳过异常字符或扫描到适当边界，再继续识别后续 Token。",
             "title": "词法错误的检测与恢复",
             "importance": 1,
             "tags": [
@@ -1133,6 +1165,7 @@ window.COMPILER_REVIEW_DATA = {
         "keyPoints": [
           {
             "id": "ch05-kp01",
+            "recap": "语法分析按文法检查 Token 串并建立结构。自顶向下从开始符号展开，自底向上从输入出发逐步归约到开始符号。",
             "title": "语法分析的任务与两大类方法",
             "importance": 3,
             "tags": [
@@ -1166,6 +1199,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch05-kp02",
+            "recap": "递归下降通常为每个非终结符写一个过程。预测式实现先消左递归、按需提取左公因子，再检查能否凭向前看符号唯一选择分支。",
             "title": "递归下降分析与文法预处理",
             "importance": 3,
             "tags": [
@@ -1200,6 +1234,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch05-kp03",
+            "recap": "FIRST 给出串能以什么符号开头，FOLLOW 给出非终结符之后可能出现什么。产生式右部可空时，SELECT 还要并入左部的 FOLLOW。",
             "title": "FIRST、FOLLOW 与 SELECT 集合",
             "importance": 3,
             "tags": [
@@ -1235,6 +1270,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch05-kp04",
+            "recap": "同一左部的各候选式 SELECT 两两不交，就能填出无冲突的 LL(1) 表。分析时由栈顶非终结符和当前输入决定展开规则。",
             "title": "LL(1) 文法判定、分析表与预测分析",
             "importance": 3,
             "tags": [
@@ -1270,6 +1306,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch05-kp05",
+            "recap": "移进把输入符号压栈，归约把句柄替换成产生式左部。规范归约对应最右推导的逆序，活前缀可以到达句柄右端。",
             "title": "自底向上分析：移进-归约、规范归约、句柄与活前缀",
             "importance": 3,
             "tags": [
@@ -1305,6 +1342,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch05-kp06",
+            "recap": "从增广文法的初始项目出发，反复用 closure 和 goto 构造项目集。普通完成项目在 LR(0) 表中会在所有终结符列填归约。",
             "title": "LR(0) 项目集规范族与分析表",
             "importance": 3,
             "tags": [
@@ -1341,6 +1379,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch05-kp07",
+            "recap": "SLR(1) 沿用 LR(0) 项目集，只在归约产生式左部的 FOLLOW 列填入归约动作。填表后仍须检查同格冲突。",
             "title": "SLR(1) 分析：用 FOLLOW 集解决冲突",
             "importance": 3,
             "tags": [
@@ -1376,6 +1415,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch05-kp08",
+            "recap": "LR(1) 项目携带向前看符号。闭包从点号后非终结符的后缀及原向前看符号求 FIRST，归约只填项目自己的向前看列。",
             "title": "LR(1) 项目、闭包与规范分析表",
             "importance": 3,
             "tags": [
@@ -1412,6 +1452,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch05-kp09",
+            "recap": "LALR(1) 合并 LR(1) 中 LR(0) 核心相同的项目集，并合并对应向前看集合。状态数可减少，合并后要检查归约冲突。",
             "title": "LALR(1)：合并同心项目集",
             "importance": 3,
             "tags": [
@@ -1447,6 +1488,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch05-kp10",
+            "recap": "根据 FIRSTVT、LASTVT 和产生式建立终结符间的优先关系。分析时用栈顶终结符和当前输入作比较，遇到归约关系再确定句柄边界。",
             "title": "算符优先分析：FIRSTVT/LASTVT 与优先矩阵",
             "importance": 2,
             "tags": [
@@ -1492,6 +1534,7 @@ window.COMPILER_REVIEW_DATA = {
         "keyPoints": [
           {
             "id": "ch06-kp01",
+            "recap": "符号表把名字与类别、类型、作用域和存储位置关联起来。声明时登记，用到时查找，类型检查与目标代码生成都会读取这些信息。",
             "title": "符号表的地位、内容与功能",
             "importance": 3,
             "tags": [
@@ -1526,6 +1569,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch06-kp02",
+            "recap": "符号表可按作用域或名字类别组织成多张表。哈希表适合按名查找，作用域结构决定查询和退出时该处理哪一批记录。",
             "title": "符号表的体系结构与多表组织",
             "importance": 2,
             "tags": [
@@ -1561,6 +1605,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch06-kp03",
+            "recap": "进入作用域时建立或压入对应表，退出时恢复外层。查找从内向外，重复声明通常检查本层，内层同名声明可以遮蔽外层。",
             "title": "作用域管理与符号表的维护",
             "importance": 3,
             "tags": [
@@ -1597,6 +1642,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch06-kp04",
+            "recap": "语法制导定义在文法符号上附加属性，并给产生式配语义规则。每条规则说明如何由相关属性计算目标属性。",
             "title": "语法制导定义 SDD：属性与语义规则",
             "importance": 3,
             "tags": [
@@ -1632,6 +1678,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch06-kp05",
+            "recap": "综合属性从子结点向上汇总，继承属性可利用父结点或兄弟结点信息。依赖图的拓扑序给出合法求值顺序，存在环时无法拓扑排序。",
             "title": "综合属性、继承属性与依赖图求值",
             "importance": 3,
             "tags": [
@@ -1667,6 +1714,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch06-kp06",
+            "recap": "S 属性定义只用综合属性，适合自底向上求值。L 属性定义允许受限的继承属性，通常可按从左到右的深度优先顺序求值。",
             "title": "S 属性定义与 L 属性定义",
             "importance": 3,
             "tags": [
@@ -1702,6 +1750,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch06-kp07",
+            "recap": "翻译方案把语义动作放进产生式右部以确定执行时机。S 属性定义常在 LR 归约时从栈上取右部属性并计算左部属性。",
             "title": "语法制导翻译方案 SDT 与 S-SDD 的 LR 实现",
             "importance": 3,
             "tags": [
@@ -1737,6 +1786,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch06-kp08",
+            "recap": "自顶向下翻译先计算子结点所需的继承属性，再进入该子结点。改用自底向上时可用标记非终结符提前触发有依赖的动作。",
             "title": "L-SDD 的自顶向下翻译与自底向上改造",
             "importance": 2,
             "tags": [
@@ -1772,6 +1822,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch06-kp09",
+            "recap": "类型表达式描述基本类型和数组、指针、函数等构造。类型检查依照语言规定判断类型等价、赋值相容及允许的转换。",
             "title": "类型表达式与类型检查",
             "importance": 2,
             "tags": [
@@ -1817,6 +1868,7 @@ window.COMPILER_REVIEW_DATA = {
         "keyPoints": [
           {
             "id": "ch07-kp01",
+            "recap": "中间代码连接源语言分析与目标代码生成，也为优化提供统一表示。常见形式有抽象语法树、DAG、后缀式和三地址码。",
             "title": "中间代码的作用与常见形式",
             "importance": 3,
             "tags": [
@@ -1852,6 +1904,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch07-kp02",
+            "recap": "抽象语法树保留运算和操作数关系。DAG 可复用相同子表达式的结点，重用前要确认相关操作数的值未被改变。",
             "title": "抽象语法树与 DAG",
             "importance": 2,
             "tags": [
@@ -1887,6 +1940,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch07-kp03",
+            "recap": "后缀式把运算符放在操作数之后。表达式树的后序遍历可生成后缀式，求值时按操作数入栈、运算符出栈取值的规则处理。",
             "title": "后缀式（逆波兰式）及其生成",
             "importance": 2,
             "tags": [
@@ -1921,6 +1975,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch07-kp04",
+            "recap": "三地址指令通常表示一次基本运算。四元式显式保存结果，三元式用位置引用结果，间接三元式用独立的指令顺序表便于调整顺序。",
             "title": "三地址码、四元式、三元式与间接三元式",
             "importance": 3,
             "tags": [
@@ -1957,6 +2012,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch07-kp05",
+            "recap": "赋值翻译先计算右部再写入左部。数组元素地址通常由基址和偏移组成，偏移要考虑下界、元素宽度和各维排列。",
             "title": "赋值语句与数组元素的翻译",
             "importance": 3,
             "tags": [
@@ -1992,6 +2048,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch07-kp06",
+            "recap": "短路翻译让布尔表达式直接控制跳转。与运算只在左侧为真时求右侧，或运算只在左侧为假时求右侧。",
             "title": "布尔表达式与控制流语句的翻译",
             "importance": 3,
             "tags": [
@@ -2028,6 +2085,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch07-kp07",
+            "recap": "回填允许先发出目标未知的跳转。用 truelist、falselist 或 nextlist 记录待定指令，目标确定后统一填入地址。",
             "title": "回填技术（Backpatching）",
             "importance": 3,
             "tags": [
@@ -2074,6 +2132,7 @@ window.COMPILER_REVIEW_DATA = {
         "keyPoints": [
           {
             "id": "ch08-kp01",
+            "recap": "优化可以按基本块、循环或全局范围进行。无论目标是速度、空间还是寄存器使用，都要保持程序可观察行为。",
             "title": "代码优化的分类、目标与正确性",
             "importance": 2,
             "tags": [
@@ -2107,6 +2166,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch08-kp02",
+            "recap": "从首条指令、跳转目标、跳转后的下一条指令找首领，再划分基本块。按跳转和顺序落入关系连边，得到控制流图。",
             "title": "基本块划分与程序流图",
             "importance": 3,
             "tags": [
@@ -2143,6 +2203,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch08-kp03",
+            "recap": "常量折叠在编译时求值，公共子表达式消除复用仍有效的结果，无用代码删除要确认结果无后续用途且指令无须保留的副作用。",
             "title": "局部优化：常量合并、公共子表达式与无用代码删除",
             "importance": 3,
             "tags": [
@@ -2177,6 +2238,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch08-kp04",
+            "recap": "为基本块建立 DAG 时区分变量进入块时的值及被重定义后的值。按依赖关系重发代码，同时保留块出口活跃的结果与副作用。",
             "title": "基本块 DAG 优化与代码重组",
             "importance": 3,
             "tags": [
@@ -2213,6 +2275,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch08-kp05",
+            "recap": "循环不变量可在满足安全条件时移到循环外。强度削弱用较便宜的操作替换重复的昂贵运算，归纳变量删除还需检查其他用途。",
             "title": "循环优化：代码外提、强度削弱与删除归纳变量",
             "importance": 3,
             "tags": [
@@ -2250,6 +2313,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch08-kp06",
+            "recap": "到达定值是前向可能分析，入口集合并各前驱出口。块传递函数把被覆盖的定值移除，再加入块内仍有效的新定值。",
             "title": "到达定值分析与数据流方程",
             "importance": 3,
             "tags": [
@@ -2285,6 +2349,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch08-kp07",
+            "recap": "活跃变量是后向可能分析，出口集合并各后继入口。块入口保留块内先用的变量，以及出口活跃且在块内未被重定义的变量。",
             "title": "活跃变量分析与优化用途",
             "importance": 3,
             "tags": [
@@ -2320,6 +2385,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch08-kp08",
+            "recap": "活动记录保存一次调用所需的信息。静态分配适合编译时能固定位置的数据，栈适合按调用嵌套存活的数据，堆适合生命期更自由的对象。",
             "title": "运行时存储：活动记录与静态/栈式/堆式分配",
             "importance": 3,
             "tags": [
@@ -2357,6 +2423,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch08-kp09",
+            "recap": "访问外层词法作用域时，静态链按层逐级回溯，Display 表可按层直接索引。动态链跟踪调用关系，主要用于返回和恢复现场。",
             "title": "非局部访问：静态链与 Display 表",
             "importance": 3,
             "tags": [
@@ -2402,6 +2469,7 @@ window.COMPILER_REVIEW_DATA = {
         "keyPoints": [
           {
             "id": "ch09-kp01",
+            "recap": "目标代码生成要结合机器的指令、寄存器和寻址方式。指令选择和寄存器分配共同影响访存次数及最终代码质量。",
             "title": "目标代码生成的任务、目标机模型与指令选择",
             "importance": 3,
             "tags": [
@@ -2438,6 +2506,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch09-kp02",
+            "recap": "对基本块从后往前计算活跃与待用信息，再按顺序生成指令。块结束时保证出口活跃值保存在后继能获取的位置。",
             "title": "基本块代码生成与变量活跃信息",
             "importance": 3,
             "tags": [
@@ -2475,6 +2544,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch09-kp03",
+            "recap": "分配寄存器时优先复用可覆盖的操作数寄存器，再用空闲寄存器，最后按待用和保存代价选择需要腾出的寄存器。",
             "title": "寄存器分配三原则与描述表",
             "importance": 3,
             "tags": [
@@ -2511,6 +2581,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch09-kp04",
+            "recap": "寄存器描述符记录寄存器中有哪些有效值，地址描述符记录值存放在哪里。getReg 选择位置后，装入、存储与覆盖都要同步更新两者。",
             "title": "寄存器描述符、地址描述符与 getReg",
             "importance": 3,
             "tags": [
@@ -2547,6 +2618,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch09-kp05",
+            "recap": "多寄存器生成要跟踪操作数的当前可用位置。生成运算时按目标机允许的操作数形式选择寄存器或内存，并维护结果的位置。",
             "title": "多寄存器代码生成与 LOCR 寻址",
             "importance": 2,
             "tags": [
@@ -2582,6 +2654,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch09-kp06",
+            "recap": "条件和无条件跳转要映射为目标机分支指令。前向目标地址未知时先记录待填位置，生成目标块后再填入地址。",
             "title": "控制流语句的目标代码生成与返填",
             "importance": 3,
             "tags": [
@@ -2619,6 +2692,7 @@ window.COMPILER_REVIEW_DATA = {
           },
           {
             "id": "ch09-kp07",
+            "recap": "窥孔优化只观察短指令序列，可消除冗余指令、简化跳转或替换为机器惯用指令。改写时要核对标志位、寄存器和访存副作用。",
             "title": "窥孔优化",
             "importance": 2,
             "tags": [
@@ -11850,5 +11924,5 @@ window.COMPILER_REVIEW_DATA = {
     ],
     "imageCount": 168
   },
-  "builtAt": "2026-12-01T06:21:54Z"
+  "builtAt": "2026-12-01T07:50:43Z"
 };
