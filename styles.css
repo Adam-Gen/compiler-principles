@@ -1,36 +1,28 @@
-/* ==========================================================================
-   Compiler Principles — SwiftUI / Apple HIG Web Translation
-   Follows ui-ux-pro-max SwiftUI stack guidelines:
-   - Native Apple semantic colors (Light + True OLED Dark)
-   - NavigationSplitView sidebar + InsetGrouped content surfaces
-   - .ultraThinMaterial / .regularMaterial frosted vibrancy
-   - .animation(.spring()) physics + accessibilityReduceMotion support
-   ========================================================================== */
-
+/* Course reader and expression workbench */
 :root {
   /* SwiftUI Light Semantic System Colors */
-  --bg-page: #f2f2f7;                  /* systemGroupedBackground */
-  --bg-surface: #ffffff;               /* secondarySystemGroupedBackground */
-  --bg-subtle: #f2f2f7;                /* tertiarySystemFill / grouped inset */
+  --bg-page: #f5f4ed;                  /* systemGroupedBackground */
+  --bg-surface: #fffef8;               /* secondarySystemGroupedBackground */
+  --bg-subtle: #f1f2e9;                /* tertiarySystemFill / grouped inset */
   --bg-muted: rgba(118, 118, 128, 0.12); /* systemFill */
-  --bg-nav: rgba(242, 242, 247, 0.78); /* .ultraThinMaterial */
-  --bg-material: rgba(255, 255, 255, 0.82);
+  --bg-nav: #f5f4ed; /* .ultraThinMaterial */
+  --bg-material: #fffef8;
 
-  --text-primary: #000000;             /* label */
-  --text-secondary: rgba(60, 60, 67, 0.72); /* secondaryLabel */
-  --text-muted: rgba(60, 60, 67, 0.48);     /* tertiaryLabel */
+  --text-primary: #172f2b;             /* label */
+  --text-secondary: #43594f; /* secondaryLabel */
+  --text-muted: #596961;     /* tertiaryLabel */
 
-  --border-subtle: rgba(60, 60, 67, 0.12);  /* separator */
-  --border-strong: rgba(60, 60, 67, 0.22);  /* opaqueSeparator */
+  --border-subtle: #d8ddd2;  /* separator */
+  --border-strong: #abb9ad;  /* opaqueSeparator */
 
   /* Apple System Accents */
-  --primary: #007aff;                  /* systemBlue */
-  --primary-hover: #0062cc;
-  --primary-soft: rgba(0, 122, 255, 0.12);
-  --primary-border: rgba(0, 122, 255, 0.28);
+  --primary: #245b49;                  /* systemBlue */
+  --primary-hover: #193f34;
+  --primary-soft: #e2ede2;
+  --primary-border: #a7c1ae;
 
-  --emerald: #34c759;                  /* systemGreen */
-  --emerald-ink: #1e8e3e;
+  --emerald: #337454;                  /* systemGreen */
+  --emerald-ink: #286046;
   --emerald-hover: #28a745;
   --emerald-soft: rgba(52, 199, 89, 0.13);
   --emerald-border: rgba(52, 199, 89, 0.32);
@@ -49,14 +41,14 @@
 
   /* SwiftUI Subtle Shadows */
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.03);
+  --shadow-card: 0 1px 3px rgba(30,55,40,.05);
   --shadow-hover: 0 6px 22px rgba(0, 0, 0, 0.07);
   --shadow-modal: 0 24px 64px rgba(0, 0, 0, 0.22);
 
   /* SwiftUI Continuous Corner Radii */
-  --r-sm: 10px;
-  --r-md: 14px;
-  --r-lg: 18px;
+  --r-sm: 7px;
+  --r-md: 10px;
+  --r-lg: 14px;
   --r-pill: 9999px;
 
   /* Apple System Typography */
@@ -66,31 +58,31 @@
 
   /* SwiftUI .spring() Easing */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --shell-max: 1320px;
+  --shell-max: 1240px;
 }
 
 /* SwiftUI True OLED Dark Mode */
 [data-theme="dark"] {
-  --bg-page: #000000;                  /* systemGroupedBackground (dark) */
-  --bg-surface: #1c1c1e;               /* secondarySystemGroupedBackground */
-  --bg-subtle: #2c2c2e;                /* tertiarySystemGroupedBackground */
+  --bg-page: #14201c;                  /* systemGroupedBackground (dark) */
+  --bg-surface: #1c2c25;               /* secondarySystemGroupedBackground */
+  --bg-subtle: #24372f;                /* tertiarySystemGroupedBackground */
   --bg-muted: rgba(120, 120, 128, 0.24);
-  --bg-nav: rgba(28, 28, 30, 0.78);
-  --bg-material: rgba(28, 28, 30, 0.86);
+  --bg-nav: #14201c;
+  --bg-material: #1c2c25;
 
-  --text-primary: #ffffff;
-  --text-secondary: rgba(235, 235, 245, 0.68);
-  --text-muted: rgba(235, 235, 245, 0.44);
+  --text-primary: #eef1e7;
+  --text-secondary: #c2cdbf;
+  --text-muted: #adbeaf;
 
-  --border-subtle: rgba(84, 84, 88, 0.48);
-  --border-strong: rgba(84, 84, 88, 0.72);
+  --border-subtle: #364c40;
+  --border-strong: #607866;
 
-  --primary: #0a84ff;                  /* systemBlue (dark) */
-  --primary-hover: #409cff;
-  --primary-soft: rgba(10, 132, 255, 0.18);
-  --primary-border: rgba(10, 132, 255, 0.38);
+  --primary: #a3d6af;                  /* systemBlue (dark) */
+  --primary-hover: #bce5bf;
+  --primary-soft: #2a4435;
+  --primary-border: #526e58;
 
-  --emerald: #30d158;                  /* systemGreen (dark) */
+  --emerald: #8bc79f;                  /* systemGreen (dark) */
   --emerald-ink: #30d158;
   --emerald-hover: #4cd964;
   --emerald-soft: rgba(48, 209, 88, 0.16);
@@ -941,103 +933,34 @@ button { cursor: pointer; }
    SwiftUI Interactive Home Stage (Live Compiler Playground — Zero Study Clutter)
    ========================================================================== */
 
-.home-stage {
-  min-height: calc(100vh - 54px);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 36px 22px 56px;
-  gap: 28px;
-}
-
-.home-hero {
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-  max-width: 680px;
-}
-
-.home-hero__title {
-  font-family: var(--font-display);
-  font-size: clamp(36px, 5vw, 54px);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
-  margin: 0;
-  color: var(--text-primary);
-}
-
-.home-hero__actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-/* Interactive macOS / SwiftUI Glass Playground Window */
-.playground-win {
-  width: 100%;
-  max-width: 920px;
-  background: var(--bg-material);
-  backdrop-filter: saturate(180%) blur(28px);
-  -webkit-backdrop-filter: saturate(180%) blur(28px);
-  border: 0.5px solid var(--border-subtle);
-  border-radius: 22px;
-  box-shadow: var(--shadow-modal);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.playground-bar {
-  height: 48px;
-  padding: 0 18px;
-  border-bottom: 0.5px solid var(--border-subtle);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.traffic-lights {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-.traffic-dot {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-}
-.traffic-dot--r { background: #ff5f57; }
-.traffic-dot--y { background: #febc2e; }
-.traffic-dot--g { background: #28c840; }
-
-.playground-presets {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.preset-pill {
-  height: 26px;
-  padding: 0 10px;
-  border: none;
-  border-radius: var(--r-pill);
-  background: var(--bg-muted);
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  transition: background-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.16s var(--ease);
-}
-.preset-pill:hover { background: var(--primary-soft); color: var(--primary); }
-.preset-pill:active { transform: scale(0.95); }
-
+/* Course overview */
+.home-stage { max-width: var(--shell-max); margin: auto; padding: 0 clamp(18px,4vw,52px) 60px; }
+.home-spread { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(24px,5vw,72px); align-items: center; padding: clamp(32px,5vw,70px) 0; }
+.home-hero { min-width: 0; }
+.home-byline { color: var(--primary); display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-size: 14px; font-weight: 650; }
+.home-byline::before { content: ""; width: 28px; border-top: 2px solid; }
+.home-hero__title { font: 700 clamp(50px,5vw,78px)/1.15 "Songti SC","Noto Serif CJK SC",SimSun,serif; margin: 0; letter-spacing: -.04em; }
+.home-intro { color: var(--text-secondary); line-height: 1.9; max-width: 27em; margin: 20px 0 24px; }
+.home-hero__actions, .home-facts { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.home-hero__actions .btn { min-height: 44px; padding-inline: 20px; }
+.home-facts { margin: 32px 0 0; gap: 0; }
+.home-facts div { display: flex; flex-direction: column-reverse; padding: 0 clamp(14px,2vw,26px); border-left: 1px solid var(--border-strong); }
+.home-facts div:first-child { border: 0; padding-left: 0; }
+.home-facts dt, .home-directory header span, .directory-count { font-size: 13px; color: var(--text-muted); }
+.home-facts dd { margin: 0; font: 500 28px/1.3 var(--font-mono); }
+.home-directory { border-top: 1px solid var(--border-strong); padding-top: 22px; }
+.home-directory header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.home-directory h2 { margin: 0; font-size: 25px; }
+.directory-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.directory-module { min-width: 0; }
+.directory-module h3 { color: var(--primary); font-size: 15px; padding-bottom: 8px; margin: 0; border-bottom: 2px solid var(--primary-border); }
+.directory-row { width: 100%; min-height: 48px; display: grid; grid-template-columns: 2ch 1fr auto; align-items: center; gap: 10px; background: transparent; border: 0; border-bottom: 1px solid var(--border-subtle); text-align: left; font-size: 14px; }
+.directory-row:hover, .directory-row:focus-visible { background: var(--primary-soft); }
+.directory-number { color: var(--primary); font: 13px var(--font-mono); }
+.playground-win { background: var(--bg-surface); min-width: 0; border: 1px solid var(--border-strong); border-radius: var(--r-lg); overflow: hidden; box-shadow: 0 6px 20px rgba(31,58,43,.08); }
+.playground-bar { padding: 10px 16px; background: #203d32; color: #f3f5e9; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.playground-bar h2 { margin: 0; font-size: 15px; }
+.playground-bar select { max-width: 46%; width: 7.4em; padding: 6px; background: #2a493b; color: #f3f5e9; border: 1px solid #6c8776; border-radius: 5px; }
 .playground-input-row {
   padding: 16px 20px;
   border-bottom: 0.5px solid var(--border-subtle);
@@ -1221,4 +1144,58 @@ button { cursor: pointer; }
   .mode-grid, .exam-grid { grid-template-columns: 1fr; }
   .kp-article, .chapter-header, .question-card { padding: 20px 16px; }
   .playground-bar { height: auto; padding: 10px 14px; }
+}
+
+/* Reader, navigation and small-screen layouts */
+.mobile-directory { display: none; }
+.theme-toggle-btn svg[hidden] { display: none; }
+.top-nav__links { background: transparent; }
+.nav-tab { height: 38px; }
+.nav-tab.is-active { background: var(--primary-soft); color: var(--primary); box-shadow: none; }
+.brand__mark { border-radius: 7px; }
+.playground-input { min-width: 0; }
+.playground-input:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.playground-tabs { padding: 8px 14px; background: var(--bg-surface); }
+.playground-canvas { min-height: 230px; max-height: 360px; overflow: auto; justify-content: start; background-color: var(--bg-subtle); background-image: radial-gradient(var(--border-strong) .7px, transparent .8px); background-size: 15px 15px; }
+.ast-wrap { margin: auto; }
+.ast-svg { max-height: 230px; }
+.token-stream, .playground-hint { margin: auto; }
+.study-layout { grid-template-columns: minmax(224px,260px) minmax(0,820px); justify-content: center; gap: clamp(16px,3vw,40px); }
+.study-main, .runner-wrap, .kp-article, .chapter-header { min-width: 0; }
+.md-content { font-size: 16px; line-height: 1.85; }
+.mode-card { border-top: 3px solid var(--primary-border); padding: 22px; }
+.mode-card:hover { border-color: var(--primary); }
+.question-card { border-top: 3px solid var(--primary); }
+[data-theme="dark"] :is(.btn--primary,.chapter-nav-btn.is-active,.chip.is-selected,.brand__mark,.option-btn.is-selected .option-btn__key) { color: #14251c; }
+@media (max-width: 960px) {
+  .study-layout { display: block; }
+  .study-sidebar { display: none; }
+  .mobile-directory { display: flex; align-items: center; gap: 12px; color: var(--text-secondary); margin-bottom: 12px; font-size: 14px; }
+  .mobile-directory select { background: var(--bg-surface); padding: 9px; border: 1px solid var(--border-strong); border-radius: 6px; max-width: 76%; }
+  .home-spread { gap: 24px; }
+}
+@media (max-width: 760px) {
+  .home-spread, .directory-grid { grid-template-columns: 1fr; }
+  .home-byline { margin-bottom: 10px; }
+  .home-facts { margin-top: 20px; }
+  .home-intro { margin: 12px 0 18px; }
+  .top-nav { height: auto; }
+  .top-nav__inner { padding: 6px 14px 0; display: grid; grid-template-columns: 1fr auto; gap: 4px; }
+  .top-nav__left { display: contents; }
+  .brand { justify-self: start; }
+  .top-nav__right { grid-row: 1; grid-column: 2; }
+  .top-nav__links { grid-column: 1/-1; grid-row: 2; width: 100%; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); padding: 0; }
+  .nav-tab { padding: 0; height: 44px; font-size: clamp(11px,3.1vw,14px); }
+  .sub-bar { position: static; }
+  .nav-search-btn span,.nav-search-btn kbd { display: none; }
+  .theme-toggle-btn,.nav-search-btn { min-height: 44px; min-width: 44px; justify-content: center; }
+  .sub-bar__inner,.chapter-header__top { flex-wrap: wrap; }
+  .chapter-header__top > div:first-child { flex: 1 1 240px; }
+  .home-directory { padding-top: 16px; }
+  .kp-article { scroll-margin-top: 112px; }
+  .sub-bar__controls,.runner-footer { row-gap: 8px; }
+  .option-btn,.runner-footer .btn,.segmented__item { min-height: 44px; }
+  .playground-tabs .segmented { max-width: 100%; flex-wrap: wrap; }
+  .playground-tabs .segmented__item { padding-inline: 8px; }
+  .directory-count { white-space: nowrap; }
 }

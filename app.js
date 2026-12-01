@@ -98,8 +98,8 @@
     const sun = document.getElementById('themeIconSun');
     const moon = document.getElementById('themeIconMoon');
     if (sun && moon) {
-      sun.hidden = store.theme !== 'dark';
-      moon.hidden = store.theme === 'dark';
+      sun.toggleAttribute('hidden', store.theme !== 'dark');
+      moon.toggleAttribute('hidden', store.theme === 'dark');
     }
   }
   applyTheme();
@@ -249,12 +249,13 @@
   }
 
   function setView(viewName) {
-    if (ui.exam && ui.exam.timerId && viewName !== 'exams') {
-      clearInterval(ui.exam.timerId);
-      ui.exam.timerId = null;
-    }
     ui.view = viewName;
-    navTabs.forEach((btn) => btn.classList.toggle('is-active', btn.dataset.view === viewName));
+    navTabs.forEach((btn) => {
+      const active = btn.dataset.view === viewName;
+      btn.classList.toggle('is-active', active);
+      if (active) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
+    });
     render();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -284,7 +285,8 @@
       } else if (/[0-9]/.test(ch)) {
         let s = '';
         while (i < src.length && /[0-9.]/.test(src[i])) s += src[i++];
-        tokens.push({ type: 'NUM', val: s, cls: 'num' });
+        const valid = /^\d+(?:\.\d*)?$/.test(s);
+        tokens.push({ type: valid ? 'NUM' : 'ERR', val: s, cls: valid ? 'num' : 'op' });
       } else if ('=+-*/'.includes(ch)) {
         tokens.push({ type: ch === '=' ? 'ASSIGN' : 'OP', val: ch, cls: 'op' });
         i++;
@@ -399,25 +401,30 @@
     const asm = [];
     let tempN = 1;
     const opName = { '+': 'ADD', '-': 'SUB', '*': 'MUL', '/': 'DIV' };
+    const operand = (name) => /^\d/.test(name) ? '#' + name : `[${name}]`;
 
     function visit(node) {
       if (node.leaf) return node.label;
       if (node.label === '=') {
         const rhs = visit(node.right);
         ir.push({ code: `${node.left.label} = ${rhs}`, tag: 'ASSIGN' });
-        asm.push({ code: `STORE ${node.left.label}, R1`, tag: 'MEM' });
+        if (node.right.leaf) asm.push({ code: `LOAD R1, ${operand(rhs)}`, tag: 'REG' });
+        asm.push({ code: `STORE ${operand(node.left.label)}, R1`, tag: 'MEM' });
         return node.left.label;
       }
       const l = visit(node.left);
       const r = visit(node.right);
-      const t = 't' + tempN++;
+      // The prefix keeps generated storage distinct from source identifiers.
+      const t = '%t' + tempN++;
       ir.push({ code: `${t} = ${l} ${node.label} ${r}`, tag: opName[node.label] || 'OP' });
-      asm.push({ code: `LOAD R1, ${l}`, tag: 'REG' });
-      asm.push({ code: `${opName[node.label] || 'OP'} R1, ${r}`, tag: 'ALU' });
+      asm.push({ code: `LOAD R1, ${operand(l)}`, tag: 'REG' });
+      asm.push({ code: `${opName[node.label]} R1, ${operand(r)}`, tag: 'ALU' });
+      asm.push({ code: `STORE ${operand(t)}, R1`, tag: 'MEM' });
       return t;
     }
 
-    visit(root);
+    const result = visit(root);
+    if (root.leaf) asm.push({ code: `LOAD R1, ${operand(result)}`, tag: 'REG' });
     return { ir, asm };
   }
 
@@ -431,31 +438,49 @@
       'val = x * 2 + y / 4'
     ];
 
-    appRoot.innerHTML = `
-      <section class="home-stage view-enter">
-        <div class="home-hero">
-          <h1 class="home-hero__title">编译原理</h1>
-          <div class="home-hero__actions">
-            <button class="btn btn--primary" id="homeEnterStudyBtn" type="button">进入学习</button>
-            <button class="btn btn--secondary" id="homeEnterPracticeBtn" type="button">巩固练习</button>
-          </div>
-        </div>
+    const stats = getStats();
+    const chapterModules = [...new Set(CHAPTERS.map((chapter) => chapter.module))];
+    const directory = chapterModules.map((module) => {
+      const chapters = CHAPTERS.filter((chapter) => chapter.module === module);
+      const rows = chapters.map((chapter) => `
+        <button class="directory-row" data-home-chapter="${chapter.id}" type="button">
+          <span class="directory-number">${String(chapter.number).padStart(2, '0')}</span>
+          <span>${MD.escapeHtml(chapter.title.replace(/^第\d+章\s*/, ''))}</span>
+          <span class="directory-count">${chapter.keyPoints.length} 考点</span>
+        </button>`).join('');
+      return `<section class="directory-module"><h3>${MD.escapeHtml(module)}</h3>${rows}</section>`;
+    }).join('');
 
-        <div class="playground-win">
-          <div class="playground-bar">
-            <div class="traffic-lights" aria-hidden="true">
-              <span class="traffic-dot traffic-dot--r"></span>
-              <span class="traffic-dot traffic-dot--y"></span>
-              <span class="traffic-dot traffic-dot--g"></span>
+    appRoot.innerHTML = `
+      <div class="home-stage view-enter">
+        <section class="home-spread">
+          <div class="home-hero">
+            <p class="home-byline">课程复习手册</p>
+            <h1 class="home-hero__title">编译原理</h1>
+            <p class="home-intro">从形式语言到目标代码，按章节梳理考点，用练习和真题检验掌握程度。</p>
+            <div class="home-hero__actions">
+              <button class="btn btn--primary" id="homeEnterStudyBtn" type="button">${stats.masteredKps || store.lastChapterId !== CHAPTERS[0].id ? '继续学习' : '开始学习'} ${ICON.arrowRight}</button>
+              <button class="btn btn--secondary" id="homeEnterPracticeBtn" type="button">巩固练习</button>
             </div>
-            <div class="playground-presets">
-              ${presets.map((p) => `<button class="preset-pill" data-preset="${MD.escapeHtml(p)}" type="button">${MD.escapeHtml(p)}</button>`).join('')}
-            </div>
+            <dl class="home-facts">
+              <div><dt>考点</dt><dd>${stats.totalKps}</dd></div>
+              <div><dt>练习题</dt><dd>${stats.totalQs}</dd></div>
+              <div><dt>真题套卷</dt><dd>${EXAMS.length}</dd></div>
+            </dl>
           </div>
+
+          <section class="playground-win" aria-labelledby="demoHeading">
+            <div class="playground-bar">
+              <h2 id="demoHeading">表达式编译演示</h2>
+              <select id="homePreset" aria-label="选择示例表达式">
+                <option value="">选择示例</option>
+                ${presets.map((p) => `<option value="${MD.escapeHtml(p)}">${MD.escapeHtml(p)}</option>`).join('')}
+              </select>
+            </div>
 
           <div class="playground-input-row">
             <span class="playground-prompt">&gt;_</span>
-            <input class="playground-input" id="homeExprInput" type="text" value="${MD.escapeHtml(ui.homeExpr)}" placeholder="输入任意表达式，例如 pos = init + rate * 60" autocomplete="off" spellcheck="false" />
+            <input class="playground-input" id="homeExprInput" aria-label="算术表达式或赋值语句" type="text" value="${MD.escapeHtml(ui.homeExpr)}" placeholder="输入赋值或四则运算，例如 pos = init + rate * 60" autocomplete="off" spellcheck="false" />
           </div>
 
           <div class="playground-tabs">
@@ -469,8 +494,13 @@
           </div>
 
           <div class="playground-canvas" id="playgroundCanvas"></div>
-        </div>
-      </section>
+          </section>
+        </section>
+        <section class="home-directory">
+          <header><h2>章节目录</h2><span>已掌握 ${stats.masteredKps} / ${stats.totalKps} 个考点</span></header>
+          <div class="directory-grid">${directory}</div>
+        </section>
+      </div>
     `;
 
     function updatePlayground() {
@@ -495,7 +525,7 @@
       try {
         const ast = parseExpression(tokens);
         if (ui.homeStage === 'ast') {
-          meta.textContent = '悬停节点可交互查看';
+          meta.textContent = '根节点 → 操作数';
           canvas.innerHTML = renderAstSvg(ast);
         } else {
           const { ir, asm } = genIrAndAsm(ast);
@@ -526,11 +556,20 @@
       updatePlayground();
     };
 
-    appRoot.querySelectorAll('[data-preset]').forEach((btn) => {
+    const preset = document.getElementById('homePreset');
+    preset.onchange = () => {
+      if (!preset.value) return;
+      ui.homeExpr = input.value = preset.value;
+      preset.value = '';
+      updatePlayground();
+    };
+
+    appRoot.querySelectorAll('[data-home-chapter]').forEach((btn) => {
       btn.onclick = () => {
-        ui.homeExpr = btn.dataset.preset;
-        input.value = ui.homeExpr;
-        updatePlayground();
+        ui.knowledgeChapterId = store.lastChapterId = btn.dataset.homeChapter;
+        ui.knowledgeFilter = 'all';
+        saveState();
+        setView('knowledge');
       };
     });
 
@@ -559,34 +598,6 @@
 
     subNav.classList.add('is-hidden');
     subNavInner.innerHTML = '';
-
-    // Interactive 9-Chapter Compiler Pipeline Strip
-    const pipelineHtml = `
-      <section class="pipeline-strip" aria-label="编译原理知识链路">
-        <div class="pipeline-strip__head">
-          <span class="pipeline-strip__title">编译全链路导航 · 点击任意章节切换</span>
-          <span class="meta-label">总掌握 <strong style="color:var(--emerald);">${s.masteredKps}/${s.totalKps}</strong>（${s.kpPct}%）· 已练 ${s.answeredQs}/${s.totalQs} 题</span>
-        </div>
-        <div class="pipeline-nodes">
-          ${CHAPTERS.map((c) => {
-            const cKps = c.keyPoints || [];
-            const cDone = cKps.filter((k) => store.masteredKps.includes(k.id)).length;
-            const cPct = cKps.length ? Math.round((cDone / cKps.length) * 100) : 0;
-            const shortName = c.title.replace(/^第\d+章\s*/, '').replace(/基本概念$/, '概述');
-            return `
-              <button class="pipe-node ${c.id === ch.id ? 'is-active' : ''}" data-select-ch="${c.id}" type="button" title="${MD.escapeHtml(c.title)}">
-                <div class="pipe-node__top">
-                  <span>0${c.number}</span>
-                  <span>${cDone}/${cKps.length}</span>
-                </div>
-                <div class="pipe-node__name">${MD.escapeHtml(shortName)}</div>
-                <div class="pipe-node__bar"><div class="pipe-node__fill" style="width:${cPct}%"></div></div>
-              </button>
-            `;
-          }).join('')}
-        </div>
-      </section>
-    `;
 
     const filteredKps = allKps.filter((kp) => {
       if (ui.knowledgeFilter === 'core' && kp.importance < 3) return false;
@@ -639,7 +650,9 @@
 
     appRoot.innerHTML = `
       <div class="page-wrap view-enter">
-        ${pipelineHtml}
+        <label class="mobile-directory">课程目录
+          <select id="mobileChapter">${CHAPTERS.map((c) => `<option value="${c.id}" ${c.id === ch.id ? 'selected' : ''}>${MD.escapeHtml(c.title)}</option>`).join('')}</select>
+        </label>
         <div class="study-layout">
           <aside class="study-sidebar" aria-label="课程目录">
             <div class="sidebar-summary">
@@ -699,6 +712,9 @@
       </div>
     `;
 
+    document.getElementById('mobileChapter').onchange = (e) => {
+      appRoot.querySelector(`[data-select-ch="${e.target.value}"]`).click();
+    };
     const resumeBtn = document.getElementById('sidebarResumeBtn');
     if (resumeBtn) resumeBtn.onclick = () => resumeLastPractice();
 
@@ -1132,7 +1148,10 @@
       </div>
     `;
 
-    document.getElementById('modeSeqBtn').onclick = () => startPracticeSession('按章节顺序练习', 'sequential', QUESTIONS.map((q) => q.id));
+    document.getElementById('modeSeqBtn').onclick = () => {
+      const ordered = CHAPTERS.flatMap((ch) => QUESTIONS.filter((q) => q.chapterId === ch.id));
+      startPracticeSession('按章节顺序练习', 'sequential', ordered.map((q) => q.id));
+    };
     document.getElementById('modeRandBtn').onclick = () => startPracticeSession('随机 25 题', 'random', shuffleArray(QUESTIONS.map((q) => q.id)).slice(0, 25));
     document.getElementById('modeUnansBtn').onclick = () => startPracticeSession('未做题目', 'unanswered', unansweredIds);
     document.getElementById('modeWrongBtn').onclick = () => startPracticeSession('错题重练', 'wrong', store.wrongIds.filter((id) => QUESTION_MAP.has(id)));
@@ -1413,6 +1432,7 @@
       index: 0,
       answers: {},
       flagged: [],
+      deadline: Date.now() + (ex.durationMinutes || 120) * 60000,
       remainingSec: (ex.durationMinutes || 120) * 60,
       submitted: false,
       selfGrades: {},
@@ -1420,7 +1440,7 @@
     };
     ui.exam.timerId = setInterval(() => {
       if (!ui.exam || ui.exam.submitted) return;
-      ui.exam.remainingSec = Math.max(0, ui.exam.remainingSec - 1);
+      ui.exam.remainingSec = Math.max(0, Math.ceil((ui.exam.deadline - Date.now()) / 1000));
       const t = document.getElementById('examTimerDisplay');
       if (t) { t.textContent = formatClock(ui.exam.remainingSec); t.classList.toggle('is-urgent', ui.exam.remainingSec < 600); }
       if (ui.exam.remainingSec === 0) submitExam();
@@ -1435,7 +1455,7 @@
   }
 
   function submitExam() {
-    if (!ui.exam) return;
+    if (!ui.exam || ui.exam.submitted) return;
     if (ui.exam.timerId) { clearInterval(ui.exam.timerId); ui.exam.timerId = null; }
     ui.exam.submitted = true;
     let objTotal = 0, objRight = 0;
@@ -1451,7 +1471,7 @@
     const prev = store.examRecords[ui.exam.examObj.id] || { attempts: 0, bestObjPct: 0 };
     store.examRecords[ui.exam.examObj.id] = { attempts: prev.attempts + 1, bestObjPct: Math.max(prev.bestObjPct || 0, pct), lastSubmittedAt: Date.now() };
     saveState();
-    renderExamReport();
+    if (ui.view === 'exams') renderExamReport();
   }
 
   function renderExamRunner() {
@@ -1900,5 +1920,4 @@
   });
 
   render();
-  window.addEventListener('load', () => { if (window.katex) render(); });
 })();

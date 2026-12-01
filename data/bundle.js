@@ -2657,2616 +2657,433 @@ window.COMPILER_REVIEW_DATA = {
     "version": "1.0",
     "questions": [
       {
-        "id": "q-examA-001",
+        "id": "q-ch02-021",
         "chapterId": "ch02",
         "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "符号串运算",
-          "连接"
-        ],
-        "stem": "设 $x=ab$，$y=ba$，则 $xy$ 为（ ）。",
-        "options": [
-          "A. abba",
-          "B. abab",
-          "C. baab",
-          "D. baba"
-        ],
-        "images": [],
-        "answer": "A",
-        "analysis": "连接运算按“先 $x$ 后 $y$”的顺序拼接：$xy=ab\\cdot ba=abba$。选项 B 是 $xy$ 的字符重排，C 是 $yx$，均不符合连接的定义。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examA-002",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "字母表",
-          "闭包"
-        ],
-        "stem": "对任意字母表 $\\Sigma$，$\\Sigma^0$ 等于（ ）。",
-        "options": [
-          "A. $\\varnothing$",
-          "B. $\\{\\varepsilon\\}$",
-          "C. $\\varepsilon$",
-          "D. $\\Sigma$"
-        ],
-        "images": [],
-        "answer": "B",
-        "analysis": "$\\Sigma^n$ 表示长度为 $n$ 的串的集合。$n=0$ 时只有长度为零的空串，故 $\\Sigma^0=\\{\\varepsilon\\}$。注意空串 $\\varepsilon$ 是串，$\\{\\varepsilon\\}$ 才是集合，二者不能混为一谈。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examA-003",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "上下文无关文法",
-          "产生式"
-        ],
-        "stem": "上下文无关文法的每条产生式左部必须是（ ）。",
-        "options": [
-          "A. 任意符号串",
-          "B. 一个终结符",
-          "C. 一个非终结符",
-          "D. 至少两个非终结符"
-        ],
-        "images": [],
-        "answer": "C",
-        "analysis": "2 型文法（上下文无关文法）要求每条产生式形如 $A\\to\\beta$，其中 $A\\in V_N$ 是单个非终结符，$\\beta\\in(V_N\\cup V_T)^*$。左部若为任意串则是 0 型，若受长度限制则为 1 型；左部为终结符不符合文法定义。",
-        "keyPointIds": [
-          "ch02-kp08"
-        ]
-      },
-      {
-        "id": "q-examA-004",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "句子",
-          "句型"
-        ],
-        "stem": "由开始符号推导出的、仅含终结符的符号串称为（ ）。",
-        "options": [
-          "A. 句柄",
-          "B. 句子",
-          "C. 活前缀",
-          "D. 项目"
-        ],
-        "images": [],
-        "answer": "B",
-        "analysis": "句型的定义是可由开始符号推导出的符号串，允许含非终结符；当其中不含非终结符（只含终结符）时称为句子。句柄是某右句型中待归约的直接短语；活前缀是规范句型不超过句柄末端的后缀；项目是产生式加点。",
-        "keyPointIds": [
-          "ch02-kp04"
-        ]
-      },
-      {
-        "id": "q-examA-005",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
+        "type": "计算与构造题",
         "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
         "tags": [
-          "句柄",
-          "简单子树"
+          "文法构造",
+          "无符号数",
+          "浮点数"
         ],
-        "stem": "某右句型中，给定语法树的最左简单子树的叶子序列是该句型的（ ）。",
-        "options": [
-          "A. 任意短语",
-          "B. 最长短语",
-          "C. 句柄",
-          "D. 开始符号"
-        ],
-        "images": [],
-        "answer": "C",
-        "analysis": "简单子树的根只有一层子结点，对应一次产生式展开，其叶子序列是直接短语。规范归约每一步归约当前右句型中最左的直接短语，因此“最左简单子树的叶子序列”就是句柄。注意不是任意短语，也不是最长短语。",
-        "keyPointIds": [
-          "ch02-kp05",
-          "ch02-kp04"
-        ]
-      },
-      {
-        "id": "q-examA-006",
-        "chapterId": "ch04",
-        "chapterTitle": "第4章 词法分析",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "词法分析器",
-          "记号流"
-        ],
-        "stem": "词法分析器通常向语法分析器输出（ ）。",
-        "options": [
-          "A. 目标代码",
-          "B. 语法树",
-          "C. 字符编码表",
-          "D. 记号（token）流"
-        ],
-        "images": [],
-        "answer": "D",
-        "analysis": "词法分析器扫描字符流，识别单词并输出记号流，每个记号一般包含种别编码和属性值（如标识符名字、常数数值）。语法树由语法分析器构造，目标代码由后端生成。",
-        "keyPointIds": [
-          "ch04-kp04",
-          "ch04-kp07",
-          "ch04-kp01"
-        ]
-      },
-      {
-        "id": "q-examA-007",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "ε-闭包",
-          "ε-NFA"
-        ],
-        "stem": "图 A1 中，状态 2 的 $\\varepsilon$-闭包是（ ）。",
-        "options": [
-          "A. $\\{2\\}$",
-          "B. $\\{0,1,2\\}$",
-          "C. $\\{1,2\\}$",
-          "D. $\\{1\\}$"
-        ],
-        "images": [
-          "images/5716ab6ab4342f79-page-001.png"
-        ],
-        "answer": "C",
-        "analysis": "$\\varepsilon$-闭包从状态 2 出发，包含 2 自身；沿空边只能到达 1（图中 $2\\xrightarrow{\\varepsilon}1$），1 没有外出空边，故 $E(2)=\\{2,1\\}$。0 只能经空边到达 1，从 2 无法回到 0，因此不含 0。",
-        "keyPointIds": [
-          "ch03-kp04"
-        ]
-      },
-      {
-        "id": "q-examA-008",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "FIRST集"
-        ],
-        "stem": "设 $S\\to aA\\mid b$，$A\\to c\\mid\\varepsilon$，则 $\\mathrm{FIRST}(S)$ 是（ ）。",
-        "options": [
-          "A. $\\{a,b,c\\}$",
-          "B. $\\{a,b\\}$",
-          "C. $\\{a,b,\\varepsilon\\}$",
-          "D. $\\{c,\\varepsilon\\}$"
-        ],
-        "images": [],
-        "answer": "B",
-        "analysis": "$S$ 的两个候选式分别以终结符 $a$、$b$ 开头，且都不可空，所以 $\\mathrm{FIRST}(S)=\\{a,b\\}$。$c$ 属于 $\\mathrm{FIRST}(A)$ 而不属于 $\\mathrm{FIRST}(S)$；$\\mathrm{FIRST}$ 集中一般不必写 $\\varepsilon$，且 $S$ 不可空。",
-        "keyPointIds": [
-          "ch05-kp03"
-        ]
-      },
-      {
-        "id": "q-examA-009",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "LR(0)项目",
-          "移进项目"
-        ],
-        "stem": "LR(0) 项目 $A\\to\\alpha\\cdot a\\beta$ 中 $a$ 为终结符，该项目属于（ ）。",
-        "options": [
-          "A. 归约项目",
-          "B. 接受项目",
-          "C. 移进项目",
-          "D. 空产生式项目"
-        ],
-        "images": [],
-        "answer": "C",
-        "analysis": "圆点后是终结符，表示下一步可以读入 $a$ 并移进，故为移进项目。圆点在产生式最右端（$A\\to\\alpha\\cdot$）是归约项目；$S'\\to S\\cdot$ 是接受项目；圆点后为非终结符则是待约项目。",
-        "keyPointIds": [
-          "ch05-kp06"
-        ]
-      },
-      {
-        "id": "q-examA-010",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "LALR(1)",
-          "同核心合并"
-        ],
-        "stem": "将规范 LR(1) 项目集中具有相同 LR(0) 核心的状态合并，得到的分析方法是（ ）。",
-        "options": [
-          "A. LL(1)",
-          "B. LR(0)",
-          "C. SLR(1)",
-          "D. LALR(1)"
-        ],
-        "images": [],
-        "answer": "D",
-        "analysis": "LALR(1) 的构造就是在规范 LR(1) 项目集规范族中，把 LR(0) 核心相同的状态合并，并将对应项目的展望符集合取并集。合并后状态数减少，但可能引入归约/归约冲突。SLR(1) 则是直接用 FOLLOW 集限制 LR(0) 归约。",
-        "keyPointIds": [
-          "ch05-kp09",
-          "ch05-kp06"
-        ]
-      },
-      {
-        "id": "q-examA-011",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "多选题",
-        "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "语言运算",
-          "连接",
-          "闭包"
-        ],
-        "stem": "关于语言的运算，恒成立的有（ ）。",
-        "options": [
-          "A. $L\\{\\varepsilon\\}=L$",
-          "B. $L\\varnothing=\\varnothing$",
-          "C. $L_1L_2=L_2L_1$",
-          "D. $L^*=\\{\\varepsilon\\}\\cup L^+$"
-        ],
-        "images": [],
-        "answer": "ABD",
-        "analysis": "A：与 $\\{\\varepsilon\\}$ 连接不改变任何串，成立。B：与空集连接得不到任何串，成立。D：闭包定义为 $\\bigcup_{i\\ge0}L^i$，正闭包为 $\\bigcup_{i\\ge1}L^i$，二者只差 $L^0=\\{\\varepsilon\\}$，成立。C：连接一般不可交换，如 $L_1=\\{a\\}$、$L_2=\\{b\\}$ 时 $L_1L_2=\\{ab\\}\\ne\\{ba\\}$。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examA-012",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "多选题",
-        "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "语言类",
-          "等价表达能力"
-        ],
-        "stem": "下列模型在语言表达能力上等价的有（ ）。",
-        "options": [
-          "A. 正则表达式",
-          "B. 有限自动机",
-          "C. 正规文法",
-          "D. 任意上下文无关文法"
-        ],
-        "images": [],
-        "answer": "ABC",
-        "analysis": "正则表达式、DFA/NFA、正规文法（3 型文法）三者刻画的语言类完全相同，都是正则语言。任意上下文无关文法（2 型）能生成 $\\{a^nb^n\\}$ 等非正则语言，表达能力严格更强，故不与前三者等价。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examA-013",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "多选题",
-        "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "LL(1)",
-          "预测分析表",
-          "SELECT集"
-        ],
-        "stem": "构造 LL(1) 预测分析表需要用到的有（ ）。",
-        "options": [
-          "A. 候选式的 FIRST 集",
-          "B. 非终结符的 FOLLOW 集",
-          "C. LR(0) 项目集规范族",
-          "D. 候选式能否推导空串的信息"
-        ],
-        "images": [],
-        "answer": "ABD",
-        "analysis": "对产生式 $A\\to\\alpha$，若 $\\alpha$ 不能推出 $\\varepsilon$，则把该产生式填入 $\\mathrm{FIRST}(\\alpha)$ 中的终结符列；若 $\\alpha$ 可空，还要填入 $\\mathrm{FOLLOW}(A)$ 的列。因此需要 FIRST、FOLLOW 和可空性信息。LR(0) 项目集规范族属于自底向上 LR 分析，与 LL(1) 表无关。",
-        "keyPointIds": [
-          "ch05-kp04"
-        ]
-      },
-      {
-        "id": "q-examA-014",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "文法四元组",
-          "产生式"
-        ],
-        "stem": "文法四元组 $G=(V_N,V_T,P,S)$ 中，$P$ 表示______。",
+        "stem": "请写出无符号整数和浮点数的文法。",
         "options": [],
-        "images": [],
-        "answer": "产生式集合",
-        "analysis": "$V_N$ 是非终结符集合，$V_T$ 是终结符集合，$P$ 是产生式（规则）的有限集合，$S\\in V_N$ 是开始符号。产生式刻画了文法符号之间的替换关系。",
+        "images": [
+          "images/b483905eff919186-page-026.png"
+        ],
+        "answer": "无符号整数：$N\\to ND\\mid D$，$D\\to0\\mid1\\mid\\cdots\\mid9$。\n浮点数可写成：$F\\to N.N\\mid N$（也可加上指数部分 $F\\to N.N\\,E\\mid N\\,E$，$E\\to eN\\mid e{-}N$）。一种更完整的写法：\n$F\\to N.N\\mid N.N\\,E\\mid N\\,E$，$E\\to e\\,N\\mid e\\,{-}\\,N$，$N\\to ND\\mid D$，$D\\to0\\mid\\cdots\\mid9$。",
+        "analysis": "无符号整数由一位或多位数字组成，用左递归 $N\\to ND\\mid D$ 保证至少一位且可任意长。浮点数在整数部分后加小数点和小数部分；若支持指数，再引入 $E\\to eN$（或带符号指数）。注意文法只描述形式，不负责数值范围检查。",
         "keyPointIds": [
-          "ch02-kp08",
           "ch02-kp02"
         ]
       },
       {
-        "id": "q-examA-015",
+        "id": "q-ch02-022",
         "chapterId": "ch02",
         "chapterTitle": "第2章 形式语言基础",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
         "tags": [
-          "空串",
-          "串长"
+          "语言与文法",
+          "对应关系"
         ],
-        "stem": "空串的长度 $|\\varepsilon|=$______。",
+        "stem": "语言和文法之间的对应关系是什么？",
         "options": [],
         "images": [],
-        "answer": "0",
-        "analysis": "空串是不含任何符号的串，按串长定义其长度为 0。注意区分空串 $\\varepsilon$（长度 0）与空集 $\\varnothing$（不含任何元素）。",
+        "answer": "文法和语言之间不存在一一对应关系。一个语言的语法可以由多种不同的文法来描述，而一个给定的文法所描述的语言是唯一的。语言的完整含义还包括语义，文法只是阐明语法的形式化工具。",
+        "analysis": "文法 $G$ 的语言 $L(G)$ 是由 $G$ 唯一确定的；但反过来，给定语言 $L$，可以有无数个等价文法（例如改变非终结符名字、增删无用产生式、等价变换）。因此“语言 $\\to$ 文法”是一对多，“文法 $\\to$ 语言”是多对一。语义不由文法单独决定。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch02-kp02"
         ]
       },
       {
-        "id": "q-examA-016",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "最右推导",
-          "规范规约"
-        ],
-        "stem": "最右推导的逆过程称为______规约。",
-        "options": [],
-        "images": [],
-        "answer": "规范（最左）",
-        "analysis": "最右推导（规范推导）每步替换最右非终结符；把它反过来看，就是从句子出发，每步归约当前句柄，而句柄正是最左直接短语，所以逆过程称为规范规约，也称最左归约。",
-        "keyPointIds": [
-          "ch02-kp03"
-        ]
-      },
-      {
-        "id": "q-examA-017",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "DFA最小化",
-          "不可达状态"
-        ],
-        "stem": "DFA 最小化前应先删除从初态______的状态。",
-        "options": [],
-        "images": [],
-        "answer": "不可达",
-        "analysis": "DFA 最小化的第一步是删除不可达状态：这些状态从初态出发任何输入串都到不了，保留它们不影响识别语言，却会干扰等价类划分。之后才是初始划分（终态/非终态）和逐步细化。",
-        "keyPointIds": [
-          "ch03-kp06"
-        ]
-      },
-      {
-        "id": "q-examA-018",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "LR(1)",
-          "展望符"
-        ],
-        "stem": "LR(1) 中的“1”表示向前查看______个输入符号。",
-        "options": [],
-        "images": [],
-        "answer": "1",
-        "analysis": "LR(1) 项目形如 $[A\\to\\alpha\\cdot\\beta,a]$，其中 $a$ 是展望符，表示归约成 $A$ 之后紧跟的一个输入符号。因此“1”指向前查看 1 个符号；LR(k) 则看 $k$ 个。",
-        "keyPointIds": [
-          "ch05-kp08",
-          "ch05-kp07",
-          "ch05-kp09"
-        ]
-      },
-      {
-        "id": "q-examA-019",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "二义性",
-          "最左推导"
-        ],
-        "stem": "同一句子存在两个不同的最左推导，就能证明该文法有二义性。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "正确",
-        "analysis": "最左推导与语法树是一一对应的：给定语法树，按“先展开最左非终结符”的规则得到唯一的最左推导。若同一句子有两个不同的最左推导，就对应两棵不同的语法树，按定义即为二义性文法。",
-        "keyPointIds": [
-          "ch02-kp06"
-        ]
-      },
-      {
-        "id": "q-examA-020",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "短语",
-          "直接短语"
-        ],
-        "stem": "任意一个短语都是直接短语。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "错误",
-        "analysis": "短语对应任意非终结符根子树的叶子序列，可以经过多步推导；直接短语只对应简单子树（根的直接子结点即叶子），即一步推导。多步推导得到的短语一般不是直接短语，如 $E\\Rightarrow E+T\\Rightarrow E+T*F$ 中 $E+T*F$ 是短语，但直接短语只有 $T*F$。",
-        "keyPointIds": [
-          "ch02-kp05"
-        ]
-      },
-      {
-        "id": "q-examA-021",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "ε边消除",
-          "终态"
-        ],
-        "stem": "图 A1 中，消去空边后状态 0 和 2 也应列为终态。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [
-          "images/5716ab6ab4342f79-page-001.png"
-        ],
-        "answer": "正确",
-        "analysis": "原终态是 1。消去 $\\varepsilon$ 边时，若某状态的 $\\varepsilon$-闭包含有原终态，则该状态应成为新终态。$E(0)=\\{0,1\\}$、$E(2)=\\{1,2\\}$ 都含 1，所以 0、2 均应标为终态（1 本身也是）。",
-        "keyPointIds": [
-          "ch03-kp01"
-        ]
-      },
-      {
-        "id": "q-examA-022",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "左递归",
-          "LL(1)"
-        ],
-        "stem": "消除左递归后所得文法一定是 LL(1) 文法。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "错误",
-        "analysis": "消除左递归只是消除了一类无限循环，并不保证 SELECT 集互不相交。改写后仍可能存在 FIRST/FIRST 冲突或 FIRST/FOLLOW 冲突，需要进一步提取左公因子、改写文法，甚至该语言本身就不是 LL(1) 语言。",
-        "keyPointIds": [
-          "ch05-kp04"
-        ]
-      },
-      {
-        "id": "q-examA-023",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "SLR(1)",
-          "FOLLOW集"
-        ],
-        "stem": "SLR(1) 在每个归约项目上都使用该项目自身的 LR(1) 展望符。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "错误",
-        "analysis": "SLR(1) 并不携带项目级展望符，而是在归约项目 $A\\to\\alpha\\cdot$ 上统一使用产生式左部非终结符的 $\\mathrm{FOLLOW}(A)$ 来决定归约列。项目自身的 LR(1) 展望符是规范 LR(1)/LALR(1) 的做法。",
-        "keyPointIds": [
-          "ch05-kp07"
-        ]
-      },
-      {
-        "id": "q-examA-024",
+        "id": "q-ch02-023",
         "chapterId": "ch02",
         "chapterTitle": "第2章 形式语言基础",
         "type": "计算与构造题",
         "difficulty": 2,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
         "tags": [
-          "最左推导",
-          "语法树",
-          "短语",
-          "句柄"
+          "左线性文法",
+          "标识符"
         ],
-        "stem": "给定文法 $S\\to AB,\\ A\\to aA\\mid a,\\ B\\to b$，考虑句子 $aab$。\n（1）分别写出最左推导和最右推导；\n（2）画出语法树，列出所有以非终结符为根的子树及简单子树（用根结点位置区分同名结点）；\n（3）列出所有短语、直接短语及句柄，重复的串须注明位置。",
+        "stem": "写出用来生成标识符的左线性文法。",
         "options": [],
-        "images": [],
-        "answer": "（1）最左推导：$S\\Rightarrow AB\\Rightarrow aAB\\Rightarrow aaB\\Rightarrow aab$；最右推导：$S\\Rightarrow AB\\Rightarrow Ab\\Rightarrow aAb\\Rightarrow aab$。\n（2）语法树根为 $S$，左子 $A_1$，右子 $B$；$A_1$ 的子结点为 $A_2$ 与 $a_1$，$A_2$ 的子结点为 $a_2$，$B$ 的子结点为 $b_3$。以非终结符为根的完整子树共 4 棵：$S$、$A_1$、$A_2$、$B$；简单子树为 $A_2\\to a_2$ 与 $B\\to b_3$。\n（3）短语：$aab$（位置 1–3）、$aa$（1–2）、$a$（2）、$b$（3）；直接短语：$a$（2）、$b$（3）；句柄：$a$（2）。",
-        "analysis": "先确认句子推导：两条推导都得到 $aab$，说明 $aab\\in L(G)$。画树时自顶向下按产生式展开：$S\\to AB$，$A\\to aA$，内层 $A\\to a$，$B\\to b$。\n短语的判定：看每个非终结符根子树的完整叶子序列。$S$ 的叶子是 $aab$；$A_1$ 的叶子是 $aa$；$A_2$ 的叶子是第二个 $a$；$B$ 的叶子是 $b$。第一个 $a$ 单独不是任何非终结符根子树的完整叶子序列，所以不是短语。\n直接短语对应简单子树（根的直接子结点就是叶子）：$A_2\\to a_2$ 与 $B\\to b_3$。最左直接短语是 $a_2$，即句柄。规范归约序列为 $aab\\Rightarrow aaB\\Rightarrow aAB\\Rightarrow AB\\Rightarrow S$。",
+        "images": [
+          "images/b483905eff919186-page-026.png"
+        ],
+        "answer": "设标识符以字母开头、后接字母或数字，一种左线性文法为：\n$I\\to I\\,L\\mid I\\,D\\mid L$，$L\\to A\\mid B\\mid\\cdots\\mid Z$，$D\\to0\\mid1\\mid\\cdots\\mid9$。\n其中 $I$ 是标识符，$L$ 是字母，$D$ 是数字；第一条产生式也可拆成 $I\\to IL\\mid ID\\mid L$。",
+        "analysis": "左线性文法的产生式形如 $A\\to B\\alpha$（非终结符在左、终结符在右），从开始符号出发不断在左侧“生长”出新字符。这里用 $I\\to IL$、$I\\to ID$ 追加字母/数字，用 $I\\to L$ 收尾，保证首字符是字母。若严格只允许 $A\\to Ba$ 形式，可把 $L,D$ 展开为具体字母/数字。",
         "keyPointIds": [
-          "ch02-kp05",
-          "ch02-kp04",
-          "ch02-kp06"
+          "ch02-kp07",
+          "ch02-kp02"
         ]
       },
       {
-        "id": "q-examA-025",
+        "id": "q-ch03-009",
         "chapterId": "ch03",
         "chapterTitle": "第3章 自动机基础",
         "type": "计算与构造题",
         "difficulty": 3,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
         "tags": [
-          "ε-NFA",
-          "子集构造法",
+          "正则表达式",
+          "DFA构造",
+          "形式化描述"
+        ],
+        "stem": "设有语言 $L=\\{\\alpha\\mid\\alpha\\in\\{0,1\\}^+$，且 $\\alpha$ 不以 0 开头，但以 00 结尾 $\\}$。\n（1）写出描述 $L$ 的正规表达式；\n（2）构造识别 $L$ 的 DFA，要求给出详细过程，画出构造过程中的 NFA、DFA 状态转换图，并给出 DFA 的形式化描述。",
+        "options": [],
+        "images": [
+          "images/b483905eff919186-page-022.png"
+        ],
+        "answer": "（1）$1(0\\mid1)^*00$。\n（2）NFA：先读 1，再任意读 0/1，最后连续读两个 0。子集构造后取状态：$q_0$（初态，尚无有效前缀）、$q_1$（已读首 1）、$q_2$（末尾已有一个 0）、$q_3$（末尾已有两个 0，终态）、$q_d$（死状态）。转移：$q_0\\xrightarrow{1}q_1,q_0\\xrightarrow{0}q_d$；$q_1\\xrightarrow{1}q_1,q_1\\xrightarrow{0}q_2$；$q_2\\xrightarrow{1}q_1,q_2\\xrightarrow{0}q_3$；$q_3\\xrightarrow{1}q_1,q_3\\xrightarrow{0}q_3$；$q_d\\xrightarrow{0,1}q_d$。DFA 形式化描述：$M=(\\{q_0,q_1,q_2,q_3,q_d\\},\\{0,1\\},\\delta,q_0,\\{q_3\\})$，$\\delta$ 如上。",
+        "analysis": "先按语言条件构造：首字符必须是 1（排除空串和以 0 开头的串），中间任意，最后两位必须是 00。正则式 $1(0|1)^*00$ 直接对应“1 + 任意中间 + 00”。\nNFA 可按连接、闭包、连接的顺序用 Thompson 构造法拼出；确定化时用子集法，关键是跟踪“当前已匹配到末尾 00 的哪个位置”。$q_2$ 表示末尾一个 0，$q_3$ 表示末尾两个 0；若在 $q_2$ 读到 1，说明末尾不是 0，回到 $q_1$；在 $q_3$ 读到 1 也回到 $q_1$，读到 0 继续保持终态（末尾仍是 00）。\n死状态 $q_d$ 用于接收以 0 开头的非法串，保证 DFA 完整。",
+        "keyPointIds": [
+          "ch03-kp02",
+          "ch03-kp03"
+        ]
+      },
+      {
+        "id": "q-ch03-010",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
+        "tags": [
+          "正则表达式",
+          "NFA",
+          "子集构造",
+          "DFA最小化"
+        ],
+        "stem": "设字母表 $\\Sigma=\\{a,b\\}$，求以 $aa$ 或 $ab$ 结尾的字的正规集。\n（1）写出描述该语言的正规式；\n（2）构造该正规式对应的 NFA；\n（3）将 NFA 确定化（画出 DFA）；\n（4）将 DFA 最小化（画出最小化后的 DFA）。",
+        "options": [],
+        "images": [
+          "images/b483905eff919186-page-024.png"
+        ],
+        "answer": "（1）$(a\\mid b)^*a(a\\mid b)$。\n（2）NFA 由“任意前缀”、一个 $a$、最后一个 $a$ 或 $b$ 串联而成，终态为最后一条边到达的状态。\n（3）最小 DFA 取四个状态：$A$（初态，尚无可用的末尾模式）、$B$（末尾一个 $a$）、$C$（末尾 $aa$，终态）、$D$（末尾 $ab$，终态）。转移：$A\\xrightarrow{a}B,A\\xrightarrow{b}A$；$B\\xrightarrow{a}C,B\\xrightarrow{b}D$；$C\\xrightarrow{a}C,C\\xrightarrow{b}D$；$D\\xrightarrow{a}B,D\\xrightarrow{b}A$。\n（4）$A,B$ 非终态，$C,D$ 终态；$A$ 与 $B$ 由输入 $a$ 区分（$A\\to B$ 非终态，$B\\to C$ 终态）；$C$ 与 $D$ 由输入 $b$ 区分（$C\\to D$ 终态，$D\\to A$ 非终态）。四个状态两两可分，已最小。",
+        "analysis": "语言“以 aa 或 ab 结尾”等价于“倒数第二个字符是 a”，因此正则式 $(a|b)^*a(a|b)$。也可理解为任意前缀后接 a，再接一个任意字符。\n构造 DFA 时只需记住“最近读入的后缀属于哪一类”：$A$ 表示还没有可用的 a（初始或刚出现 bb 等），$B$ 表示最后一个字符是 a 但还不确定前一个，$C$ 表示末尾 aa，$D$ 表示末尾 ab。读入新字符后按“保留最后两位”更新。\n最小化：初态 $A$ 与 $B$ 都非终态，但读 a 后 $A$ 到非终态、$B$ 到终态，可分；$C,D$ 都终态，读 b 后 $C$ 到终态、$D$ 到非终态，可分。故四个状态都不能合并。",
+        "keyPointIds": [
+          "ch03-kp05",
+          "ch03-kp06",
+          "ch03-kp02"
+        ]
+      },
+      {
+        "id": "q-ch03-011",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
+        "tags": [
+          "NFA",
+          "子集构造",
           "DFA最小化",
           "正则表达式"
         ],
-        "stem": "图 A1（见试卷第 1、2 页）是一个 $\\varepsilon$-NFA，字母表为 $\\{a,b\\}$。\n（1）求各状态的 $\\varepsilon$-闭包；按 $\\delta'(q,x)=E(\\delta(E(q),x))$ 消去空边，写出转移表与新终态集；\n（2）对无空边 NFA 用子集法确定化，列出可达子集并画完整 DFA 状态图；\n（3）最小化上述 DFA，画出最小状态图，写出等价正则表达式。",
+        "stem": "设字母表 $\\Sigma=\\{a,b\\}$，给出 $\\Sigma$ 上的正则式 $(a^*\\mid b^*)b(ba)^*$。\n（1）构造该正则式对应的 NFA（画出转换图）；\n（2）将 NFA 确定化（画出 DFA 转换图）；\n（3）将 DFA 最小化（画出最小化后的转换图）。",
         "options": [],
         "images": [
-          "images/5716ab6ab4342f79-page-001.png",
-          "images/5716ab6ab4342f79-page-002.png"
+          "images/b483905eff919186-page-027.png",
+          "images/b483905eff919186-page-028.png",
+          "images/b483905eff919186-page-029.png"
         ],
-        "answer": "（1）$E(0)=\\{0,1\\}$，$E(1)=\\{1\\}$，$E(2)=\\{1,2\\}$；新终态集 $F'=\\{0,1,2\\}$（三个闭包都含原终态 1）。消空边转移表：\n| 状态 | a | b |\n|---|---|---|\n| →*0 | {1,2} | ∅ |\n| *1 | {1,2} | ∅ |\n| *2 | {1,2} | {1} |\n（2）可达子集：$X=\\{0\\}$，$Y=\\{1,2\\}$，$Z=\\{1\\}$，$D=\\varnothing$；初态 $X$，终态 $X,Y,Z$。转移：$X\\xrightarrow{a}Y,X\\xrightarrow{b}D$；$Y\\xrightarrow{a}Y,Y\\xrightarrow{b}Z$；$Z\\xrightarrow{a}Y,Z\\xrightarrow{b}D$；$D\\xrightarrow{a,b}D$。\n（3）初始划分 $\\{\\{X,Y,Z\\},\\{D\\}\\}$；$b$ 把 $Y$ 与 $X,Z$ 分开，$X,Z$ 在 $a,b$ 上目标相同，合并为 $U$，$Y$ 记为 $V$。最小区划 $\\{\\{X,Z\\},\\{Y\\},\\{D\\}\\}$：$U\\xrightarrow{a}V,U\\xrightarrow{b}D$；$V\\xrightarrow{a}V,V\\xrightarrow{b}U$；$D\\xrightarrow{a,b}D$。等价正则表达式为 $(a\\mid ab)^*$。",
-        "analysis": "消空边公式 $\\delta'(q,x)=E(\\delta(E(q),x))$ 的含义是：先取 $q$ 的闭包，再读一个字符走一步，最后对到达的状态再取闭包。例如 $\\delta'(0,a)=E(\\delta(\\{0,1\\},a))=E(\\{2\\})=\\{1,2\\}$。\n新终态判定：消空边后，$\\varepsilon$-闭包含原终态的状态都能在不多读字符的情况下接受，因此 0、1、2 均为终态。\n子集构造时注意补死状态 $D$，因为完整 DFA 要求每个状态对每个输入符号都有转移。最小化时 $D$ 与其余状态可由“能否接受空串”区分；$Y$ 与 $X,Z$ 由后缀 $b$ 区分（$Y$ 读 $b$ 到终态 $Z$，$X,Z$ 读 $b$ 到死状态）；$X$ 与 $Z$ 在 $a,b$ 上目标分别相同，可以合并。\n从最小图看，每轮先读 $a$ 到 $V$，再选择读 $b$ 回 $U$ 或直接经空串回 $U$，每轮生成 $ab$ 或 $a$，可零轮生成空串，故为 $(a\\mid ab)^*$。",
-        "keyPointIds": [
-          "ch03-kp04",
-          "ch03-kp05",
-          "ch03-kp06"
-        ]
-      },
-      {
-        "id": "q-examA-026",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "试卷A.pdf + 参考答案.pdf",
-        "examSet": "exam-A",
-        "tags": [
-          "FIRST集",
-          "FOLLOW集",
-          "SELECT集",
-          "LL(1)分析表",
-          "预测分析"
-        ],
-        "stem": "文法 $S\\to aAb,\\ A\\to cA\\mid\\varepsilon$，开始符号为 $S$。\n（1）求各非终结符的 FIRST 集、FOLLOW 集和各候选式的 SELECT 集；\n（2）构造 LL(1) 预测分析表并判断是否为 LL(1) 文法；\n（3）给出输入 $accb\\#$ 的预测分析过程，写明栈顶方向。",
-        "options": [],
-        "images": [],
-        "answer": "（1）$\\mathrm{FIRST}(S)=\\{a\\}$，$\\mathrm{FIRST}(A)=\\{c,\\varepsilon\\}$；$\\mathrm{FOLLOW}(S)=\\{\\#\\}$，$\\mathrm{FOLLOW}(A)=\\{b\\}$。SELECT：$S\\to aAb$ 为 $\\{a\\}$；$A\\to cA$ 为 $\\{c\\}$；$A\\to\\varepsilon$ 为 $\\{b\\}$。\n（2）非空表项：$M[S,a]=S\\to aAb$，$M[A,c]=A\\to cA$，$M[A,b]=A\\to\\varepsilon$，其余报错。同一左部各候选式的 SELECT 集互不相交，故是 LL(1) 文法。\n（3）分析过程（栈顶在右）：\n| 栈 | 剩余输入 | 动作 |\n|---|---|---|\n| #S | accb# | S→aAb |\n| #bAa | accb# | 匹配 a |\n| #bA | ccb# | A→cA |\n| #bAc | ccb# | 匹配 c |\n| #bA | cb# | A→cA |\n| #bAc | cb# | 匹配 c |\n| #bA | b# | A→ε |\n| #b | b# | 匹配 b |\n| # | # | 接受 |",
-        "analysis": "FIRST：$S$ 唯一候选式以 $a$ 开头；$A$ 的两候选式分别以 $c$ 开头和可空，所以 $\\mathrm{FIRST}(A)=\\{c,\\varepsilon\\}$。\nFOLLOW：$S$ 是开始符号，加入 $\\#$；$A$ 在 $S\\to aAb$ 中后面紧跟 $b$，故 $b\\in\\mathrm{FOLLOW}(A)$。此外 $A$ 还可出现在 $A\\to cA$ 末尾，需把 $\\mathrm{FOLLOW}(A)$ 传给自身，不增加新符号。\nSELECT：对不可空候选式取 FIRST；对 $A\\to\\varepsilon$ 取 $\\mathrm{FOLLOW}(A)=\\{b\\}$。三集合 $\\{a\\},\\{c\\},\\{b\\}$ 两两不交，故无冲突。\n预测分析时栈顶在右，展开 $A\\to cA$ 要把 $cA$ 逆序压栈（先压 $A$ 再压 $c$），所以栈顶始终是最左待匹配符号。",
-        "keyPointIds": [
-          "ch05-kp03",
-          "ch05-kp04",
-          "ch05-kp07"
-        ]
-      },
-      {
-        "id": "q-examB-001",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "语言连接",
-          "集合基数"
-        ],
-        "stem": "设 $L_1=\\{a,ab\\}$，$L_2=\\{\\varepsilon,b\\}$，则 $|L_1L_2|$ 为（ ）。",
-        "options": [
-          "A. 2",
-          "B. 3",
-          "C. 4",
-          "D. 5"
-        ],
-        "images": [],
-        "answer": "B",
-        "analysis": "逐对连接：$a\\varepsilon=a$，$ab\\varepsilon=ab$，$a b=ab$，$abb=abb$。集合去重后 $L_1L_2=\\{a,ab,abb\\}$，基数为 3。易错点是忘记 $L_2$ 含 $\\varepsilon$ 以及 $ab$ 的两种生成方式只算一次。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examB-002",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "左递归",
-          "递归类型"
-        ],
-        "stem": "文法 $S\\to Sa\\mid b$ 的递归类型是（ ）。",
-        "options": [
-          "A. 直接左递归",
-          "B. 直接右递归",
-          "C. 无递归",
-          "D. 仅间接右递归"
-        ],
-        "images": [],
-        "answer": "A",
-        "analysis": "产生式 $S\\to Sa$ 的右部以左部非终结符 $S$ 本身开头，故为直接左递归。右递归应形如 $S\\to aS$；间接左递归需经过其他非终结符绕回，如 $S\\to Aa,\\ A\\to S$。",
-        "keyPointIds": [
-          "ch02-kp09"
-        ]
-      },
-      {
-        "id": "q-examB-003",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "文法化简",
-          "有用符号"
-        ],
-        "stem": "文法化简中“有用符号”必须满足（ ）。",
-        "options": [
-          "A. 仅可达",
-          "B. 仅能生成终结符串",
-          "C. 仅出现在左部",
-          "D. 可达且能参与完整句子推导"
-        ],
-        "images": [],
-        "answer": "D",
-        "analysis": "有用符号需同时满足两个条件：从开始符号可达，且能推导出终结符串（可终止）。只满足一个仍是无用符号：不可达的符号不会出现在任何句子推导中；不可终止的符号会使含它的句型永远推不出句子。",
-        "keyPointIds": [
-          "ch02-kp08"
-        ]
-      },
-      {
-        "id": "q-examB-004",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "NFA",
-          "DFA判定"
-        ],
-        "stem": "图 B1 属于哪一类自动机？",
-        "options": [
-          "A. DFA",
-          "B. 不含空边的 NFA，且不是 DFA",
-          "C. 含空边的 NFA",
-          "D. 非有限自动机"
-        ],
-        "images": [
-          "images/50007477dfe12034-page-001.png"
-        ],
-        "answer": "B",
-        "analysis": "图中没有 $\\varepsilon$ 边，故不是含空边 NFA。但状态 $s$ 在输入 1 上有两个后继 $s$ 和 $t$，转移不唯一，因此不是 DFA，只能是不含空边的 NFA。",
-        "keyPointIds": [
-          "ch03-kp04",
-          "ch03-kp05"
-        ]
-      },
-      {
-        "id": "q-examB-005",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "DFA最小化",
-          "初始划分"
-        ],
-        "stem": "最小化一个完整 DFA 时，通常采用的初始划分是（ ）。",
-        "options": [
-          "A. 初态与非初态",
-          "B. 终态与非终态",
-          "C. 按入度划分",
-          "D. 每个状态单独一组"
-        ],
-        "images": [],
-        "answer": "B",
-        "analysis": "DFA 最小化用等价类划分：先按“是否终态”分成两组，因为终态接受空串、非终态不接受，必然不等价。之后不断用各输入符号的后继所属组细化，直到稳定。按初态划分、按入度划分都不是标准算法。",
-        "keyPointIds": [
-          "ch03-kp06"
-        ]
-      },
-      {
-        "id": "q-examB-006",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "NFA运行",
-          "状态集合"
-        ],
-        "stem": "图 B1 读完 11 后，所有可能所在状态组成的集合是（ ）。",
-        "options": [
-          "A. $\\{u\\}$",
-          "B. $\\{s,t\\}$",
-          "C. $\\{t,u\\}$",
-          "D. $\\{s,t,u\\}$"
-        ],
-        "images": [
-          "images/50007477dfe12034-page-001.png"
-        ],
-        "answer": "D",
-        "analysis": "从初态 $s$ 读第一个 1：可留在 $s$，也可到 $t$，得 $\\{s,t\\}$。再读第二个 1：$s$ 仍可留在 $s$ 或到 $t$；$t$ 可到 $u$，故得 $\\{s,t,u\\}$。NFA 跟踪的是“所有可能状态”，不能只取一条路径。",
-        "keyPointIds": [
-          "ch03-kp01"
-        ]
-      },
-      {
-        "id": "q-examB-007",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "FOLLOW集",
-          "结束标记"
-        ],
-        "stem": "$\\mathrm{FOLLOW}(A)$ 中可能出现但不会出现在任何候选式 FIRST 集中的符号是（ ）（$\\#$ 不属于文法字母表）。",
-        "options": [
-          "A. $a$",
-          "B. $b$",
-          "C. $\\varepsilon$",
-          "D. $\\#$"
-        ],
-        "images": [],
-        "answer": "D",
-        "analysis": "$\\#$ 是输入结束标记，只为开始符号的 FOLLOW 集引入，用来指示分析结束；它不是文法字母表中的符号，不会出现在任何候选式的 FIRST 集中。$\\varepsilon$ 不是输入符号，通常不列入 FOLLOW；$a,b$ 可同时出现在两处。",
-        "keyPointIds": [
-          "ch05-kp07",
-          "ch05-kp03"
-        ]
-      },
-      {
-        "id": "q-examB-008",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "LR分析表",
-          "GOTO表"
-        ],
-        "stem": "LR 分析器中 GOTO 表的列对应（ ）。",
-        "options": [
-          "A. 非终结符",
-          "B. 终结符",
-          "C. 状态编号",
-          "D. 产生式编号"
-        ],
-        "images": [],
-        "answer": "A",
-        "analysis": "ACTION 表的列是终结符及结束标记，元素为移进、归约、接受、报错；GOTO 表的列是非终结符，元素为归约后要转入的状态。行都是当前状态编号。",
-        "keyPointIds": [
-          "ch05-kp06"
-        ]
-      },
-      {
-        "id": "q-examB-009",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "SLR(1)",
-          "归约"
-        ],
-        "stem": "SLR(1) 中，项目 $A\\to\\alpha\\cdot$（非增广产生式）在哪些列填归约？",
-        "options": [
-          "A. 所有非终结符列",
-          "B. $\\mathrm{FIRST}(A)$",
-          "C. $\\mathrm{FOLLOW}(A)$",
-          "D. 仅结束标记列"
-        ],
-        "images": [],
-        "answer": "C",
-        "analysis": "SLR(1) 对归约项目 $A\\to\\alpha\\cdot$ 使用产生式左部非终结符的 FOLLOW 集：仅当当前输入符号 $a\\in\\mathrm{FOLLOW}(A)$ 时，才在 ACTION 表的 $a$ 列填归约。这样可避免把 $A$ 归约到不可能紧跟其后的上下文。",
-        "keyPointIds": [
-          "ch05-kp07",
-          "ch05-kp05"
-        ]
-      },
-      {
-        "id": "q-examB-010",
-        "chapterId": "ch04",
-        "chapterTitle": "第4章 词法分析",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "最长匹配",
-          "标识符"
-        ],
-        "stem": "若一种词法规则采用最长匹配，则标识符规则扫描 abc12 后紧接空格时，应输出（ ）。",
-        "options": [
-          "A. a、b、c 三个标识符",
-          "B. 一个 abc12 标识符",
-          "C. abc 和 12 两个 token",
-          "D. 空串 token"
-        ],
-        "images": [],
-        "answer": "B",
-        "analysis": "最长匹配（maximal munch）要求在当前起点选择能匹配的最长前缀。标识符通常允许字母开头、后接字母或数字，故 abc12 整体是一个合法标识符，不会被拆成 abc 与 12。",
-        "keyPointIds": [
-          "ch04-kp06"
-        ]
-      },
-      {
-        "id": "q-examB-011",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "多选题",
-        "difficulty": 3,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "NFA",
-          "语言识别",
-          "子集构造"
-        ],
-        "stem": "关于图 B1，正确的说法有（ ）。",
-        "options": [
-          "A. 它识别所有含子串 11 的二进制串",
-          "B. 输入 101 被接受",
-          "C. 输入 0110 被接受",
-          "D. 确定化时，含 u 的可达子集为终态"
-        ],
-        "images": [
-          "images/50007477dfe12034-page-001.png"
-        ],
-        "answer": "ACD",
-        "analysis": "图 B1 从 $s$ 读 1 可留在 $s$ 或到 $t$，$t$ 读 1 到终态 $u$，且 $u$ 自环，因此存在接受路径当且仅当串中出现子串 11，A 正确。101 中只有一个 1，无法到达 $u$，B 错。0110 含 11，可经 $s\\to t\\to u$ 接受，C 正确。NFA 确定化时含 $u$ 的子集代表存在到达终态的路径，应标为终态，D 正确。",
+        "answer": "按 Thompson 构造法：$a^*$ 与 $b^*$ 并联，后接一个 $b$，再接 $(ba)^*$，得到 NFA。子集构造后得到 DFA，最小化后得到识别该语言的 DFA。参考答案见原页第 27–29 页三张图；其中第 28、29 页的参考解已标出错误，应以第 27 页为准。",
+        "analysis": "该正则式可理解为：先读若干个 a 或若干个 b（二者只能选一种，因为 $a^*|b^*$ 不是 $(a|b)^*$），再读一个 b，最后读若干个 ba。注意 $a^*|b^*$ 不允许 a、b 交替，这点在构造 NFA 时必须用两个并联分支体现，不能误写成 $(a|b)^*$。\n确定化时按 $\\varepsilon$-闭包和 move 逐步展开；最小化时先删不可达状态，再按终态/非终态划分并细化。原页给出了三种参考解，其中两种有错误，复习时应以标注正确的第 27 页为准，并自己用几个串（如 b、ab、bb、aba、bba）验证。",
         "keyPointIds": [
           "ch03-kp05",
+          "ch03-kp06",
           "ch03-kp04"
         ]
       },
       {
-        "id": "q-examB-012",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "多选题",
-        "difficulty": 2,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "乔姆斯基层级",
-          "空串约定"
-        ],
-        "stem": "关于四类文法，下列说法正确的有（ ）。",
-        "options": [
-          "A. 3 型语言类包含于 2 型语言类",
-          "B. 2 型语言类包含于 1 型语言类（按统一空串约定）",
-          "C. 任意 0 型语言都能由有限自动机识别",
-          "D. 3 型文法可采用统一右线性形式"
-        ],
-        "images": [],
-        "answer": "ABD",
-        "analysis": "乔姆斯基层级满足 3 型 $\\subseteq$ 2 型 $\\subseteq$ 1 型 $\\subseteq$ 0 型（统一允许开始符号的空产生式后包含关系成立），故 A、B 正确。有限自动机只识别正则语言（3 型），而 0 型是递归可枚举语言，远大于正则语言，C 错。3 型文法可统一写成右线性 $A\\to aB$ 或 $A\\to a$ 的形式（允许空串时再加特例），D 正确。",
-        "keyPointIds": [
-          "ch02-kp07"
-        ]
-      },
-      {
-        "id": "q-examB-013",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "多选题",
-        "difficulty": 2,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "文法化简",
-          "单产生式"
-        ],
-        "stem": "在标准文法化简过程中，可能需要进行的操作有（ ）。",
-        "options": [
-          "A. 消除不生成终结符串的符号",
-          "B. 消除不可达符号",
-          "C. 消除单产生式",
-          "D. 删除所有含递归的产生式"
-        ],
-        "images": [],
-        "answer": "ABC",
-        "analysis": "标准化简包括：删除不能推出终结符串的非终结符及其产生式；删除从开始符号不可达的符号；消除 $A\\to B$ 型单产生式；以及消除无用（不可终止）产生式。递归（尤其右递归）是生成无限语言的正常手段，不能一概删除，D 错。",
-        "keyPointIds": [
-          "ch02-kp08"
-        ]
-      },
-      {
-        "id": "q-examB-014",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "闭包",
-          "空集"
-        ],
-        "stem": "集合 $\\varnothing^*=$______。",
-        "options": [],
-        "images": [],
-        "answer": "{ε}",
-        "analysis": "任何集合的零次幂都定义为 $\\{\\varepsilon\\}$，即 $L^0=\\{\\varepsilon\\}$。因此 $\\varnothing^*=\\varnothing^0\\cup\\varnothing^1\\cup\\cdots=\\{\\varepsilon\\}\\cup\\varnothing=\\{\\varepsilon\\}$。空集的闭包不是空集。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examB-015",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "文法语言",
-          "正则表达式"
-        ],
-        "stem": "文法 $S\\to aS\\mid b$ 生成的语言的正则表达式是______。",
-        "options": [],
-        "images": [],
-        "answer": "a*b",
-        "analysis": "$S\\to aS$ 可在左侧不断生成任意多个 $a$，最后必须用 $S\\to b$ 收尾，因此语言为 $\\{a^nb\\mid n\\ge0\\}$，正则表达式 $a^*b$。注意 $a$ 必须全部在 $b$ 之前，不能写成 $(a|b)^*$。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examB-016",
+        "id": "q-ch03-012",
         "chapterId": "ch03",
         "chapterTitle": "第3章 自动机基础",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
         "tags": [
-          "NFA转移",
-          "状态集合"
+          "正规文法",
+          "NFA",
+          "DFA最小化",
+          "URL"
         ],
-        "stem": "图 B1 中，$\\delta(s,1)=$______。",
+        "stem": "下面是一个极其简化的 URL 的正规文法（见原页第 32 页图），构造识别 URL 串的有穷自动机并化简。可以使用 $A\\mid B$ 代表所有 letter，使用 $0\\mid1$ 代表所有数字。要求：为上式构造 NFA，确定化，最小化。",
         "options": [],
         "images": [
-          "images/50007477dfe12034-page-001.png"
+          "images/b483905eff919186-page-032.png"
         ],
-        "answer": "{s, t}",
-        "analysis": "在 NFA 中 $\\delta$ 的值是状态集合。从 $s$ 读 1 有两条边：一条自环回 $s$，一条到 $t$，所以 $\\delta(s,1)=\\{s,t\\}$。这也正说明该自动机不是 DFA。",
+        "answer": "按原页给出的正规文法，先用 Thompson 构造法得到 NFA；再用子集法确定化为 DFA；最后删除不可达状态并合并等价状态，得到最简 DFA。参考答案的 NFA、确定化过程表和最终 DFA 均见第 32 页原图。",
+        "analysis": "由于文法产生式在扫描件中以图片给出，本题的关键是先把文法读成“协议 + 分隔符 + 主机/路径”的线性结构，再逐段用连接、闭包、或运算构造 NFA。确定化时注意把 $\\varepsilon$-闭包算全；最小化时先删不可达状态，再按终态/非终态划分。最终 DFA 应能接受形如 scheme://host/path 的简化 URL，并拒绝缺少分隔符或非法字符的串。",
         "keyPointIds": [
-          "ch03-kp01"
-        ]
-      },
-      {
-        "id": "q-examB-017",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "LL(1)",
-          "多重定义"
-        ],
-        "stem": "若预测分析表的同一表项需填入两条不同产生式，则该文法______LL(1) 文法。",
-        "options": [],
-        "images": [],
-        "answer": "不是",
-        "analysis": "LL(1) 文法的充要条件是预测分析表每个表项至多一条产生式（无多重定义）。同一表项出现两条产生式说明存在 SELECT 集冲突，分析器无法唯一确定展开哪条候选式，故不是 LL(1)。",
-        "keyPointIds": [
-          "ch05-kp04"
-        ]
-      },
-      {
-        "id": "q-examB-018",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "活前缀",
-          "LR分析"
-        ],
-        "stem": "LR 分析中，栈内文法符号串是某个右句型的______前缀。",
-        "options": [],
-        "images": [],
-        "answer": "活",
-        "analysis": "LR 分析栈中始终保存一个规范句型的活前缀：它不超过该句型句柄的末端，因而不会把句柄的一部分移出栈。识别活前缀正是 LR 分析器构造 DFA 的目的。",
-        "keyPointIds": [
-          "ch05-kp05"
-        ]
-      },
-      {
-        "id": "q-examB-019",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "DFA最小化",
-          "等价类"
-        ],
-        "stem": "两个 DFA 状态只要在每个输入符号上都转向同一划分组，就可在任何粗划分中立即认定等价。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "错误",
-        "analysis": "划分细化是一个迭代过程：在当前粗划分下同组只说明“暂时不能区分”，还必须继续检查后继是否落在同一组，直到划分稳定。若后继组后来又分裂，原状态也可能被分开。因此不能在任何粗划分中立即认定等价。",
-        "keyPointIds": [
+          "ch03-kp07",
+          "ch03-kp05",
           "ch03-kp06"
         ]
       },
       {
-        "id": "q-examB-020",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
+        "id": "q-ch05-023",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
         "tags": [
-          "正规文法",
-          "左线性",
-          "右线性"
+          "LR(0)",
+          "SLR(1)",
+          "项目集规范族"
         ],
-        "stem": "正规文法的每条产生式都可以任意混用左线性和右线性形式，仍保证语言正则。",
-        "options": [
-          "正确",
-          "错误"
+        "stem": "给定文法 $G[S]$：$S\\to SaA\\mid a$，$A\\to AbS\\mid b$。\n（1）构造以 LR(0) 项目集为状态的识别规范句型活前缀的 DFA；\n（2）构造该文法的 LR(0) 分析表；\n（3）什么是 LR(0) 文法？该文法是 LR(0) 文法吗？为什么？\n（4）什么是 SLR(1) 文法？该文法是 SLR(1) 文法吗？为什么？",
+        "options": [],
+        "images": [
+          "images/b483905eff919186-page-023.png"
         ],
-        "images": [],
-        "answer": "错误",
-        "analysis": "左线性与右线性分别定义正则语言，但同一文法中任意混用可能生成非正则语言。反例：$S\\to aA\\mid\\varepsilon,\\ A\\to Sb$ 混用右线性与左线性，可生成 $\\{a^nb^n\\}$，不是正则语言。正规文法要求统一采用一种线性形式。",
+        "answer": "（1）增广文法：$S'\\to S$，$S\\to SaA\\mid a$，$A\\to AbS\\mid b$。项目集：$I_0=\\{S'\\to\\cdot S,S\\to\\cdot SaA,S\\to\\cdot a\\}$；$I_1=\\{S'\\to S\\cdot,S\\to S\\cdot aA\\}$；$I_2=\\{S\\to a\\cdot\\}$；$I_3=\\{S\\to Sa\\cdot A,A\\to\\cdot AbS,A\\to\\cdot b\\}$；$I_4=\\{S\\to SaA\\cdot,A\\to A\\cdot bS\\}$；$I_5=\\{A\\to b\\cdot\\}$；$I_6=\\{A\\to Ab\\cdot S,S\\to\\cdot SaA,S\\to\\cdot a\\}$；$I_7=\\{A\\to AbS\\cdot,S\\to S\\cdot aA\\}$。\n（2）按项目集填 ACTION/GOTO 表（表略，见第 23 页原图）。\n（3）LR(0) 文法指 LR(0) 项目集规范族中无冲突（移进/归约、归约/归约）的文法。该文法不是 LR(0)，因为 $I_4$、$I_7$ 存在冲突。\n（4）SLR(1) 文法指用 FOLLOW 集解决 LR(0) 冲突后无冲突的文法。$\\mathrm{FOLLOW}(S)=\\{a,b,\\#\\}$，与 $\\{b\\}$、$\\{a\\}$ 等移进符号重叠，冲突无法用 FOLLOW 解决，故不是 SLR(1)。",
+        "analysis": "构造项目集时，$I_0$ 对 $S,a$ 求 GOTO 得到 $I_1,I_2$；$I_1$ 对 $a$ 得 $I_3$ 的核 $S\\to Sa\\cdot A$，再对 $A,b$ 求闭包；$I_3$ 对 $A,b$ 分别得 $I_4,I_5$；$I_4$ 对 $b$ 得 $I_6$ 的核 $A\\to Ab\\cdot S$，再对 $S,a$ 求闭包；$I_6$ 对 $S$ 得 $I_7$。\n冲突分析：$I_4$ 中 $S\\to SaA\\cdot$ 是归约项目，$A\\to A\\cdot bS$ 是移进项目，若 $b\\in\\mathrm{FOLLOW}(S)$ 则在 $b$ 上冲突；$I_7$ 中 $A\\to AbS\\cdot$ 与 $S\\to S\\cdot aA$ 在 $a$ 上冲突。由于 $\\mathrm{FOLLOW}(S)=\\{a,b,\\#\\}$ 同时含 $a,b$，FOLLOW 无法把冲突列分开，所以既非 LR(0) 也非 SLR(1)。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch05-kp06",
+          "ch05-kp07"
         ]
       },
       {
-        "id": "q-examB-021",
+        "id": "q-ch05-024",
         "chapterId": "ch05",
         "chapterTitle": "第5章 语法分析",
-        "type": "判断题",
-        "difficulty": 1,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
         "tags": [
-          "二义性",
-          "LR文法"
+          "LR(1)",
+          "分析表",
+          "语法分析过程"
         ],
-        "stem": "二义性文法一定不是 LR(1) 文法。",
-        "options": [
-          "正确",
-          "错误"
+        "stem": "设文法 $G$ 为 $S\\to E$，$E\\to TE\\mid\\varepsilon$，$T\\to eT\\mid t$。\n（1）证明它是 LR(1) 文法；\n（2）构造它的 LR(1) 分析表；\n（3）给出输入符号串 $etet$ 的分析过程。",
+        "options": [],
+        "images": [
+          "images/b483905eff919186-page-024.png",
+          "images/b483905eff919186-page-025.png"
         ],
-        "images": [],
-        "answer": "正确",
-        "analysis": "所有 LR 文法（LR(0)、SLR(1)、LALR(1)、LR(1)）都是无二义性文法：LR 分析对每个句子至多给出一个规范归约序列，也就至多一棵语法树。因此二义性文法不可能属于任何 LR 类。",
+        "answer": "（1）增广文法：$S'\\to S$，$S\\to E$，$E\\to TE$，$E\\to\\varepsilon$，$T\\to eT$，$T\\to t$。FIRST：$\\mathrm{FIRST}(E)=\\{e,t,\\varepsilon\\}$，$\\mathrm{FIRST}(T)=\\{e,t\\}$。构造 LR(1) 项目集，各状态中归约项目 $E\\to\\varepsilon\\cdot$ 的展望符只取 $\\mathrm{FOLLOW}(E)=\\{\\#\\}$，与 $E\\to\\cdot TE$ 的移进符号 $e,t$ 不重叠，无冲突，故是 LR(1)。\n（2）分析表按项目集填写（见第 25 页原图）。\n（3）$etet$ 的规范推导：$S\\Rightarrow E\\Rightarrow TE\\Rightarrow eTE\\Rightarrow etE\\Rightarrow etTE\\Rightarrow eteTE\\Rightarrow etetE\\Rightarrow etet$。分析过程按“移进 e/t、按 $T\\to eT$ 或 $T\\to t$ 归约、按 $E\\to TE$ 归约、最后按 $E\\to\\varepsilon$ 和 $S\\to E$ 归约”进行。",
+        "analysis": "该文法的语言是 $(e^*t)^*$。$E\\to TE\\mid\\varepsilon$ 用右递归生成任意多个 $T$，$T\\to eT\\mid t$ 生成 $e^*t$。\nLR(1) 无冲突的关键是空产生式 $E\\to\\varepsilon$ 的展望符：只有在整个串结束（#）时才允许把 $E$ 归约为空，而在读到 $e$ 或 $t$ 时应继续展开 $E\\to TE$。LR(1) 项目能精确携带这一展望符，SLR 用 FOLLOW(E) 也可以，但本题要求用 LR(1) 验证。\n分析 $etet$ 时，先读 e、t 归约出第一个 T，再读 e、t 归约出第二个 T，两个 T 依次与 E 组合，最后空 E 收尾。",
         "keyPointIds": [
           "ch05-kp08"
         ]
       },
       {
-        "id": "q-examB-022",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "推导",
-          "语法树"
-        ],
-        "stem": "同一语法树可以对应不同顺序的一般推导。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "正确",
-        "analysis": "语法树只规定父子展开关系，不规定各分支的展开先后。对于互不依赖的非终结符，先展开哪一个都可以，因而同一棵树可对应多个一般推导；但最左推导和最右推导各自唯一。",
-        "keyPointIds": [
-          "ch02-kp04",
-          "ch02-kp03",
-          "ch02-kp06"
-        ]
-      },
-      {
-        "id": "q-examB-023",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "NFA接受",
-          "存在性"
-        ],
-        "stem": "图 B1 对 11 有一条路径未到达终态，因此必须拒绝 11。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [
-          "images/50007477dfe12034-page-001.png"
-        ],
-        "answer": "错误",
-        "analysis": "NFA 的接受准则是“存在一条到达终态的路径”，而不是“所有路径都到达终态”。11 可走 $s\\xrightarrow{1}t\\xrightarrow{1}u$，$u$ 是终态，因此 11 被接受；未到终态的那条路径不影响结论。",
-        "keyPointIds": [
-          "ch03-kp01"
-        ]
-      },
-      {
-        "id": "q-examB-024",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "文法化简",
-          "空产生式",
-          "单产生式",
-          "正则表达式"
-        ],
-        "stem": "文法为 $S\\to AB\\mid a,\\ A\\to aA\\mid\\varepsilon,\\ B\\to b,\\ C\\to cC,\\ D\\to d$，开始符号为 $S$。\n（1）按“先去不生成符号，再去不可达符号”的顺序化简，写出各阶段保留的文法；\n（2）在化简结果上消除空产生式和单产生式，保持语言不变；\n（3）给出原文法语言的正则表达式，并判断空串是否属于该语言。",
-        "options": [],
-        "images": [],
-        "answer": "（1）能生成终结符串的非终结符为 $S,A,B,D$，$C$ 不能生成（$C\\to cC$ 无限递归），删除 $C\\to cC$。此时从 $S$ 可达的非终结符为 $S,A,B$，$D$ 不可达，删除 $D\\to d$。结果为 $S\\to AB\\mid a,\\ A\\to aA\\mid\\varepsilon,\\ B\\to b$。\n（2）$A$ 可空，$S$ 不可空。消除空产生式：$S\\to AB\\mid B\\mid a$，$A\\to aA\\mid a$，$B\\to b$。再消除单产生式 $S\\to B$：$S\\to AB\\mid b\\mid a,\\ A\\to aA\\mid a,\\ B\\to b$。\n（3）语言为 $\\{a^nb\\mid n\\ge0\\}\\cup\\{a\\}$，正则表达式 $a^*b\\mid a$。空串不属于该语言：$AB$ 分支至少生成一个 $b$，另一分支生成 $a$。",
-        "analysis": "第一步的关键是“可终止性”：$C$ 的产生式右部仍含 $C$，无法在有限步推出终结符串，故 $C$ 不可终止。删除 $C$ 后 $D\\to d$ 虽可终止，但从 $S$ 不可达，也要删除。\n消空产生式时要考虑每个可空非终结符在右部的出现：$S\\to AB$ 中 $A$ 可空，因此补充 $S\\to B$（保留 $A$ 的版本）；$A\\to aA$ 中末尾 $A$ 可空，补充 $A\\to a$。\n单产生式 $S\\to B$ 用 $B$ 的产生式右部替换，得到 $S\\to b$。最终文法无空产生式、无单产生式，且语言不变。\n$n=0$ 时 $AB$ 生成 $b$，所以 $b$ 属于语言；空串没有产生式能直接或间接生成，故不属于。",
-        "keyPointIds": [
-          "ch02-kp08"
-        ]
-      },
-      {
-        "id": "q-examB-025",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
-        "tags": [
-          "NFA",
-          "子集构造法",
-          "右线性文法",
-          "DFA运行"
-        ],
-        "stem": "目标语言为 $L=a(a\\mid b)^*b$。图 B2（见试卷第 3 页）是识别该语言的 NFA 骨架，$\\alpha,\\beta$ 各为一个待填终结符。\n（1）填出 $\\alpha,\\beta$，给出 NFA 转移表，并说明输入 $ab$ 如何被接受；\n（2）用子集法确定化，列出可达子集、初态与终态，并画完整 DFA 状态图；\n（3）给出与图 B2 等价的右线性文法；\n（4）用所构造 DFA 跟踪输入 $abb$、$aba$，列出状态序列及接受结果。",
-        "options": [],
-        "images": [
-          "images/50007477dfe12034-page-003.png"
-        ],
-        "answer": "（1）$\\alpha=a$，$\\beta=b$。转移表：$q_0\\xrightarrow{a}\\{q_1\\}$，$q_0\\xrightarrow{b}\\varnothing$；$q_1\\xrightarrow{a}\\{q_1\\}$，$q_1\\xrightarrow{b}\\{q_1,q_2\\}$；$q_2$ 无转移。$ab$：$q_0\\xrightarrow{a}q_1\\xrightarrow{b}q_2$（终态），接受。\n（2）$X=\\{q_0\\}$，$Y=\\{q_1\\}$，$Z=\\{q_1,q_2\\}$，$D=\\varnothing$；初态 $X$，终态 $Z$。转移：$X\\xrightarrow{a}Y,X\\xrightarrow{b}D$；$Y\\xrightarrow{a}Y,Y\\xrightarrow{b}Z$；$Z\\xrightarrow{a}Y,Z\\xrightarrow{b}Z$；$D\\xrightarrow{a,b}D$。\n（3）右线性文法：$S\\to aA$，$A\\to aA\\mid bA\\mid bB$，$B\\to\\varepsilon$（可简写为 $S\\to aA,\\ A\\to aA\\mid bA\\mid b$）。\n（4）$abb$：$X\\xrightarrow{a}Y\\xrightarrow{b}Z\\xrightarrow{b}Z$，接受；$aba$：$X\\xrightarrow{a}Y\\xrightarrow{b}Z\\xrightarrow{a}Y$，拒绝。",
-        "analysis": "语言 $a(a|b)^*b$ 要求首字符 $a$、末字符 $b$、中间任意。骨架中 $q_0$ 只能读 $a$ 到 $q_1$，故 $\\alpha=a$；$q_1$ 读 $a$ 自环、读 $b$ 时既可继续留在 $q_1$（把 $b$ 当中间字符），也可进入 $q_2$（把 $b$ 当末尾），所以 $\\beta=b$ 且 $q_1$ 的 $b$ 转移有两个目标。\n子集构造要特别处理 $q_1$ 读 $b$：$\\delta(\\{q_1\\},b)=\\{q_1,q_2\\}=Z$，这是唯一的终态子集。$Z$ 读 $a$ 回到 $Y$，说明末尾 $b$ 之后若再读 $a$ 就不再是末尾，需重新等待下一个 $b$；$Z$ 读 $b$ 保持 $Z$，因为最后一个 $b$ 可不断后移。\n右线性文法按“状态即非终结符、终态可推出 $\\varepsilon$”构造：$q_0\\to a q_1$，$q_1\\to a q_1\\mid b q_1\\mid b q_2$，$q_2\\to\\varepsilon$。\n跟踪时严格按转移表走，$aba$ 最终停在非终态 $Y$，故拒绝。",
-        "keyPointIds": [
-          "ch03-kp05",
-          "ch03-kp04"
-        ]
-      },
-      {
-        "id": "q-examB-026",
+        "id": "q-ch05-025",
         "chapterId": "ch05",
         "chapterTitle": "第5章 语法分析",
         "type": "计算与构造题",
         "difficulty": 3,
-        "source": "试卷B.pdf + 参考答案.pdf",
-        "examSet": "exam-B",
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
         "tags": [
-          "LR(0)项目集",
+          "LL(1)",
+          "SELECT集",
+          "预测分析表"
+        ],
+        "stem": "已知文法 $G[S]$：$S\\to MH\\mid a$，$H\\to LSo\\mid\\varepsilon$，$K\\to dML\\mid\\varepsilon$，$L\\to eHf$，$M\\to K\\mid bLM$。判断 $G$ 是否是 LL(1) 文法，如果是，构造 LL(1) 分析表。",
+        "options": [],
+        "images": [
+          "images/b483905eff919186-page-030.png"
+        ],
+        "answer": "该文法是 LL(1) 文法。计算得 FIRST/FOLLOW 后，同一左部各候选式的 SELECT 集互不相交，预测分析表每个表项至多一条产生式。完整的 FIRST/FOLLOW 与预测分析表见第 30 页原图；构造时按 SELECT 规则：不可空候选式取 FIRST，可空候选式取 FOLLOW。",
+        "analysis": "本题的难点是 $M$ 和 $K$ 的可空性传播：$K\\to\\varepsilon$ 使 $K$ 可空，$M\\to K$ 使 $M$ 可空；$H\\to\\varepsilon$ 使 $H$ 可空；于是 $S\\to MH$ 也可空。计算 SELECT 时要先把可空非终结符集合求出来，再对每条产生式取 FIRST，若右部可空则并入左部 FOLLOW。\n判 LL(1) 时逐对检查同一左部的 SELECT 集是否相交；若全部不交则可构造无多重定义的预测分析表。由于原页表格以图片给出，复习时应自己按上述步骤复算一遍，重点核对 $M\\to K$ 与 $M\\to bLM$、$K\\to dML$ 与 $K\\to\\varepsilon$ 的 SELECT 集边界。",
+        "keyPointIds": [
+          "ch05-kp03",
+          "ch05-kp04"
+        ]
+      },
+      {
+        "id": "q-ch05-026",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
+        "tags": [
+          "消除左递归",
+          "LL(1)",
+          "预测分析过程"
+        ],
+        "stem": "文法 $G[S]$：$S\\to S*aT\\mid aT$，$T\\to+aT\\mid\\varepsilon$。改造文法为 LL(1) 文法，求预测分析表，然后写出句子 $a*a*a+a$ 的 LL(1) 预测分析过程。",
+        "options": [],
+        "images": [
+          "images/b483905eff919186-page-031.png"
+        ],
+        "answer": "（1）消除左递归：$S\\to aTS'$，$S'\\to*aTS'\\mid\\varepsilon$，$T\\to+aT\\mid\\varepsilon$。\n（2）FIRST：$\\mathrm{FIRST}(S)=\\{a\\}$，$\\mathrm{FIRST}(S')=\\{*,\\varepsilon\\}$，$\\mathrm{FIRST}(T)=\\{+,\\varepsilon\\}$。FOLLOW：$\\mathrm{FOLLOW}(S)=\\{\\#\\}$，$\\mathrm{FOLLOW}(S')=\\{\\#\\}$，$\\mathrm{FOLLOW}(T)=\\{*,\\#\\}$。预测分析表：$M[S,a]=S\\to aTS'$；$M[S',*]=S'\\to*aTS'$，$M[S',\\#]=S'\\to\\varepsilon$；$M[T,+]=T\\to+aT$，$M[T,*]=M[T,\\#]=T\\to\\varepsilon$。\n（3）$a*a*a+a$ 的分析：先由 $S\\to aTS'$ 读 a，$T\\to\\varepsilon$，$S'\\to*aTS'$ 读 *a，重复两次得到 $a*a*a$ 前缀，再 $T\\to+aT$ 读 +a，最后 $T\\to\\varepsilon$、$S'\\to\\varepsilon$ 接受。",
+        "analysis": "原文法 $S\\to S*aT\\mid aT$ 是直接左递归，改写为标准形式 $S\\to aTS'$、$S'\\to*aTS'\\mid\\varepsilon$。改写后 $S'$ 负责重复“$*aT$”，$T$ 负责可选的一个“$+a$”。\nFOLLOW 的计算：$S$ 是开始符号，加入 #；$S'$ 总在 $S$ 产生式末尾，继承 #；$T$ 后面可跟 $S'$ 的 FIRST（$*$）或 $S'$ 为空时的 FOLLOW($S'$)（#），故 FOLLOW(T)={*,#}。\n预测分析时按栈顶非终结符和当前输入查表，展开右部逆序压栈；读到匹配的 a、*、+ 就弹栈。该文法 SELECT 集两两不交，故是 LL(1)。",
+        "keyPointIds": [
+          "ch05-kp02",
+          "ch05-kp04"
+        ]
+      },
+      {
+        "id": "q-ch05-027",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
+        "tags": [
+          "消除左递归",
+          "递归子程序",
+          "LL(1)",
+          "预测分析"
+        ],
+        "stem": "已知文法 $G[S]$：$S\\to(L)\\mid a$，$L\\to L,S\\mid S$。\n（1）消除文法中的左递归，并为每个非终结符构造不带回溯的递归子程序；\n（2）经改写后的文法是否是 LL(1) 文法？给出它的预测分析表；\n（3）给出输入串 $(a,a)\\$$ 的分析过程，并说明该符号串是否为文法 $G[S]$ 的句子。",
+        "options": [],
+        "images": [
+          "images/b483905eff919186-page-033.png"
+        ],
+        "answer": "（1）消除左递归：$S\\to(L)\\mid a$，$L\\to SL'$，$L'\\to,SL'\\mid\\varepsilon$。递归子程序：$S$ 读 '(' 则调用 $L$ 再匹配 ')'，读 'a' 则匹配；$L$ 先调用 $S$，再调用 $L'$；$L'$ 读 ',' 则匹配后调用 $S$、再调用 $L'$，否则返回。\n（2）是 LL(1)。SELECT：$S\\to(L)$ 为 $\\{(\\}$，$S\\to a$ 为 $\\{a\\}$；$L\\to SL'$ 为 $\\{a,(\\}$；$L'\\to,SL'$ 为 $\\{,\\}$；$L'\\to\\varepsilon$ 为 $\\{)\\}$。预测分析表：$M[S,(]=S\\to(L)$，$M[S,a]=S\\to a$；$M[L,(]=M[L,a]=L\\to SL'$；$M[L',,]=L'\\to,SL'$；$M[L',)]=L'\\to\\varepsilon$。\n（3）$(a,a)\\$$：展开 $S\\to(L)$，匹配 '('；$L\\to SL'$，$S\\to a$ 匹配 a；$L'\\to,SL'$ 匹配逗号；$S\\to a$ 匹配 a；$L'\\to\\varepsilon$；匹配 ')'；接受。该串是句子。",
+        "analysis": "原文法 $L\\to L,S\\mid S$ 是直接左递归，标准改写为 $L\\to SL'$、$L'\\to,SL'\\mid\\varepsilon$，把“先 S 再若干 ,S”的列表结构显式化。\n递归子程序法中，每个非终结符对应一个过程，过程内按 SELECT 集选择分支：$S$ 看首符号是 '(' 还是 'a'；$L'$ 看是否是 ','，否则按空产生式返回。\n判断 LL(1)：五条产生式的 SELECT 集分别为 $\\{(\\},\\{a\\},\\{a,(\\},\\{,\\},\\{)\\}$，同一左部不交。分析 $(a,a)$ 时栈顶在右，展开 $L\\to SL'$ 要把 $L'$ 先压栈、$S$ 后压，保证先处理 $S$。",
+        "keyPointIds": [
+          "ch05-kp02",
+          "ch05-kp04"
+        ]
+      },
+      {
+        "id": "q-ch05-028",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
+        "tags": [
           "SLR(1)",
           "分析表",
           "语法分析过程"
         ],
-        "stem": "增广文法为 $S'\\to S$，编号产生式为 (1) $S\\to Aa$，(2) $S\\to b$，(3) $A\\to b$。\n（1）构造 LR(0) 项目集规范族，并画出项目集 DFA 状态图；\n（2）说明它不是 LR(0) 文法，并构造 SLR(1) 的 ACTION/GOTO 表；\n（3）写出对输入 $ba\\#$ 的 SLR 分析过程。",
-        "options": [],
-        "images": [],
-        "answer": "（1）$I_0=\\{S'\\to\\cdot S,\\ S\\to\\cdot Aa,\\ S\\to\\cdot b,\\ A\\to\\cdot b\\}$；$I_1=\\{S'\\to S\\cdot\\}$；$I_2=\\{S\\to A\\cdot a\\}$；$I_3=\\{S\\to b\\cdot,\\ A\\to b\\cdot\\}$；$I_4=\\{S\\to Aa\\cdot\\}$。转移：$I_0\\xrightarrow{S}I_1$，$I_0\\xrightarrow{A}I_2$，$I_0\\xrightarrow{b}I_3$，$I_2\\xrightarrow{a}I_4$。\n（2）$I_3$ 同时含两个归约项目 $S\\to b\\cdot$ 与 $A\\to b\\cdot$，在 LR(0) 下产生归约/归约冲突，故不是 LR(0) 文法。$\\mathrm{FOLLOW}(S)=\\{\\#\\}$，$\\mathrm{FOLLOW}(A)=\\{a\\}$。SLR 表：\n| 状态 | a | b | # | S | A |\n|---|---|---|---|---|---|\n| 0 |  | s3 |  | 1 | 2 |\n| 1 |  |  | acc |  |  |\n| 2 | s4 |  |  |  |  |\n| 3 | r3 |  | r2 |  |  |\n| 4 |  |  | r1 |  |  |\n无冲突，故是 SLR(1) 文法。\n（3）$ba\\#$：状态栈 0，输入 ba#，移进 s3；0,3 归约 r3（$A\\to b$），GOTO 2；0,2 遇 a 移进 s4；0,2,4 归约 r1（$S\\to Aa$），GOTO 1；0,1 遇 # 接受。",
-        "analysis": "LR(0) 项目集构造从 $I_0$ 开始：对圆点后的非终结符 $S,A$ 求闭包，加入它们的所有产生式项目；对圆点后的终结符 $b$ 及非终结符 $S,A$ 分别求 GOTO。注意 $S\\to\\cdot b$ 与 $A\\to\\cdot b$ 都会在读到 $b$ 后进入同一个状态 $I_3$，于是两个归约项目同处一态。\nLR(0) 归约不看展望符，$I_3$ 在两个项目间无法选择，故冲突。SLR(1) 用 FOLLOW 区分：$S\\to b\\cdot$ 只在 # 列归约（FOLLOW(S)），$A\\to b\\cdot$ 只在 a 列归约（FOLLOW(A)），两列不重叠，冲突消除。\n分析 $ba\\#$：$b$ 归约为 $A$ 而不是 $S$，因为下一个输入是 $a$，属于 FOLLOW(A)；若下一个是 # 则应归约为 $S$。这正是 SLR 展望符的作用。",
-        "keyPointIds": [
-          "ch05-kp06"
-        ]
-      },
-      {
-        "id": "q-examC-001",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "语言平方",
-          "连接"
-        ],
-        "stem": "若 $L=\\{ab\\}$，则 $L^2$ 是（ ）。",
-        "options": [
-          "A. $\\{aabb\\}$",
-          "B. $\\{abab\\}$",
-          "C. $\\{ab,abab\\}$",
-          "D. $\\{a,b\\}$"
-        ],
-        "images": [],
-        "answer": "B",
-        "analysis": "$L^2=L\\cdot L=\\{ab\\}\\cdot\\{ab\\}=\\{abab\\}$。注意 $L^2$ 不是把串内字符翻倍（那是 $\\{aabb\\}$），而是两个串首尾连接；$L^2$ 也不包含 $L^1$ 的串。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examC-002",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "右递归",
-          "产生式"
-        ],
-        "stem": "下列产生式中，直接体现右递归的是（ ）。",
-        "options": [
-          "A. $A\\to Aa$",
-          "B. $A\\to aB$",
-          "C. $A\\to aA$",
-          "D. $A\\to Ba$"
-        ],
-        "images": [],
-        "answer": "C",
-        "analysis": "右递归要求左部非终结符出现在右部的最右端，形如 $A\\to\\alpha A$。$A\\to aA$ 符合。$A\\to Aa$ 是左递归；$A\\to aB$ 与 $A\\to Ba$ 中的 $B$ 不是 $A$ 本身，不构成对 $A$ 的直接递归。",
-        "keyPointIds": [
-          "ch02-kp08"
-        ]
-      },
-      {
-        "id": "q-examC-003",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "消除左递归"
-        ],
-        "stem": "对 $A\\to A\\alpha\\mid\\beta$（$\\alpha$ 非空且不含其他左递归），标准消除直接左递归的结果是（ ）。",
-        "options": [
-          "A. $A\\to\\beta A',\\ A'\\to\\alpha A'\\mid\\varepsilon$",
-          "B. $A\\to\\alpha A',\\ A'\\to\\beta$",
-          "C. $A\\to\\beta A$",
-          "D. $A\\to\\alpha\\mid\\beta$"
-        ],
-        "images": [],
-        "answer": "A",
-        "analysis": "标准公式：$A\\to A\\alpha\\mid\\beta$ 改写为 $A\\to\\beta A'$，$A'\\to\\alpha A'\\mid\\varepsilon$。其思想是先用 $\\beta$ 打头，之后重复任意多个 $\\alpha$。可用推导验证：$A\\Rightarrow\\beta A'\\Rightarrow\\beta\\alpha A'\\Rightarrow\\beta\\alpha\\alpha\\Rightarrow\\beta\\alpha^n$，与原文法一致。",
-        "keyPointIds": [
-          "ch02-kp09"
-        ]
-      },
-      {
-        "id": "q-examC-004",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "乔姆斯基层级",
-          "上下文无关语言"
-        ],
-        "stem": "文法 $S\\to aSb\\mid ab$ 生成的语言属于的最小乔姆斯基层级是（ ）。",
-        "options": [
-          "A. 3 型（正则）",
-          "B. 2 型（上下文无关）",
-          "C. 1 型但非 2 型",
-          "D. 0 型但非 1 型"
-        ],
-        "images": [],
-        "answer": "B",
-        "analysis": "该文法生成 $\\{a^nb^n\\mid n\\ge1\\}$。它是上下文无关语言（可由 2 型文法生成），但不是正则语言：有限自动机无法数清 $a$ 与 $b$ 的个数是否相等。因此最小层级是 2 型。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examC-005",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "正则表达式",
-          "ε-NFA"
-        ],
-        "stem": "与图 C1 等价的正则表达式是（ ）。",
-        "options": [
-          "A. $ab^*$",
-          "B. $(ab)^*$",
-          "C. $a^*b^*$",
-          "D. $a^*b$"
-        ],
-        "images": [
-          "images/f5807d65d6029070-page-001.png"
-        ],
-        "answer": "D",
-        "analysis": "图 C1 中 $r_0$ 经空边到 $r_1$，$r_1$ 读 $a$ 自环可生成任意多个 $a$，再读 $b$ 到终态 $r_2$，故语言为 $a^*b$。$ab^*$ 要求至少一个 $a$ 且 $b$ 可在 $a$ 前重复，$a^*b^*$ 允许无 $b$，$(ab)^*$ 只生成 $ab$ 的重复，均不符。",
-        "keyPointIds": [
-          "ch03-kp04"
-        ]
-      },
-      {
-        "id": "q-examC-006",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "子集构造法",
-          "状态数上界"
-        ],
-        "stem": "若 NFA 有 $n$ 个状态，子集法所得 DFA 状态数的理论上界为（ ）。",
-        "options": [
-          "A. $n$",
-          "B. $n^2$",
-          "C. $2^n$",
-          "D. $n!$"
-        ],
-        "images": [],
-        "answer": "C",
-        "analysis": "子集构造法的每个 DFA 状态对应 NFA 状态集的一个子集，$n$ 个状态共有 $2^n$ 个子集，故理论上界为 $2^n$。实际可达子集往往少得多，但最坏情况可接近该上界。",
-        "keyPointIds": [
-          "ch03-kp05"
-        ]
-      },
-      {
-        "id": "q-examC-007",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "LL(1)",
-          "最左推导"
-        ],
-        "stem": "LL(1) 中的第一个 L 和第二个 L 分别表示（ ）。",
-        "options": [
-          "A. 自左向右扫描、最左推导",
-          "B. 自左向右扫描、最右推导",
-          "C. 最左归约、最左推导",
-          "D. 最右归约、自左向右扫描"
-        ],
-        "images": [],
-        "answer": "A",
-        "analysis": "LL(1) 的第一个 L 表示从左到右扫描输入串，第二个 L 表示构造最左推导；括号中的 1 表示每步向前看一个输入符号。LR 的 L 同样是从左到右扫描，R 表示构造最右推导的逆过程（规范归约）。",
-        "keyPointIds": [
-          "ch05-kp04"
-        ]
-      },
-      {
-        "id": "q-examC-008",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 3,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "LR(1)闭包",
-          "展望符"
-        ],
-        "stem": "LR(1) 闭包中由 $[A\\to\\alpha\\cdot B\\beta,a]$ 引入 $[B\\to\\cdot\\gamma,b]$ 时，$b$ 来自（ ）。",
-        "options": [
-          "A. $\\mathrm{FOLLOW}(A)$",
-          "B. $\\mathrm{FIRST}(\\beta a)$",
-          "C. $\\mathrm{FIRST}(B)$",
-          "D. $\\mathrm{FOLLOW}(B)$"
-        ],
-        "images": [],
-        "answer": "B",
-        "analysis": "LR(1) 闭包规则：对项目 $[A\\to\\alpha\\cdot B\\beta,a]$，为 $B$ 的每个产生式 $B\\to\\gamma$ 加入 $[B\\to\\cdot\\gamma,b]$，其中 $b\\in\\mathrm{FIRST}(\\beta a)$。若 $\\beta$ 可空，则 $b$ 可能取到 $a$，所以是 $\\mathrm{FIRST}(\\beta a)$ 而不是单独的 FOLLOW。",
-        "keyPointIds": [
-          "ch05-kp08",
-          "ch05-kp06"
-        ]
-      },
-      {
-        "id": "q-examC-009",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "规范LR(1)",
-          "归约列"
-        ],
-        "stem": "对于 $[A\\to\\alpha\\cdot,t]$，规范 LR(1) 分析表在何处填该归约（$A$ 非增广开始符号）？",
-        "options": [
-          "A. 所有终结符列",
-          "B. 仅 $\\varepsilon$ 列",
-          "C. 仅 $t$ 列",
-          "D. 全部 GOTO 列"
-        ],
-        "images": [],
-        "answer": "C",
-        "analysis": "规范 LR(1) 只在项目自身的展望符 $t$ 列填归约 $A\\to\\alpha$。这正是 LR(1) 比 SLR(1) 精确的地方：SLR 用整个 FOLLOW(A) 填归约，而 LR(1) 用该状态中项目实际的展望符，能排除无效归约。",
-        "keyPointIds": [
-          "ch05-kp08"
-        ]
-      },
-      {
-        "id": "q-examC-010",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "LALR(1)",
-          "同核心合并"
-        ],
-        "stem": "若一个规范 LR(1) 文法的同核心状态合并后无冲突，则该文法（ ）。",
-        "options": [
-          "A. 必是 LR(0)",
-          "B. 必是 LL(1)",
-          "C. 必有二义性",
-          "D. 是 LALR(1)"
-        ],
-        "images": [],
-        "answer": "D",
-        "analysis": "LALR(1) 文法的定义就是：把规范 LR(1) 项目集中 LR(0) 核心相同的状态合并后，分析表无冲突。因此合并后无冲突即说明该文法是 LALR(1)。它不一定是 LR(0)（LR(0) 更严格），也不一定是 LL(1)（LL(1) 与 LR 类不可简单互推）。",
-        "keyPointIds": [
-          "ch05-kp09",
-          "ch05-kp08"
-        ]
-      },
-      {
-        "id": "q-examC-011",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "多选题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "推导",
-          "语法树"
-        ],
-        "stem": "下列关于推导和语法树的说法正确的有（ ）。",
-        "options": [
-          "A. 语法树叶子从左至右给出对应句型",
-          "B. 一般推导顺序不同必然导致不同语法树",
-          "C. 最左推导每步替换最左非终结符",
-          "D. 最右推导的逆过程是规范规约"
-        ],
-        "images": [],
-        "answer": "ACD",
-        "analysis": "A：语法树的叶子从左到右正是该树的边缘（句型），正确。C：最左推导的定义就是每步展开最左非终结符，正确。D：最右推导（规范推导）的逆过程是规范规约，正确。B：一般推导顺序不同不一定得到不同语法树，互不依赖的分支可按不同顺序展开同一棵树，故 B 错。",
-        "keyPointIds": [
-          "ch02-kp04",
-          "ch02-kp03",
-          "ch02-kp06"
-        ]
-      },
-      {
-        "id": "q-examC-012",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "多选题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "文法类",
-          "包含关系"
-        ],
-        "stem": "对标准文法类关系，下列包含关系成立的有（ ）。",
-        "options": [
-          "A. $\\mathrm{LR}(0)\\subseteq\\mathrm{SLR}(1)$",
-          "B. $\\mathrm{SLR}(1)\\subseteq\\mathrm{LALR}(1)$",
-          "C. $\\mathrm{LALR}(1)\\subseteq\\mathrm{LR}(1)$",
-          "D. $\\mathrm{LR}(1)\\subseteq\\mathrm{LL}(1)$"
-        ],
-        "images": [],
-        "answer": "ABC",
-        "analysis": "标准包含链：LR(0) $\\subset$ SLR(1) $\\subset$ LALR(1) $\\subset$ LR(1)。每类文法都是前一类在冲突判定上的放宽，故 A、B、C 成立。LL(1) 与 LR(1) 是不同分析方向，LR(1) 并不包含于 LL(1)；事实上 LL(1) 语言类与 LR(1) 语言类的关系是 LL(1) $\\subset$ LR(1)（就文法类而言 LL(1) 文法都是 LR(1) 文法），D 方向反了。",
-        "keyPointIds": [
-          "ch05-kp01"
-        ]
-      },
-      {
-        "id": "q-examC-013",
-        "chapterId": "ch04",
-        "chapterTitle": "第4章 词法分析",
-        "type": "多选题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "词法分析器",
-          "最长匹配"
-        ],
-        "stem": "关于词法分析器，正确的说法有（ ）。",
-        "options": [
-          "A. 可用状态转换表驱动扫描",
-          "B. 标识符与关键字可通过保留字表区分",
-          "C. 最长匹配意味着必须把整个文件识别为一个 token",
-          "D. 跳过注释时仍可更新行号"
-        ],
-        "images": [],
-        "answer": "ABD",
-        "analysis": "A：词法分析器本质上就是 DFA，可用状态转换表加查表驱动，正确。B：标识符与关键字词形相同，通常先按标识符识别，再查保留字表区分，正确。D：注释中可能含换行，跳过注释时必须累计行号以保证报错位置正确，正确。C：最长匹配只要求在当前位置取可识别的最长前缀，不是把整个文件当一个 token，错误。",
-        "keyPointIds": [
-          "ch04-kp04",
-          "ch04-kp06",
-          "ch04-kp07"
-        ]
-      },
-      {
-        "id": "q-examC-014",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "左递归"
-        ],
-        "stem": "若存在 $A\\Rightarrow^+ A\\alpha$，则称文法关于 $A$ 存在______。",
-        "options": [],
-        "images": [],
-        "answer": "左递归",
-        "analysis": "经过一步或多步推导后，非终结符 $A$ 又能推出以自己开头的串，称为左递归。若 $\\alpha=\\varepsilon$ 且只经一步，则是直接左递归；经过其他非终结符绕回则是间接左递归。",
-        "keyPointIds": [
-          "ch02-kp09"
-        ]
-      },
-      {
-        "id": "q-examC-015",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "填空题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "SELECT集",
-          "可空候选式"
-        ],
-        "stem": "候选式 $\\alpha$ 可空时，$\\mathrm{SELECT}(A\\to\\alpha)$ 除 $\\mathrm{FIRST}(\\alpha)\\setminus\\{\\varepsilon\\}$ 外，还应并入______。",
-        "options": [],
-        "images": [],
-        "answer": "FOLLOW(A)",
-        "analysis": "若 $\\alpha$ 可空，则 $A$ 可能被替换为空串，此时能跟在 $A$ 后面的输入符号都可以用这条产生式，故 SELECT 集要并入 $\\mathrm{FOLLOW}(A)$。这也是 LL(1) 表中空产生式填入 FOLLOW 列的原因。",
-        "keyPointIds": [
-          "ch05-kp03"
-        ]
-      },
-      {
-        "id": "q-examC-016",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "增广文法",
-          "接受项目"
-        ],
-        "stem": "增广文法的 LR 接受项目在 LR(0) 表示下为______。",
-        "options": [],
-        "images": [],
-        "answer": "S′→S·",
-        "analysis": "增广文法引入 $S'\\to S$，其中 $S'$ 不出现在任何产生式右部。项目 $S'\\to S\\cdot$ 表示已识别完开始符号，输入也到达结束标记，分析器执行接受动作。",
-        "keyPointIds": [
-          "ch05-kp06"
-        ]
-      },
-      {
-        "id": "q-examC-017",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "填空题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "LALR(1)",
-          "展望符合并"
-        ],
-        "stem": "同核心 LR(1) 项目集合并时，对应项目的展望符集合取______。",
-        "options": [],
-        "images": [],
-        "answer": "并集",
-        "analysis": "合并同核心状态时，两个状态中相同 LR(0) 项目的展望符集合要取并集，才能保留所有可能的归约上下文。合并后展望符变多，可能使原本不冲突的归约重叠，从而产生归约/归约冲突，这正是 LALR(1) 可能强于也不如 LR(1) 的原因。",
-        "keyPointIds": [
-          "ch05-kp09",
-          "ch05-kp06"
-        ]
-      },
-      {
-        "id": "q-examC-018",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "填空题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "自动机运行",
-          "串长"
-        ],
-        "stem": "图 C1 接受的长度恰为 3 的串是______。",
+        "stem": "已知文法 $A\\to aAd\\mid aAb\\mid\\varepsilon$，判断该文法是否是 SLR(1) 文法，若是构造相应分析表，并对输入串 $ab\\#$ 给出分析过程。",
         "options": [],
         "images": [
-          "images/f5807d65d6029070-page-001.png"
+          "images/b483905eff919186-page-034.png",
+          "images/b483905eff919186-page-035.png"
         ],
-        "answer": "aab",
-        "analysis": "图 C1 识别 $a^*b$。长度恰为 3 的串必须由两个 $a$ 后接一个 $b$ 组成，即 aab。长度 1 的串是 b，长度 2 的是 ab，长度 $n\\ge1$ 的是 $a^{n-1}b$。",
+        "answer": "是 SLR(1) 文法。增广文法：$A'\\to A$，$A\\to aAd\\mid aAb\\mid\\varepsilon$。FOLLOW(A)={b,d,#}。项目集：$I_0=\\{A'\\to\\cdot A,A\\to\\cdot aAd,A\\to\\cdot aAb,A\\to\\cdot\\}$；$I_1=\\{A'\\to A\\cdot\\}$；$I_2=\\{A\\to a\\cdot Ad,A\\to a\\cdot Ab,A\\to\\cdot aAd,A\\to\\cdot aAb,A\\to\\cdot\\}$；$I_3=\\{A\\to aA\\cdot d,A\\to aA\\cdot b\\}$；$I_4=\\{A\\to aAd\\cdot\\}$；$I_5=\\{A\\to aAb\\cdot\\}$。$I_2$ 中移进 a 与按 $A\\to\\varepsilon$ 归约的列（b,d,#）不重叠；$I_3$ 按 d/b 移进，无冲突，故是 SLR(1)。\n分析 $ab\\#$：0 读 a 移进到 2；在 2 遇 b 用 $A\\to\\varepsilon$ 归约，GOTO(2,A)=3；在 3 读 b 移进到 5；用 $A\\to aAb$ 归约，弹栈后 GOTO(0,A)=1；在 1 遇 # 接受。",
+        "analysis": "该文法生成 $a^n\\alpha^n$，其中每个 $\\alpha$ 独立取 b 或 d（因为每层可选择 $aAd$ 或 $aAb$）。$A\\to\\varepsilon$ 是递归的基始。\nSLR 冲突检查：$I_2$ 同时有移进项目（圆点后 a）和归约项目 $A\\to\\cdot$。归约只在 FOLLOW(A)={b,d,#} 列进行，而移进只在 a 列，二者不重叠；$I_3$ 只有移进 d、b，也无冲突。因此可用 SLR(1)。\n分析 $ab$ 时，先读入 a，在看到 b 时选择用空产生式归约出内层 A，再用 $A\\to aAb$ 归约出整个 A，最后接受。注意空归约的时机由展望符 b 决定。",
         "keyPointIds": [
-          "ch03-kp01"
-        ]
-      },
-      {
-        "id": "q-examC-019",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "左递归",
-          "二义性"
-        ],
-        "stem": "左递归文法一定是二义性文法。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "错误",
-        "analysis": "左递归只影响自顶向下分析可能无限循环，与二义性无必然联系。反例 $S\\to Sa\\mid b$ 是直接左递归文法，但它生成 $ba^*$，每个句子只有唯一的语法树，是无二义性的。",
-        "keyPointIds": [
-          "ch02-kp06",
-          "ch02-kp09"
-        ]
-      },
-      {
-        "id": "q-examC-020",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "判断题",
-        "difficulty": 1,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "正则表达式",
-          "等价"
-        ],
-        "stem": "两个不同正则表达式可能描述同一个语言。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "正确",
-        "analysis": "正则表达式的语法形式不唯一。例如 $a\\mid a$ 与 $a$ 描述同一语言 $\\{a\\}$，$(a^*)^*$ 与 $a^*$ 也都描述 $\\{a\\}^*$。正则表达式等价是指所代表的正则集相同，而不是书写形式相同。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examC-021",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "LR(1)",
-          "展望符"
-        ],
-        "stem": "LR(1) 中的展望符参与项目转换时，必须先被输入指针消耗。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "错误",
-        "analysis": "展望符只是“归约后允许紧跟的符号”这一约束信息，用于决定是否归约，并不是项目已识别右部的一部分。项目转换（GOTO）只由圆点后的文法符号驱动，展望符不消耗输入；只有移进动作才消耗输入符号。",
-        "keyPointIds": [
-          "ch05-kp08",
           "ch05-kp07",
-          "ch05-kp09"
-        ]
-      },
-      {
-        "id": "q-examC-022",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "判断题",
-        "difficulty": 1,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "ε边",
-          "空串"
-        ],
-        "stem": "图 C1 从 $r_0$ 沿空边到 $r_1$ 时，不消耗输入字符。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [
-          "images/f5807d65d6029070-page-001.png"
-        ],
-        "answer": "正确",
-        "analysis": "$\\varepsilon$ 边表示不读入任何字符就能改变状态，是 $\\varepsilon$-NFA 的核心机制。正因如此，$\\varepsilon$-闭包要把沿空边可达的所有状态都纳入，且 $r_0$ 可以接受空串（若它是终态或闭包含终态）。",
-        "keyPointIds": [
-          "ch03-kp01"
-        ]
-      },
-      {
-        "id": "q-examC-023",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "句子",
-          "推导"
-        ],
-        "stem": "只有终结符组成的符号串都是给定文法的句子。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "错误",
-        "analysis": "句子要求能从开始符号推导出来，而不只是“仅含终结符”。例如文法 $S\\to a$ 的字母表含 $b$，终结符串 $b$ 不含非终结符，但不能由 $S$ 推出，故不是句子。",
-        "keyPointIds": [
-          "ch02-kp03",
-          "ch02-kp04"
-        ]
-      },
-      {
-        "id": "q-examC-024",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "消除左递归",
-          "FIRST集",
-          "FOLLOW集",
-          "LL(1)分析表"
-        ],
-        "stem": "表达式文法 $E\\to E+T\\mid T,\\ T\\to T*F\\mid F,\\ F\\to(E)\\mid i$，开始符号为 $E$。\n（1）消除直接左递归，保持语言不变；\n（2）求变换后所有非终结符的 FIRST 集与 FOLLOW 集；\n（3）列出预测分析表的全部非空表项，判断是否为 LL(1) 文法。",
-        "options": [],
-        "images": [],
-        "answer": "（1）$E\\to TE'$，$E'\\to+TE'\\mid\\varepsilon$；$T\\to FT'$，$T'\\to*FT'\\mid\\varepsilon$；$F\\to(E)\\mid i$。\n（2）FIRST：$E,T,F$ 均为 $\\{(,i\\}$；$E'$ 为 $\\{+,\\varepsilon\\}$；$T'$ 为 $\\{*,\\varepsilon\\}$。FOLLOW：$E,E'$ 均为 $\\{),\\#\\}$；$T,T'$ 均为 $\\{+,),\\#\\}$；$F$ 为 $\\{*,+,),\\#\\}$。\n（3）非空表项：$M[E,(]=M[E,i]=E\\to TE'$；$M[E',+]=E'\\to+TE'$，$M[E',)]=M[E',\\#]=E'\\to\\varepsilon$；$M[T,(]=M[T,i]=T\\to FT'$；$M[T',*]=T'\\to*FT'$，$M[T',+]=M[T',)]=M[T',\\#]=T'\\to\\varepsilon$；$M[F,(]=F\\to(E)$，$M[F,i]=F\\to i$。每个表项至多一条产生式，故是 LL(1) 文法。",
-        "analysis": "消除左递归的标准形式：$E\\to E+T\\mid T$ 改写为 $E\\to TE'$、$E'\\to+TE'\\mid\\varepsilon$；$T$ 同理得到 $T\\to FT'$、$T'\\to*FT'\\mid\\varepsilon$。改写后两个运算符都变成“右递归”，但语言不变。\nFIRST 的计算：$E$ 经 $T$ 到 $F$，$F$ 以 $($ 或 $i$ 开头；$E'$ 的两候选式以 $+$ 开头或为空；$T'$ 以 $*$ 开头或为空。\nFOLLOW 的计算：$E$ 是开始符号，加入 #；$E$ 在 $F\\to(E)$ 中后跟 $)$，故 $)\\in\\mathrm{FOLLOW}(E)$。$E'$ 在 $E\\to TE'$ 末尾，继承 FOLLOW(E)；$T$ 后跟 $+$（来自 $E\\to TE'$ 中 $T$ 后是 $E'$，而 $E'$ 以 $+$ 开头）以及 FOLLOW(E)。$T'$ 继承 FOLLOW(T)，$F$ 后跟 $*$ 以及 FOLLOW(T)。\n填表时，空产生式填入左部的 FOLLOW 列：$E'\\to\\varepsilon$ 填 $)$ 和 #，$T'\\to\\varepsilon$ 填 $+$、$)$、#。各列均无重复，故 LL(1)。",
-        "keyPointIds": [
-          "ch05-kp04",
-          "ch05-kp07",
-          "ch05-kp02"
-        ]
-      },
-      {
-        "id": "q-examC-025",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "右线性文法",
-          "Arden引理",
-          "DFA最小化",
-          "正则表达式"
-        ],
-        "stem": "右线性文法 $S\\to aS\\mid bA,\\ A\\to bA\\mid a$，字母表为 $\\{a,b\\}$。图 C2（见试卷第 3 页）是按该文法构造的自动机骨架，$\\lambda_1,\\ldots,\\lambda_4$ 为待填标号。\n（1）补全四个边标号，画出补全后的状态图，并给出转移表；\n（2）写出状态语言方程，并用 Arden 引理求等价正则表达式；\n（3）补全 DFA 并最小化，画最终状态图，说明各状态不能合并的理由。",
-        "options": [],
-        "images": [
-          "images/f5807d65d6029070-page-003.png"
-        ],
-        "answer": "（1）$\\lambda_1=a,\\ \\lambda_2=b,\\ \\lambda_3=b,\\ \\lambda_4=a$。转移表：$S\\xrightarrow{a}S$，$S\\xrightarrow{b}A$；$A\\xrightarrow{a}Z$，$A\\xrightarrow{b}A$；$Z$ 无转移（终态）。\n（2）$X_S=aX_S\\cup bX_A$，$X_A=bX_A\\cup aX_Z$，$X_Z=\\{\\varepsilon\\}$。由 Arden 引理 $X_A=b^*a$，代回得 $X_S=a^*(bb^*a)=a^*bb^*a$。\n（3）补死状态 $D$：$Z\\xrightarrow{a,b}D$，$D\\xrightarrow{a,b}D$。初始划分 $\\{\\{S,A,D\\},\\{Z\\}\\}$；输入 $a$ 把 $A$（到 $Z$）与 $S,D$（到非终态）分开，得 $\\{\\{S,D\\},\\{A\\},\\{Z\\}\\}$；$S$ 与 $D$ 由后缀 $ba$ 区分（$S\\xrightarrow{b}A\\xrightarrow{a}Z$，$D$ 永不到终态）。最终四个状态各成一组，不能再合并。最小 DFA 状态：$S\\xrightarrow{a}S,\\ S\\xrightarrow{b}A$；$A\\xrightarrow{a}Z,\\ A\\xrightarrow{b}A$；$Z,D$ 对 $a,b$ 到 $D$。",
-        "analysis": "由右线性文法直接读边：$S\\to aS$ 给 $S$ 一条 $a$ 自环，$S\\to bA$ 给 $S\\xrightarrow{b}A$；$A\\to bA$ 给 $A$ 一条 $b$ 自环，$A\\to a$ 给 $A\\xrightarrow{a}Z$，$Z$ 为终态。因此 $\\lambda_1=a$、$\\lambda_2=b$、$\\lambda_3=b$、$\\lambda_4=a$。\n状态语言方程中 $X_Q$ 表示从状态 $Q$ 出发可接受的后缀集合。$X_Z=\\{\\varepsilon\\}$ 因为 $Z$ 是终态。对 $X_A=bX_A\\cup a$ 用 Arden 引理（$X=AX\\cup B$，$A$ 不含空串时 $X=A^*B$）得 $X_A=b^*a$；再对 $X_S=aX_S\\cup bX_A$ 得 $X_S=a^*bX_A=a^*bb^*a$。\n最小化时，$Z$ 是唯一终态，首先与其余状态分开；$A$ 读 $a$ 到终态而 $S,D$ 读 $a$ 到非终态，故 $A$ 单独；$S$ 经 $ba$ 可到终态，$D$ 任何输入都停在 $D$，故 $S,D$ 可分。四个状态都可达且两两可分，已是最小 DFA。",
-        "keyPointIds": [
-          "ch03-kp06",
-          "ch03-kp03"
-        ]
-      },
-      {
-        "id": "q-examC-026",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "试卷C.pdf + 参考答案.pdf",
-        "examSet": "exam-C",
-        "tags": [
-          "FOLLOW集",
-          "SLR冲突",
-          "LR(1)闭包",
-          "LALR"
-        ],
-        "stem": "增广文法 $S'\\to S,\\ S\\to L=R\\mid R,\\ L\\to*R\\mid i,\\ R\\to L$。本题只需构造指定的关键状态，不要求列完整规范族。\n（1）求 $\\mathrm{FOLLOW}(L)$、$\\mathrm{FOLLOW}(R)$；列出 $\\mathrm{GOTO}(I_0,L)$ 的 LR(0) 项目并指出 SLR 冲突；\n（2）从初始项目 $[S'\\to\\cdot S,\\#]$ 出发，完整列出 LR(1) 初态闭包 $J_0$；\n（3）计算 $J=\\mathrm{GOTO}(J_0,L)$，说明 LR(1) 在这个状态中如何避免上述冲突。",
-        "options": [],
-        "images": [
-          "images/f5807d65d6029070-page-004.png"
-        ],
-        "answer": "（1）$\\mathrm{FOLLOW}(L)=\\mathrm{FOLLOW}(R)=\\{=,\\#\\}$。$\\mathrm{GOTO}(I_0,L)=\\{S\\to L\\cdot=R,\\ R\\to L\\cdot\\}$。由于 $=\\in\\mathrm{FOLLOW}(R)$，在 $=$ 列既要移进 $=$（来自 $S\\to L\\cdot=R$），又要按 $R\\to L$ 归约，产生移进/归约冲突，故该文法不是 SLR(1)。\n（2）$J_0=\\{[S'\\to\\cdot S,\\#],\\ [S\\to\\cdot L=R,\\#],\\ [S\\to\\cdot R,\\#],\\ [R\\to\\cdot L,\\#],\\ [L\\to\\cdot*R,\\{=,\\#\\}],\\ [L\\to\\cdot i,\\{=,\\#\\}]\\}$。\n（3）$J=\\{[S\\to L\\cdot=R,\\#],\\ [R\\to L\\cdot,\\#]\\}$。在 $=$ 上只有移进（该项目的展望符是 #，不是 =）；在 # 上才按 $R\\to L$ 归约。冲突消除。",
-        "analysis": "FOLLOW 的计算：$S\\to L=R$ 中 $L$ 后紧跟 $=$，故 $=\\in\\mathrm{FOLLOW}(L)$；$R$ 在 $S\\to R$ 末尾，继承 FOLLOW(S)={#}；$R\\to L$ 把 FOLLOW(R) 传给 $L$，$S\\to L=R$ 中 $R$ 在末尾也继承 #，所以 $L,R$ 的 FOLLOW 都是 $\\{=,\\#\\}$。\n$I_0$ 的 LR(0) 核心包含 $S'\\to\\cdot S$、$S\\to\\cdot L=R$、$S\\to\\cdot R$、$R\\to\\cdot L$、$L\\to\\cdot*R$、$L\\to\\cdot i$。读到 $L$ 后，圆点越过 $L$ 得到 $S\\to L\\cdot=R$ 与 $R\\to L\\cdot$，即 $\\mathrm{GOTO}(I_0,L)$。\nSLR 的冲突根源：归约项目 $R\\to L\\cdot$ 用 $\\mathrm{FOLLOW}(R)$ 决定归约列，而 $=$ 在其中，于是与移进 $=$ 重叠。\nLR(1) 的改进：在 $J_0$ 中，$R\\to\\cdot L$ 的展望符是 #（因为 $S\\to\\cdot R$ 后跟 #），所以 $L$ 的闭包项目 $L\\to\\cdot*R$、$L\\to\\cdot i$ 的展望符由 $\\mathrm{FIRST}(\\varepsilon\\#)=\\{\\#\\}$ 与 $R\\to L$ 传播得到 #；但 $S\\to\\cdot L=R$ 分支中 $L$ 后跟 $=$，使 $L$ 项目的展望符还包含 =。关键在于 $J=\\mathrm{GOTO}(J_0,L)$ 中 $R\\to L\\cdot$ 的展望符仅为 #，所以只在 # 归约，$=$ 列留给移进。",
-        "keyPointIds": [
-          "ch05-kp06",
-          "ch05-kp07",
-          "ch05-kp08"
-        ]
-      },
-      {
-        "id": "q-examD-001",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "正闭包",
-          "闭包"
-        ],
-        "stem": "若 $L=\\{\\varepsilon,a\\}$，则 $L^+$ 与 $L^*$ 的关系是（ ）。",
-        "options": [
-          "A. $L^+\\subsetneq L^*$",
-          "B. $L^+=L^*$",
-          "C. 二者不相交",
-          "D. $L^*=\\varnothing$"
-        ],
-        "images": [],
-        "answer": "B",
-        "analysis": "一般地 $L^*=L^+\\cup\\{\\varepsilon\\}$。本题 $\\varepsilon\\in L$，所以 $L^+$ 已包含 $\\varepsilon$（取 $L^1$ 即得），于是 $L^+=L^*$。只有当 $\\varepsilon\\notin L$ 时才有 $L^+\\subsetneq L^*$。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examD-002",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "二义性",
-          "语法树"
-        ],
-        "stem": "证明文法有二义性，充分的方法是找出（ ）。",
-        "options": [
-          "A. 两个不同句子",
-          "B. 一个含左递归的产生式",
-          "C. 同一句子的两棵不同语法树",
-          "D. 两个名字不同的非终结符"
-        ],
-        "images": [],
-        "answer": "C",
-        "analysis": "二义性指同一句子存在两棵不同的语法树（等价地，两个不同的最左推导）。找到这样一个句子及两棵树，就构成二义性的充分证据。两个不同句子、左递归产生式、不同非终结符都不能说明二义性。",
-        "keyPointIds": [
-          "ch02-kp06"
-        ]
-      },
-      {
-        "id": "q-examD-003",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "句柄",
-          "规范规约"
-        ],
-        "stem": "以下关于句柄的描述正确的是（ ）。",
-        "options": [
-          "A. 右句型在规范规约中下一步应规约的直接短语",
-          "B. 右句型中最长的终结符串",
-          "C. 句型中任意产生式右部",
-          "D. 句型中最左的终结符"
-        ],
-        "images": [],
-        "answer": "A",
-        "analysis": "句柄是右句型（规范句型）中与某产生式右部匹配、且处于最左简单子树叶子位置的直接短语，规范规约下一步就归约它。它不是最长终结符串，也不是任意产生式右部，更不是单个最左终结符。",
-        "keyPointIds": [
-          "ch02-kp05"
-        ]
-      },
-      {
-        "id": "q-examD-004",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "自动机运行",
-          "最短输入"
-        ],
-        "stem": "图 D1 接受的最短输入是（ ）。",
-        "options": [
-          "A. 1",
-          "B. 01",
-          "C. 10",
-          "D. $\\varepsilon$"
-        ],
-        "images": [
-          "images/b54934c06f39dd37-page-001.png"
-        ],
-        "answer": "D",
-        "analysis": "图 D1 的初态 $p$ 同时是终态（双圈），因此不读任何字符即可接受，最短输入为空串 $\\varepsilon$。这是“初态为终态”最容易被忽略的结论。",
-        "keyPointIds": [
-          "ch03-kp01"
-        ]
-      },
-      {
-        "id": "q-examD-005",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "正则表达式",
-          "分配律"
-        ],
-        "stem": "正则表达式 $a(b\\mid\\varepsilon)$ 等价于（ ）。",
-        "options": [
-          "A. $ab^*$",
-          "B. $a\\mid ab$",
-          "C. $(a\\mid b)^*$",
-          "D. $a^*b$"
-        ],
-        "images": [],
-        "answer": "B",
-        "analysis": "连接对并运算满足分配律：$a(b\\mid\\varepsilon)=ab\\mid a\\varepsilon=ab\\mid a$，即 $a\\mid ab$。$ab^*$ 允许 $abb$ 等，$(a\\mid b)^*$ 允许任意串，$a^*b$ 首字符可为 $b$，均不等价。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examD-006",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "LL(1)",
-          "SELECT集冲突"
-        ],
-        "stem": "文法 $S\\to aA\\mid aB,\\ A\\to b,\\ B\\to c$ 不是 LL(1) 的直接原因是（ ）。",
-        "options": [
-          "A. 含左递归",
-          "B. 含空产生式",
-          "C. 两个 $S$ 候选式的 SELECT 集相交",
-          "D. 语言非正则"
-        ],
-        "images": [],
-        "answer": "C",
-        "analysis": "$S$ 的两个候选式 $aA$ 与 $aB$ 都以 $a$ 开头，$\\mathrm{SELECT}(S\\to aA)=\\mathrm{SELECT}(S\\to aB)=\\{a\\}$，交叠导致预测分析表同一表项要填两条产生式。该文法无左递归、无空产生式，语言也是正则的，故直接原因是 SELECT 冲突。",
-        "keyPointIds": [
-          "ch05-kp04"
-        ]
-      },
-      {
-        "id": "q-examD-007",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "LALR(1)",
-          "同核心"
-        ],
-        "stem": "从规范 LR(1) 构造 LALR(1) 时允许合并的状态必须有（ ）。",
-        "options": [
-          "A. 同一个状态编号",
-          "B. 相同的展望符集合",
-          "C. 相同的移入路径",
-          "D. 相同的 LR(0) 核心"
-        ],
-        "images": [],
-        "answer": "D",
-        "analysis": "LALR(1) 合并的判据是 LR(0) 核心相同，即忽略展望符后项目集合（含圆点位置的产生式）一致。合并时展望符取并集，因此并不要求展望符集合相同；状态编号和移入路径更不是判据。",
-        "keyPointIds": [
-          "ch05-kp09"
-        ]
-      },
-      {
-        "id": "q-examD-008",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "单选题",
-        "difficulty": 3,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "LALR(1)",
-          "冲突类型"
-        ],
-        "stem": "一个无冲突的规范 LR(1) 表在合并同核心状态后，新出现的冲突可能是（ ）。",
-        "options": [
-          "A. 归约/归约冲突",
-          "B. 新的移进/归约冲突",
-          "C. 移进/移进冲突",
-          "D. 接受/移进冲突必然出现"
-        ],
-        "images": [],
-        "answer": "A",
-        "analysis": "合并同核心状态只会把展望符集合取并集。移进动作由圆点后的终结符决定，不依赖展望符，所以移进/归约冲突不会因合并而新产生；但两个不同归约的展望符并集可能重叠，从而在某个输入符号上同时要求两种归约，形成归约/归约冲突。",
-        "keyPointIds": [
-          "ch05-kp09"
-        ]
-      },
-      {
-        "id": "q-examD-009",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "单选题",
-        "difficulty": 1,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "乔姆斯基层级",
-          "包含关系"
-        ],
-        "stem": "下列对四类语言的包含关系表述正确的是（统一空串约定）（ ）。",
-        "options": [
-          "A. 0 型 $\\subset$ 1 型 $\\subset$ 2 型 $\\subset$ 3 型",
-          "B. 3 型 $\\subset$ 2 型 $\\subset$ 1 型 $\\subset$ 0 型",
-          "C. 四类完全相等",
-          "D. 2 型与 3 型互不包含"
-        ],
-        "images": [],
-        "answer": "B",
-        "analysis": "乔姆斯基层级从受限到宽松依次是 3 型（正则）$\\subset$ 2 型（上下文无关）$\\subset$ 1 型（上下文有关）$\\subset$ 0 型（递归可枚举）。因此 B 正确，A 方向反了；四类并不相等；3 型语言一定是 2 型语言。",
-        "keyPointIds": [
-          "ch02-kp07"
-        ]
-      },
-      {
-        "id": "q-examD-010",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "单选题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "DFA运行",
-          "状态序列"
-        ],
-        "stem": "图 D1 读取 10110 后停留在（ ）。",
-        "options": [
-          "A. $p$",
-          "B. 同时处于 $p,q$",
-          "C. $q$",
-          "D. 死状态"
-        ],
-        "images": [
-          "images/b54934c06f39dd37-page-001.png"
-        ],
-        "answer": "C",
-        "analysis": "图 D1 是 DFA，状态唯一。按边逐字符走：$p\\xrightarrow{1}q\\xrightarrow{0}q\\xrightarrow{1}p\\xrightarrow{1}q\\xrightarrow{0}q$，最终停在 $q$。串含 3 个 1（奇数），而终态是初态 $p$（偶数个 1），故该串被拒绝。",
-        "keyPointIds": [
-          "ch03-kp01"
-        ]
-      },
-      {
-        "id": "q-examD-011",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "多选题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "短语",
-          "直接短语",
-          "句柄"
-        ],
-        "stem": "关于短语和直接短语，正确的有（ ）。",
-        "options": [
-          "A. 短语须对应完整的非终结符根子树叶子序列",
-          "B. 直接短语对应简单子树的叶子序列",
-          "C. 句柄一定是直接短语",
-          "D. 任何出现在句型中的产生式右部都是句柄"
-        ],
-        "images": [],
-        "answer": "ABC",
-        "analysis": "A、B 是短语与直接短语的定义。C：句柄是规范句型中最左的直接短语，因此必为直接短语。D：产生式右部只有在合适位置、且对应简单子树时才可能是句柄；仅“出现”不足以判定，句柄还要求是最左可归约的直接短语。",
-        "keyPointIds": [
-          "ch02-kp05"
-        ]
-      },
-      {
-        "id": "q-examD-012",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "多选题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "文法变换",
-          "等价变换"
-        ],
-        "stem": "关于文法变换，正确的有（ ）。",
-        "options": [
-          "A. 提取左公因子可推迟候选式选择",
-          "B. 消除左递归通常会改变语法树形状",
-          "C. 语言等价的文法必有相同语法树",
-          "D. 保语言变换应注意是否保留空串"
-        ],
-        "images": [],
-        "answer": "ABD",
-        "analysis": "A：提取左公因子后先匹配公共前缀，把分支选择推迟到确实需要时，正确。B：消除左递归引入新非终结符和新的产生式结构，语法树形状通常改变但语言不变，正确。D：消除空产生式、消除左递归等变换若处理不当会丢掉空串，需专门检查，正确。C：语言等价只要求句子集合相同，语法树可以完全不同，错误。",
-        "keyPointIds": [
-          "ch05-kp01"
-        ]
-      },
-      {
-        "id": "q-examD-013",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "多选题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "DFA接受",
-          "语言判定"
-        ],
-        "stem": "下列哪些输入被图 D1 接受？",
-        "options": [
-          "A. $\\varepsilon$",
-          "B. 01010",
-          "C. 101",
-          "D. 111"
-        ],
-        "images": [
-          "images/b54934c06f39dd37-page-001.png"
-        ],
-        "answer": "ABC",
-        "analysis": "图 D1 接受含偶数个 1 的串（初态 $p$ 为终态，读 1 在 $p,q$ 间切换）。$\\varepsilon$ 含 0 个 1，接受；01010 含 2 个 1，接受；101 含 2 个 1，接受；111 含 3 个 1，拒绝。",
-        "keyPointIds": [
-          "ch03-kp01"
-        ]
-      },
-      {
-        "id": "q-examD-014",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "正则表达式",
-          "空集"
-        ],
-        "stem": "正则表达式中的 $\\varnothing$ 表示______语言。",
-        "options": [],
-        "images": [],
-        "answer": "空",
-        "analysis": "$\\varnothing$ 表示不含任何串的语言（空语言），与 $\\{\\varepsilon\\}$（只含空串的语言）不同。注意 $\\varnothing^*=\\{\\varepsilon\\}$，而 $\\varnothing^+=\\varnothing$。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examD-015",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "终结符",
-          "非终结符"
-        ],
-        "stem": "终结符与非终结符集合的交集应为______。",
-        "options": [],
-        "images": [],
-        "answer": "空集（∅）",
-        "analysis": "文法四元组要求 $V_N\\cap V_T=\\varnothing$：一个符号不能同时既是终结符又是非终结符。否则在推导和识别时无法判断某符号是否还能继续展开。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examD-016",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "填空题",
-        "difficulty": 1,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "LR(0)闭包",
-          "待约项目"
-        ],
-        "stem": "LR(0) 项目集闭包遇到点后为非终结符 $B$ 时，应加入所有 $B\\to\\gamma$ 对应的项目______。",
-        "options": [],
-        "images": [],
-        "answer": "B→·γ",
-        "analysis": "闭包规则：若项目 $A\\to\\alpha\\cdot B\\beta$ 在项目集中，则对 $B$ 的每条产生式 $B\\to\\gamma$，把 $B\\to\\cdot\\gamma$ 加入同一项目集。圆点置于右部开头，表示尚未识别 $B$ 的任何部分。",
-        "keyPointIds": [
           "ch05-kp06"
         ]
       },
       {
-        "id": "q-examD-017",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "填空题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "LALR(1)",
-          "状态数"
-        ],
-        "stem": "LALR(1) 项目集合并后，状态数与同一增广文法的______项目集规范族状态数相同。",
-        "options": [],
-        "images": [],
-        "answer": "LR(0)",
-        "analysis": "LALR(1) 按 LR(0) 核心合并规范 LR(1) 状态，每个不同的 LR(0) 核心恰好对应一个 LALR(1) 状态，所以状态数与 LR(0) 项目集规范族相同。这也是 LALR(1) 相对 LR(1) 节省空间的原因。",
-        "keyPointIds": [
-          "ch05-kp09",
-          "ch05-kp06"
-        ]
-      },
-      {
-        "id": "q-examD-018",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "填空题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "上下文有关文法",
-          "非收缩"
-        ],
-        "stem": "上下文有关文法通常采用非收缩限制，即产生式 $\\alpha\\to\\beta$ 满足 $|\\alpha|$______$|\\beta|$（开始符号空产生式特例除外）。",
-        "options": [],
-        "images": [],
-        "answer": "≤",
-        "analysis": "1 型（上下文有关）文法要求除 $S\\to\\varepsilon$ 特例外，产生式右部长度不小于左部，即 $|\\alpha|\\le|\\beta|$。这保证推导过程中句型长度不收缩，也使成员判定可判定。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-examD-019",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "初态",
-          "终态"
-        ],
-        "stem": "图 D1 的初态为终态，因此它接受任意输入串。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [
-          "images/b54934c06f39dd37-page-001.png"
-        ],
-        "answer": "错误",
-        "analysis": "初态为终态只保证接受空串，并不保证接受任意串。图 D1 读入 1 后到非终态 $q$，若此时输入结束则拒绝，例如 1、111 都不被接受。",
-        "keyPointIds": [
-          "ch03-kp01"
-        ]
-      },
-      {
-        "id": "q-examD-020",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "LR(1)",
-          "同核心"
-        ],
-        "stem": "两个具有相同 LR(0) 核心的 LR(1) 状态，其展望符必然完全相同。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "错误",
-        "analysis": "LR(0) 核心只记录产生式和圆点位置，忽略展望符。两个状态可以有相同的核心但不同的展望符集合——这正是需要合并（取并集）的原因，也是 LALR(1) 与 LR(1) 的差别所在。",
-        "keyPointIds": [
-          "ch05-kp08",
-          "ch05-kp07",
-          "ch05-kp09"
-        ]
-      },
-      {
-        "id": "q-examD-021",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "LL(1)",
-          "文法变换"
-        ],
-        "stem": "任何上下文无关文法都可以通过消除左递归和提取左公因子变成等价 LL(1) 文法。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "错误",
-        "analysis": "消除左递归和提取左公因子只能消除部分冲突，不能保证得到 LL(1)。有些上下文无关语言本身就不是 LL(1) 语言，例如含左递归且无法在不改变语言的前提下改写的语言，或存在固有二义性的语言。LL(1) 语言类是 CFG 语言类的真子集。",
-        "keyPointIds": [
-          "ch05-kp04",
-          "ch05-kp02"
-        ]
-      },
-      {
-        "id": "q-examD-022",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "判断题",
-        "difficulty": 2,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "DFA最小化",
-          "不可达状态"
-        ],
-        "stem": "最小完整 DFA 必须保留所有原 DFA 状态，包括不可达状态。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "错误",
-        "analysis": "最小化的第一步就是删除不可达状态。不可达状态从初态出发任何输入都到不了，删除后不影响识别语言，反而可能使状态数更少。保留它们所得的不是最小 DFA。",
-        "keyPointIds": [
-          "ch03-kp06"
-        ]
-      },
-      {
-        "id": "q-examD-023",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "判断题",
-        "difficulty": 1,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "规范归约",
-          "句柄"
-        ],
-        "stem": "规约时是将句柄替换为相应产生式的左部非终结符。",
-        "options": [
-          "正确",
-          "错误"
-        ],
-        "images": [],
-        "answer": "正确",
-        "analysis": "归约是推导的逆过程：把当前句型中的句柄（某产生式右部）替换成该产生式的左部非终结符。规范归约每一步都归约当前最左直接短语，即句柄。",
-        "keyPointIds": [
-          "ch02-kp05"
-        ]
-      },
-      {
-        "id": "q-examD-024",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
+        "id": "q-ch06-028",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
         "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
+        "difficulty": 2,
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
         "tags": [
-          "二义性",
-          "语法树",
-          "消除二义性",
-          "句柄"
+          "SDD",
+          "综合属性",
+          "括号匹配"
         ],
-        "stem": "文法 $E\\to E+E\\mid E*E\\mid i$，考虑句子 $i+i*i$。\n（1）画出两棵不同语法树，证明文法有二义性；\n（2）按“乘法高于加法、二者均左结合”改写为无二义性文法，并说明层次含义；\n（3）对改写文法中该句子的语法树，列出全部直接短语并指出初始句柄，说明其规约产生式。",
-        "options": [],
-        "images": [],
-        "answer": "（1）第一棵树：根 $E\\to E+E$，左子 $i$，右子 $E\\to E*E$（$i*i$），对应 $i+(i*i)$；第二棵树：根 $E\\to E*E$，左子 $E\\to E+E$（$i+i$），右子 $i$，对应 $(i+i)*i$。两棵树叶序同为 $i+i*i$，故二义。\n（2）$E\\to E+T\\mid T$，$T\\to T*F\\mid F$，$F\\to i$。$F$ 是基本因子，$T$ 聚合乘法项，$E$ 聚合加法项；乘法在 $T$ 层先结合，加法在 $E$ 层后结合；两级都用左递归体现左结合。\n（3）完整语法树的简单子树为三棵 $F\\to i$（位置 1、3、5）。直接短语是位置 1、3、5 上的三个 $i$；初始句柄是位置 1 的 $i$，用 $F\\to i$ 规约。",
-        "analysis": "二义性证明只需给出同一句子的两棵不同语法树。第一棵把 $*$ 放在 $+$ 的右子树，第二棵把 $+$ 放在 $*$ 的左子树，二者叶子序列相同但结合方式不同，语义分别为 $i+(i*i)$ 与 $(i+i)*i$。\n消除二义性的常用方法是分层：$E$ 处理加法、$T$ 处理乘法、$F$ 处理原子。由于 $T$ 只能经 $E\\to T$ 上升到 $E$，乘法自然优先于加法；左递归 $E\\to E+T$、$T\\to T*F$ 使同层运算符左结合。\n在改写文法中，$i+i*i$ 的唯一树为 $E(E(T(F(i)))+T(T(F(i))*F(i)))$。注意 $E\\to T$、$T\\to F$ 是单产生式，在完整树中它们的子结点仍有后代，不是简单子树，因此不产生直接短语。三棵 $F\\to i$ 都是简单子树，对应三个直接短语；最左边位置 1 的 $i$ 是初始句柄。",
-        "keyPointIds": [
-          "ch02-kp06",
-          "ch02-kp05"
-        ]
-      },
-      {
-        "id": "q-examD-025",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
-        "tags": [
-          "DFA最小化",
-          "等价类",
-          "正则表达式",
-          "识别算法"
-        ],
-        "stem": "图 D2（见试卷第 3 页）为完整 DFA，字母表为 $\\{0,1\\}$。\n（1）删除不可达状态，给出初始划分及各轮细化结果；\n（2）画出最小完整 DFA 状态图，并给出任意两个不同等价类的区分后缀；\n（3）用自然语言说明所识别的语言，并写等价正则表达式；\n（4）写出转换表驱动识别算法的伪代码；跟踪输入 00110、1100，列出状态序列及接受结果。",
+        "stem": "文法 $G$ 的产生式如下：$S\\to a\\mid(L)$，$L\\to L,S\\mid S$。试写出一个语法制导定义（SDD），使其输出配对括号的个数。",
         "options": [],
         "images": [
-          "images/b54934c06f39dd37-page-003.png"
+          "images/b483905eff919186-page-043.png"
         ],
-        "answer": "（1）可达状态为 $A,B,C,D,E$，$U$ 不可达，删除。初始划分 $P_0=\\{\\{A,B,C\\},\\{D,E\\}\\}$；输入 1 使 $A,B$ 转入非终态组、$C$ 转入终态组，故 $P_1=\\{\\{A,B\\},\\{C\\},\\{D,E\\}\\}$。$A,B$ 对 0、1 的目标组分别相同；$D,E$ 对 0、1 均回到自身组，$P_1$ 已稳定。\n（2）记 $X=\\{A,B\\}$，$Y=\\{C\\}$，$Z=\\{D,E\\}$。初态 $X$，终态 $Z$。转移：$X\\xrightarrow{0}Y,X\\xrightarrow{1}X$；$Y\\xrightarrow{0}Y,Y\\xrightarrow{1}Z$；$Z\\xrightarrow{0}Z,Z\\xrightarrow{1}Z$。区分后缀：$X,Y$ 由 1 区分（$X\\xrightarrow{1}X$ 非终态，$Y\\xrightarrow{1}Z$ 终态）；$X,Z$ 与 $Y,Z$ 均由空串区分（$Z$ 终态）。\n（3）语言为所有含子串 01 的二进制串，正则表达式 $(0\\mid1)^*01(0\\mid1)^*$。\n（4）伪代码：\n```\nstate := X\nfor ch in input:\n    if ch not in {0,1}: return false\n    state := table[state, ch]\nreturn state == Z\n```\n00110：$X\\xrightarrow{0}Y\\xrightarrow{0}Y\\xrightarrow{1}Z\\xrightarrow{1}Z\\xrightarrow{0}Z$，接受；1100：$X\\xrightarrow{1}X\\xrightarrow{1}X\\xrightarrow{0}Y\\xrightarrow{0}Y$，拒绝。",
-        "analysis": "先删不可达状态 $U$，它不影响语言但会使最小化结果偏大。初始划分按终态/非终态分成 $\\{A,B,C\\}$ 与 $\\{D,E\\}$。\n细化时对每个组检查各输入符号的后继落在哪个组。输入 1：$A,B$ 的后继在非终态组，$C$ 的后继在终态组，故把 $C$ 分出。此时 $\\{A,B\\}$ 在 0、1 上的后继组分别一致，$\\{D,E\\}$ 的后继都在自身组，划分稳定。\n从最小 DFA 看，状态 $X$ 表示“尚未见到 01”，$Y$ 表示“刚见到 0、正在等待 1”，$Z$ 表示“已经见到 01”。一旦进入 $Z$ 就自环，故语言是含子串 01。\n跟踪 00110 时，前两个 0 停在 $Y$，读到第一个 1 进入 $Z$ 并保持；1100 先停在 $X$，读到 0 到 $Y$，再读 0 仍在 $Y$，未见到 1 收尾，故拒绝。",
+        "answer": "为 $S,L$ 引入综合属性 $h$，表示该符号生成的串中配对括号数：\n$S'\\to S\\ \\{\\mathrm{print}(S.h)\\}$；\n$S\\to a\\ \\{S.h=0\\}$；\n$S\\to(L)\\ \\{S.h=L.h+1\\}$；\n$L\\to L_1,S\\ \\{L.h=L_1.h+S.h\\}$；\n$L\\to S\\ \\{L.h=S.h\\}$。",
+        "analysis": "配对括号只由产生式 $S\\to(L)$ 产生：每用一次该产生式就增加一对括号，内部的 $L$ 可能还含括号，故 $S.h=L.h+1$。$a$ 不含括号，$h=0$。列表 $L\\to L,S$ 把左右两部分的括号数相加，$L\\to S$ 直接传递。所有属性都是综合属性，可在自底向上分析中随归约求值；根产生式打印总计数。",
         "keyPointIds": [
-          "ch03-kp06",
-          "ch03-kp03"
+          "ch06-kp05",
+          "ch06-kp06"
         ]
       },
       {
-        "id": "q-examD-026",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
+        "id": "q-ch06-029",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "计算与构造题",
+        "difficulty": 2,
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
+        "tags": [
+          "SDD",
+          "综合属性",
+          "声明语句"
+        ],
+        "stem": "文法 $G$ 的产生式如下：$P\\to D$；$D\\to D;D\\mid\\mathrm{id}:T\\mid\\mathrm{proc}\\ \\mathrm{id};D;S$。试写出各个产生式的语法制导翻译规则，打印该程序一共声明了多少个 id。",
+        "options": [],
+        "images": [
+          "images/b483905eff919186-page-043.png"
+        ],
+        "answer": "为 $D$ 引入综合属性 $h$，表示 $D$ 中声明的 id 个数：\n$P\\to D\\ \\{\\mathrm{printf}(D.h)\\}$；\n$D\\to D_1;D_2\\ \\{D.h=D_1.h+D_2.h\\}$；\n$D\\to\\mathrm{id}:T\\ \\{D.h=1\\}$；\n$D\\to\\mathrm{proc}\\ \\mathrm{id};D_1;S\\ \\{D.h=D_1.h+1\\}$。",
+        "analysis": "每个 $\\mathrm{id}:T$ 声明一个变量，贡献 1；过程声明 $\\mathrm{proc}\\ \\mathrm{id};D_1;S$ 中，过程名本身也声明了一个 id，加上过程体内 $D_1$ 声明的个数，故 $D.h=D_1.h+1$。并列声明 $D_1;D_2$ 把两部分的计数相加。所有属性为综合属性，可在归约时自底向上计算，最后在 $P\\to D$ 处打印。",
+        "keyPointIds": [
+          "ch06-kp05",
+          "ch06-kp06"
+        ]
+      },
+      {
+        "id": "q-ch06-030",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "计算与构造题",
+        "difficulty": 2,
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
+        "tags": [
+          "属性文法",
+          "标注语法树",
+          "表达式求值"
+        ],
+        "stem": "以下是简单表达式（只含加、减运算）计算的一个属性文法（见原页第 43 页图）。试给出表达式 $3+4-5$ 的语法分析树和相应的带标注语法分析树。",
+        "options": [],
+        "images": [
+          "images/b483905eff919186-page-043.png"
+        ],
+        "answer": "语法树（左结合）：$E\\to E-T$，左子 $E\\to E+T$（$3+4$），右子 $5$；$E\\to E+T$ 的左子是 $3$，右子是 $4$。带标注树：$3$ 的 $val=3$，$4$ 的 $val=4$，$3+4$ 的 $E.val=7$；$5$ 的 $val=5$，根 $E.val=7-5=2$。",
+        "analysis": "按“先加后减、同级左结合”构造语法树：$3+4-5=(3+4)-5$，所以减法是根，左子树是加法。属性文法通常为 $E\\to E_1+E_2\\ \\{E.val=E_1.val+E_2.val\\}$、$E\\to E_1-E_2\\ \\{E.val=E_1.val-E_2.val\\}$、$E\\to\\mathrm{num}\\ \\{E.val=\\mathrm{num}.lexval\\}$。自底向上标注：叶子 3、4、5 取词法值，加法结点算 7，根算 2。",
+        "keyPointIds": [
+          "ch06-kp04",
+          "ch06-kp05"
+        ]
+      },
+      {
+        "id": "q-ch08-009",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "计算与构造题",
         "difficulty": 3,
-        "source": "试卷D.pdf + 参考答案.pdf",
-        "examSet": "exam-D",
+        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
+        "examSet": "",
         "tags": [
-          "LR(1)项目集",
-          "LALR(1)",
-          "归约归约冲突"
+          "访问链",
+          "活动记录",
+          "嵌套过程"
         ],
-        "stem": "增广文法 $S'\\to S$，其余产生式为 $S\\to aAd\\mid bAe\\mid aBe\\mid bBd,\\ A\\to c,\\ B\\to c$。\n（1）从 $[S'\\to\\cdot S,\\#]$ 出发，分别列出读入前缀 $a$、$b$ 后的 LR(1) 项目集（含闭包）；\n（2）分别计算读入 $ac$、$bc$ 后的项目集，说明这两个状态各自是否有冲突；\n（3）合并上述同核心状态，指出 LALR 表中的冲突位置；判断该文法是否为 LR(1)、LALR(1)，并说明依据。",
+        "stem": "访问链的构建：使用访问链分别画出下面 Pascal 程序执行到（1）第 1 次调用 r 之后；（2）第 2 次调用 r 之后，控制栈（运行栈）的内容。\n```pascal\nprogram pascal1;\n  procedure p;\n    var x: integer;\n    procedure q;\n      procedure r;\n      begin x:=2; ... if ... then p; end; {r}\n    begin r; end; {q}\n  begin q; end; {p}\nbegin p; end. {pascal1}\n```",
         "options": [],
-        "images": [],
-        "answer": "（1）$J_a=\\{[S\\to a\\cdot Ad,\\#],[S\\to a\\cdot Be,\\#],[A\\to\\cdot c,d],[B\\to\\cdot c,e]\\}$；$J_b=\\{[S\\to b\\cdot Ae,\\#],[S\\to b\\cdot Bd,\\#],[A\\to\\cdot c,e],[B\\to\\cdot c,d]\\}$。\n（2）$J_{ac}=\\{[A\\to c\\cdot,d],[B\\to c\\cdot,e]\\}$，两个归约的展望符 $d,e$ 不相交，无冲突；$J_{bc}=\\{[A\\to c\\cdot,e],[B\\to c\\cdot,d]\\}$，展望符 $e,d$ 不相交，无冲突。\n（3）两状态核心相同（均为 $A\\to c\\cdot,\\ B\\to c\\cdot$），合并为 $K=\\{[A\\to c\\cdot,\\{d,e\\}],[B\\to c\\cdot,\\{d,e\\}]\\}$。合并后在 $d,e$ 两列都同时要求按 $A\\to c$ 与 $B\\to c$ 归约，产生归约/归约冲突，故不是 LALR(1) 文法。它是 LR(1) 文法：上述两个状态本身无冲突，其余状态只作移进或 GOTO，增广完成状态只接受。",
-        "analysis": "读入 $a$ 后，圆点越过 $a$，得到两个 $S$ 项目；对圆点后的非终结符 $A,B$ 求闭包，$A\\to\\cdot c$ 的展望符由 $\\mathrm{FIRST}(d\\#)=\\{d\\}$ 得到，$B\\to\\cdot c$ 的展望符由 $\\mathrm{FIRST}(e\\#)=\\{e\\}$ 得到。读入 $b$ 时后缀分别是 $e,d$，故展望符互换。\n读入 $c$ 后，$A\\to c\\cdot$ 与 $B\\to c\\cdot$ 的展望符分别继承自各自闭包：$ac$ 分支是 $d$ 与 $e$，$bc$ 分支是 $e$ 与 $d$，都不重叠，所以规范 LR(1) 无冲突。\n但两个 $J$ 状态的 LR(0) 核心完全相同，LALR(1) 必须合并。合并后展望符取并集 $\\{d,e\\}$，于是 $d$ 列同时有“按 $A\\to c$ 归约”和“按 $B\\to c$ 归约”，$e$ 列同理，产生归约/归约冲突。这说明该文法属于 LR(1) 但不属于 LALR(1)，也是 LALR 合并可能引入冲突的典型例子。",
+        "images": [
+          "images/b483905eff919186-page-045.png",
+          "images/b483905eff919186-page-046.png"
+        ],
+        "answer": "（1）第一次调用顺序为 pascal1 → p → q → r。控制栈自底向上：pascal1、p、q、r。访问链：r 的访问链指向其静态外层 q，q 指向 p，p 指向 pascal1；即 r→q→p→pascal1。要访问 p 中的 x，从 r 沿访问链到 q、再到 p。\n（2）第二次调用顺序为 pascal1 → p → q → r → p → q → r。栈自底向上：pascal1、p₁、q₁、r₁、p₂、q₂、r₂。访问链：r₂→q₂→p₂→pascal1？注意 p 是 pascal1 的直接内层，p₂ 的静态外层是 pascal1，故 p₂→pascal1；q₂→p₂，r₂→q₂。因此访问 p₂ 的 x 需 r₂→q₂→p₂。参考答案图见第 45、46 页。",
+        "analysis": "访问链（静态链）指向过程的静态外层（定义时的直接包围过程），而不是调用者（动态链）。本题中 p 定义在 pascal1 内，q 定义在 p 内，r 定义在 q 内，因此静态嵌套深度：pascal1=1，p=2，q=3，r=4。\n第一次调用：p 由主程序调用，p 的访问链指向 pascal1；q 由 p 调用且静态外层是 p，q 的访问链指向 p；r 的访问链指向 q。\n第二次调用：r 中又调用 p（递归式重入），新的 p₂ 仍定义在 pascal1 内，其访问链指向 pascal1（不是指向 r）；q₂ 指向 p₂，r₂ 指向 q₂。所以栈中每一层的访问链都按静态定义关系连接，与调用顺序无关。",
         "keyPointIds": [
-          "ch05-kp09",
-          "ch05-kp06",
-          "ch05-kp08"
+          "ch08-kp09",
+          "ch08-kp08"
         ]
       },
       {
@@ -5292,8 +3109,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "编译程序把高级语言源程序整体翻译成等价的低级语言（汇编或机器语言）目标程序。A 是执行，B 是汇编器的工作，D 是解释器的工作方式（边解释边执行、不产生目标程序）。",
         "keyPointIds": [
-          "ch01-kp01",
-          "ch01-kp02"
+          "ch01-kp01"
         ]
       },
       {
@@ -5344,8 +3160,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "编译程序由词法分析、语法分析、语义分析、中间代码生成、代码优化、目标代码生成，以及符号表管理和错误处理等部分组成。设备管理属于操作系统功能，不是编译程序的组成部分。",
         "keyPointIds": [
-          "ch01-kp02",
-          "ch01-kp01"
+          "ch01-kp02"
         ]
       },
       {
@@ -5372,6 +3187,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "除六个核心阶段外，编译程序还需要贯穿各阶段的符号表管理（表格处理）和出错处理。符号表记录标识符属性，出错处理负责报告并尽可能恢复错误，使编译能继续。",
         "keyPointIds": [
+          "ch01-kp02",
           "ch01-kp06"
         ]
       },
@@ -5398,7 +3214,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "语法分析的结果通常用语法树（推导树）表示：树的分层结构直接刻画句子中各个语法单位的嵌套与组合关系。线性表只保存顺序，图过于一般，堆栈是分析过程的辅助结构。",
         "keyPointIds": [
-          "ch01-kp01"
+          "ch01-kp05"
         ]
       },
       {
@@ -5424,7 +3240,6 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "词法分析器把字符流转换成单词（记号）流，语法分析器以单词为输入单位，按语法规则识别语句和声明。表达式、句子是语法分析的结果或更高层单位，产生式是规则而非输入。",
         "keyPointIds": [
-          "ch01-kp01",
           "ch01-kp02"
         ]
       },
@@ -5451,7 +3266,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "语法分析依据语言的语法规则（文法产生式）判断单词串能否构成合法的语句和程序。词法规则用于识别单词，语义规则用于语义检查和翻译，等价变换规则用于优化。",
         "keyPointIds": [
-          "ch01-kp01"
+          "ch01-kp02"
         ]
       },
       {
@@ -5503,8 +3318,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "编译程序把一种语言（源语言）的程序翻译成另一种语言（目标语言）的程序，属于翻译程序。汇编程序是特定源/目标语言的翻译程序，解释程序不产生目标程序，目标程序是编译的输出。",
         "keyPointIds": [
-          "ch01-kp01",
-          "ch01-kp02"
+          "ch01-kp01"
         ]
       },
       {
@@ -5530,7 +3344,6 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "A",
         "analysis": "编译前端按逻辑顺序为：词法分析（第一步）、语法分析（第二步）、语义分析（第三步），之后是中间代码生成、优化和目标代码生成。因此第三步是语义分析。",
         "keyPointIds": [
-          "ch01-kp01",
           "ch01-kp02"
         ]
       },
@@ -5557,7 +3370,6 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "语法分析器接收单词流，按文法判断单词串能否构成合法的语句和声明，并构造语法树。A 是词法分析的任务；C、D 表述过宽，语法分析主要处理到语句/声明这一层，程序整体结构也由语法规则逐层组合。",
         "keyPointIds": [
-          "ch01-kp05",
           "ch01-kp02"
         ]
       },
@@ -5579,8 +3391,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "语法；语义",
         "analysis": "编译程序能发现全部语法错误（词法、语法层面的形式错误），但对语义错误只能发现一部分（如类型不匹配、未声明标识符），像数组下标越界、除以零等运行期语义错误通常要到运行时才暴露。",
         "keyPointIds": [
-          "ch01-kp02",
-          "ch01-kp01"
+          "ch01-kp06"
         ]
       },
       {
@@ -5632,9 +3443,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "编译程序把源程序翻译成目标代码后再执行；解释程序边解释边执行，不生成独立的目标代码。二者的核心区别正是是否产生目标代码。操作系统不是语言处理程序。",
         "keyPointIds": [
-          "ch01-kp01",
-          "ch01-kp07",
-          "ch01-kp02"
+          "ch01-kp01"
         ]
       },
       {
@@ -5657,7 +3466,7 @@ window.COMPILER_REVIEW_DATA = {
         "analysis": "汇编程序把汇编语言源程序翻译成机器语言目标程序；编译程序把高级语言源程序翻译成汇编语言或机器语言目标程序。二者的源语言不同，目标语言都可能是机器语言，编译程序还常先输出汇编代码再交给汇编器。",
         "keyPointIds": [
           "ch01-kp01",
-          "ch01-kp02"
+          "ch01-kp07"
         ]
       },
       {
@@ -5679,8 +3488,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "有关；有关",
         "analysis": "编译程序要把源语言程序翻译成特定目标机的代码，因此既依赖源语言（词法、语法、语义）又依赖目标机（指令系统、寄存器、存储分配）。所谓“前端与目标机无关、后端与源语言无关”只是阶段划分，不改变整个编译程序与二者都有关。",
         "keyPointIds": [
-          "ch01-kp01",
-          "ch01-kp02"
+          "ch01-kp03"
         ]
       },
       {
@@ -5705,7 +3513,7 @@ window.COMPILER_REVIEW_DATA = {
         "analysis": "目标程序可能是汇编语言形式，需要再经汇编、连接才能执行；也可能缺少库函数或需要重定位。因此目标程序不一定是可直接执行的程序。",
         "keyPointIds": [
           "ch01-kp01",
-          "ch01-kp02"
+          "ch01-kp07"
         ]
       },
       {
@@ -5729,8 +3537,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "编译程序可以生成汇编语言形式的目标程序（便于阅读和再优化），也可以直接生成机器语言目标程序。因此“一定是机器语言程序”不成立。",
         "keyPointIds": [
-          "ch01-kp01",
-          "ch01-kp02"
+          "ch01-kp01"
         ]
       },
       {
@@ -5756,7 +3563,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "汇编器（assembler）专门把汇编语言源程序翻译成机器语言目标程序。编译器处理高级语言；解释器边解释边执行；预处理器只做宏替换、文件包含等预处理。",
         "keyPointIds": [
-          "ch01-kp01"
+          "ch01-kp07"
         ]
       },
       {
@@ -5782,7 +3589,6 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "(1) 是词法分析的任务。语法分析从单词串出发，先识别语句和说明 (2)，再识别程序由哪些语句/说明组成 (3)，并分析程序的整体语法结构 (4)。因此选 (2)(3)(4)。",
         "keyPointIds": [
-          "ch01-kp05",
           "ch01-kp02"
         ]
       },
@@ -5809,7 +3615,6 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "语法分析器的输入是词法分析器输出的单词（记号）序列，输出通常是语法树或与之等价的中间表示。表达式和语句是语法分析的产物，产生式是分析所依据的规则。",
         "keyPointIds": [
-          "ch01-kp01",
           "ch01-kp02"
         ]
       },
@@ -5836,13 +3641,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "A",
         "analysis": "$A\\to Ax$ 在右侧不断追加 $x$，最后必须用 $A\\to y$ 收尾，因此串以 $y$ 开头、后接任意多个（含 0 个）$x$，即 $yx^n,n\\ge0$。$n\\ge1$ 会漏掉 $y$；$x^ny$ 把 $y$ 放到了末尾，方向错误。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch02-kp02"
         ]
       },
       {
         "id": "q-ch02-002",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
         "type": "单选题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -5862,13 +3667,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "正则表达式的语义是它所代表的正则语言（正则集）。两个表达式等价当且仅当它们描述同一个集合，与书写形式、运算符个数无关。D 恰好说反。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch03-kp02"
         ]
       },
       {
         "id": "q-ch02-003",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
         "type": "单选题",
         "difficulty": 3,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -5888,13 +3693,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "把 $S\\to A1$ 代入 $A\\to S0$ 可见 $A$ 生成以 0 开头、以 1 结尾的串；$A\\to A1$ 允许末尾追加 1，$A\\to0$ 是基础串。$S0$ 分支使 0 后接的 1 可以继续接 0，形成 $1(10)^*$ 的循环，故整体为 $0(1\\mid10)^*1$。可验证最短串 01、011、001 等都能由该式生成。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch03-kp07"
         ]
       },
       {
         "id": "q-ch02-004",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
         "type": "单选题",
         "difficulty": 2,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -5914,13 +3719,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "原式表示“任意前缀后接 aa 或 bb”，即串以 aa 或 bb 结尾；等价地，串以 aa 或 bb 开头再后接任意后缀，故 C 成立。A 只生成纯 a 或纯 b；B 强制前缀为 ab 的重复；D 允许不含 aa/bb 的串。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch03-kp02"
         ]
       },
       {
         "id": "q-ch02-005",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
         "type": "单选题",
         "difficulty": 2,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -5940,13 +3745,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "正闭包 $R^+$ 表示 $R$ 重复一次或多次，等价于 $RR^*$。因此 $(a\\mid b)^+=(a\\mid b)(a\\mid b)^*$。A 多了空串；C 只生成偶数长度且全为 a 的串；D 要求以 aa 开头。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch03-kp02"
         ]
       },
       {
         "id": "q-ch02-006",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
         "type": "单选题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -5966,13 +3771,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "$(a^*\\mid b^*)^+$ 表示若干段“纯 a 串或纯 b 串”的连接，由于每段可任意长且可交替，整体仍可生成任意由 a、b 组成的串，故等价于 $(a\\mid b)^*$。A 缺空串；B 只生成纯 a 或纯 b；C 只生成偶数个 a。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch03-kp02"
         ]
       },
       {
         "id": "q-ch02-007",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
         "type": "单选题",
         "difficulty": 2,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -5992,7 +3797,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "$a^*b^*$ 要求所有 $a$ 在 $b$ 之前。$G_3$ 用 $S\\to aS$ 生成前导 $a$，用 $S\\to Sb$ 在右侧追加 $b$，两者配合可生成 $a^mb^n$（$m,n\\ge0$）。A 允许 a、b 任意交错；B 要求 a、b 个数相等；D 只生成 $(ab)^*$。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch03-kp07"
         ]
       },
       {
@@ -6018,7 +3823,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "文法语言定义为从开始符号（识别符号）出发、经若干步推导得到的全部终结符串（句子）的集合，即 $L(G)=\\{w\\in V_T^*\\mid S\\Rightarrow^*w\\}$。C 少了“终结符”限制，会把含非终结符的句型也算进去。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch02-kp02",
+          "ch02-kp04"
         ]
       },
       {
@@ -6093,6 +3899,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "A",
         "analysis": "该语言各段字符只要求“至少两个”，不要求 a、b、c 个数相等，可用上下文无关文法分层生成，例如 $S\\to A B C$，$A\\to aA\\mid aa$，$B\\to bB\\mid bb$，$C\\to cC\\mid cc$。它甚至可以用正则表达式 $aa a^*\\,bb b^*\\,cc c^*$ 描述。",
         "keyPointIds": [
+          "ch02-kp07",
           "ch02-kp02"
         ]
       },
@@ -6223,9 +4030,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "画出语法树：$T*F$ 中 $F\\to F\\uparrow P$，其左 $F\\to P$，右 $P\\to(T*F)$。最左简单子树是产生式 $F\\to P$（左侧那个 $P$），叶子序列为 $P$，故句柄是 $P$。$T*F$、$P\\uparrow(T*F)$ 对应更大的子树，$(T*F)$ 是右侧 $P$ 的展开，均不是最左直接短语。",
         "keyPointIds": [
-          "ch02-kp04",
           "ch02-kp05",
-          "ch02-kp06"
+          "ch02-kp04"
         ]
       },
       {
@@ -6251,15 +4057,14 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "句型 $T*F\\uparrow(T*F)$ 中，最左简单子树是 $F\\to F\\uparrow P$ 的左部？注意该句型本身已把 $F\\uparrow P$ 展成 $F\\uparrow(T*F)$。最左可归约的直接短语为 $T*F$（对应 $T\\to T*F$ 的简单子树），故句柄是 $T*F$。与上一题只差 $P$ 与 $F$ 的位置，需按树判断。",
         "keyPointIds": [
-          "ch02-kp04",
           "ch02-kp05",
-          "ch02-kp06"
+          "ch02-kp04"
         ]
       },
       {
         "id": "q-ch02-018",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
         "type": "单选题",
         "difficulty": 3,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -6281,7 +4086,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "本题原式与选项均以图片形式给出，需对照第 10 页原图。按参考答案，选 B。常见考法是含空串或闭包分配的正则式等价变换，判断时先看是否包含空串、再检查最短串和循环结构。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch03-kp02"
         ]
       },
       {
@@ -6307,13 +4112,14 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "规范归约每一步归约当前规范句型的句柄——最左直接短语。直接短语范围太宽（可能不是最左），短语可跨多步推导，符号串则没有可归约性约束。",
         "keyPointIds": [
-          "ch02-kp05"
+          "ch02-kp05",
+          "ch02-kp03"
         ]
       },
       {
         "id": "q-ch02-020",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
         "type": "单选题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -6334,7 +4140,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "正则表达式只有通过闭包 $*$（或正闭包 $+$）才能生成任意长度的串，从而得到无穷集合。仅用连接和或运算，在字母表有限时只能生成有限多个串。括号只是改变结合优先级，不产生无穷性。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch03-kp02"
         ]
       },
       {
@@ -6360,9 +4166,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "DFA、NFA、正则表达式、正规文法四者刻画的语言类完全相同，都是正则语言。因此“能被 DFA 识别但不能用正则表达式表示”的语言不存在。",
         "keyPointIds": [
-          "ch03-kp03",
-          "ch03-kp04",
-          "ch03-kp07"
+          "ch03-kp01"
         ]
       },
       {
@@ -6415,7 +4219,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "把四个串分别代入自动机 $M$ 逐字符转移，检查终态：bbaa、abba、abab 均存在到达终态的路径，aabb 读完后不在终态（或路径中断），故 aabb 不被识别。图形类题务必按边逐字符走，不要凭子串猜测。",
         "keyPointIds": [
-          "ch03-kp01"
+          "ch03-kp03"
         ]
       },
       {
@@ -6441,9 +4245,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "有限自动机（DFA/NFA）的识别能力恰好是正则语言（3 型语言）。上下文无关语言需要下推自动机，上下文有关语言需要线性有界自动机，0 型语言需要图灵机。",
         "keyPointIds": [
-          "ch03-kp03",
-          "ch03-kp04",
-          "ch03-kp07"
+          "ch03-kp01"
         ]
       },
       {
@@ -6469,9 +4271,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "DFA 的五元组为 $(Q,\\Sigma,\\delta,q_0,F)$，其中初态 $q_0$ 唯一。NFA 也只有一个初态；“多个初始状态”不是 DFA 的成分。终态可以有多个，转换函数是核心。",
         "keyPointIds": [
-          "ch03-kp03",
-          "ch03-kp05",
-          "ch03-kp06"
+          "ch03-kp03"
         ]
       },
       {
@@ -6499,9 +4299,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "按图跟踪 0 的个数：初态为终态（0 个 0，偶数），每读一个 0 在两个状态间切换，读 1 保持。因此接受当且仅当 0 的个数为偶数。注意不是“以 0 开头/结尾”，1 不影响状态。",
         "keyPointIds": [
-          "ch03-kp03",
-          "ch03-kp05",
-          "ch03-kp06"
+          "ch03-kp03"
         ]
       },
       {
@@ -6532,8 +4330,8 @@ window.COMPILER_REVIEW_DATA = {
       },
       {
         "id": "q-ch03-008",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
         "type": "单选题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -6553,7 +4351,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "A",
         "analysis": "下推自动机（PDA）在有限状态控制外增加一个栈，能处理嵌套/配对结构，识别能力恰为上下文无关语言。NFA/DFA 只能识别正则语言；图灵机识别递归可枚举语言。",
         "keyPointIds": [
-          "ch03-kp01"
+          "ch02-kp07"
         ]
       },
       {
@@ -6579,9 +4377,9 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "词法分析器输出记号（token），通常包含种别编码和属性值（自身值）。只有种别编码无法区分同名类中的不同标识符/常量；只有自身值则语法分析器难以按类别处理。",
         "keyPointIds": [
-          "ch04-kp04",
-          "ch04-kp07",
-          "ch04-kp01"
+          "ch04-kp01",
+          "ch04-kp02",
+          "ch04-kp03"
         ]
       },
       {
@@ -6607,8 +4405,6 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "括号是否配对属于嵌套结构，需要栈或语法规则判定，是语法分析的任务。词法分析只做线性扫描：识别常量、标识符、关键字，跳过空白与注释，输出记号。",
         "keyPointIds": [
-          "ch04-kp04",
-          "ch04-kp07",
           "ch04-kp01"
         ]
       },
@@ -6635,8 +4431,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "词法分析器按词法规则把字符流切分成单词（记号），如标识符、关键字、常数、运算符。句子、句型是语法分析层面的概念，产生式是文法规则。",
         "keyPointIds": [
-          "ch04-kp04",
-          "ch04-kp07",
+          "ch04-kp02",
           "ch04-kp01"
         ]
       },
@@ -6663,8 +4458,6 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "词法分析器的输入是源程序字符流，输出是单词（记号）流。中间代码是前端后期产物；单词是它的输出而非输入；元程序是描述编译程序的语言程序。",
         "keyPointIds": [
-          "ch04-kp04",
-          "ch04-kp07",
           "ch04-kp01"
         ]
       },
@@ -6719,7 +4512,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "该文法存在需要展望符才能解决的冲突，故不是 LR(0)，也不能仅靠 FOLLOW 集解决，故不是 SLR(1)。规范 LR(1) 项目集无冲突，属 LR(1)；同核心状态合并后仍无冲突，故也是 LALR(1)。因此选 (3)(4)。",
         "keyPointIds": [
-          "ch05-kp09"
+          "ch05-kp09",
+          "ch05-kp08"
         ]
       },
       {
@@ -6745,7 +4539,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "LR(K) 的 L 是从左到右扫描，R 是构造最右推导的逆过程，K 表示在决定归约时向右查看 K 个输入符号。它不是“走 K 步”“总共 K 步”或“预测 K 步”。",
         "keyPointIds": [
-          "ch05-kp01"
+          "ch05-kp05",
+          "ch05-kp08"
         ]
       },
       {
@@ -6771,9 +4566,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "该文法是二义性的：$S\\Rightarrow AA\\Rightarrow aA\\Rightarrow aa$（先用 $A\\to a$ 展开第一个 A），也可 $S\\Rightarrow AA\\Rightarrow Aa\\Rightarrow aa$（先展开第二个 A），同一句子 aa 有两棵语法树。二义性文法必不是任何 LR 文法，而 A、B、C 列出的 FIRST 集相交都不是真正原因，故选 D。",
         "keyPointIds": [
-          "ch05-kp08",
-          "ch05-kp07",
-          "ch05-kp09"
+          "ch05-kp08"
         ]
       },
       {
@@ -6799,7 +4592,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "自顶向下分析需要消除左递归（否则无限递归）、提取左公因子并消除回溯（保证确定性）。右递归不会导致分析过程无限循环，反而常用于改写左递归，因此不必消除。",
         "keyPointIds": [
-          "ch05-kp01"
+          "ch05-kp02"
         ]
       },
       {
@@ -6825,7 +4618,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "含左公共因子时，同一非终结符的多个候选式以相同前缀开头，SELECT 集相交，预测分析表出现多重定义，故不是 LL(1)。递归本身不必然导致非 LL(1)（右递归常是 LL(1)）；2 型是文法类别，不能一概而论。",
         "keyPointIds": [
-          "ch05-kp04"
+          "ch05-kp04",
+          "ch05-kp02"
         ]
       },
       {
@@ -6877,7 +4671,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "LL(1) 文法的充要条件是预测分析表每个表项至多一条产生式（无多重定义），等价于同一左部各候选式的 SELECT 集两两不交。无左递归、无左公因子、无二义性都只是必要条件或相关性质，不充分。",
         "keyPointIds": [
-          "ch05-kp04"
+          "ch05-kp04",
+          "ch05-kp03"
         ]
       },
       {
@@ -6929,7 +4724,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "左递归 $A\\to A\\alpha$ 对应的递归子程序在未消耗任何输入的情况下再次直接或间接调用自身，形成无限递归/无限循环。因此递归下降分析前必须消除左递归。",
         "keyPointIds": [
-          "ch05-kp01"
+          "ch05-kp02"
         ]
       },
       {
@@ -7007,7 +4802,6 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "A",
         "analysis": "自底向上分析从输入串出发反复归约，核心是每一步准确找到当前句柄（最左直接短语）并归约。选择候选式是自顶向下的关键，消除递归也是自顶向下的预处理。",
         "keyPointIds": [
-          "ch05-kp01",
           "ch05-kp05"
         ]
       },
@@ -7034,7 +4828,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "自顶向下每步要为当前非终结符选择一个候选式展开，选择是否正确决定分析能否成功；LL(1) 用向前看符号和 SELECT 集来唯一确定候选式。寻找句柄是自底向上的关键。",
         "keyPointIds": [
-          "ch05-kp01"
+          "ch05-kp02"
         ]
       },
       {
@@ -7086,7 +4880,6 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "自底向上分析的基本动作是移进（读入符号入栈）、归约（用产生式左部替换句柄）、接受和报错。“展开”是用产生式右部替换非终结符，属于自顶向下分析。",
         "keyPointIds": [
-          "ch05-kp01",
           "ch05-kp05"
         ]
       },
@@ -7113,7 +4906,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "自顶向下分析的动作包括用产生式展开非终结符、匹配当前终结符、接受和报错。“移进”是自底向上分析把输入符号移入分析栈的动作。",
         "keyPointIds": [
-          "ch05-kp01"
+          "ch05-kp02"
         ]
       },
       {
@@ -7191,8 +4984,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "ACTION 表根据当前输入符号决定移进、归约、接受或报错，列包括所有终结符以及输入结束标记 $。GOTO 表的列才是非终结符。",
         "keyPointIds": [
-          "ch05-kp06",
-          "ch05-kp08"
+          "ch05-kp06"
         ]
       },
       {
@@ -7218,7 +5010,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "$L\\to\\cdot$ 是空产生式 $L\\to\\varepsilon$ 的项目，圆点已在右部末尾（右部为空），因此可直接归约。A 圆点后为 $E$（待约），C 圆点后为 $L$（待约），D 圆点后为 $F$（待约）。",
         "keyPointIds": [
-          "ch05-kp01"
+          "ch05-kp06"
         ]
       },
       {
@@ -7244,9 +5036,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "LR 分析表由 ACTION 表（移进/归约/接受/报错）和 GOTO 表（归约后状态转移）两部分组成，缺一不可。预测分析表是 LL(1) 分析使用的二维表。",
         "keyPointIds": [
-          "ch05-kp06",
-          "ch05-kp08",
-          "ch05-kp04"
+          "ch05-kp06"
         ]
       },
       {
@@ -7298,9 +5088,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "编译过程中大量使用各种表格（符号表、常数表、产生式表、分析表等）来组织信息，因此“表”是使用最多的数据结构。符号表是其中最重要、生存期最长的一种，下一题专门考查。",
         "keyPointIds": [
-          "ch06-kp01",
-          "ch06-kp03",
-          "ch06-kp02"
+          "ch06-kp01"
         ]
       },
       {
@@ -7326,9 +5114,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "符号表贯穿词法分析到目标代码生成的各个阶段，记录标识符的名字、类型、作用域、地址等信息，生存期最长、访问最频繁。其他表通常是局部或阶段性的。",
         "keyPointIds": [
-          "ch06-kp01",
-          "ch06-kp03",
-          "ch06-kp02"
+          "ch06-kp01"
         ]
       },
       {
@@ -7354,7 +5140,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "编译期作用域由源程序的静态嵌套结构决定，用过程/函数的静态层次（嵌套深度）区分：内层声明屏蔽外层同名声明。动态层次与运行时的调用关系有关，编译期无法据此确定作用域。",
         "keyPointIds": [
-          "ch06-kp03"
+          "ch06-kp03",
+          "ch06-kp02"
         ]
       },
       {
@@ -7380,9 +5167,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "自底向上按归约顺序求值。最内层 $a$：$S.num=0$；$L\\to S$ 得 $L.num=0$；$S\\to(L)$ 得 $S.num=0+1=1$。外层列表 $a,(a)$：左 $S.num=0$，右 $S.num=1$，$L\\to L_1,S$ 得 $L.num=1$；最外层 $S\\to(L)$ 得 $S.num=1+1=2$。输出 2。",
         "keyPointIds": [
-          "ch06-kp07",
           "ch06-kp04",
-          "ch06-kp08"
+          "ch06-kp05"
         ]
       },
       {
@@ -7408,7 +5194,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "按文法层次，$T\\to T\\#n$ 把 $3\\#4$ 组合为 $T.val=3+4=7$；再按 $E\\to E\\wedge T$ 计算 $3*7=21$。注意 $\\#$ 在 $T$ 层先结合，$\\wedge$ 在 $E$ 层后结合，不能算成 $(3*3)+4=13$ 或 $3*(3+4)$ 之外的顺序。",
         "keyPointIds": [
-          "ch06-kp07"
+          "ch06-kp04",
+          "ch06-kp05"
         ]
       },
       {
@@ -7436,7 +5223,7 @@ window.COMPILER_REVIEW_DATA = {
         "analysis": "自底向上在每次归约时执行语义动作。最内层 $A\\to a$ 先归约，打印 3；接着 $B\\to aA)$ 归约，打印 4；$A\\to(B$ 归约，打印 2；如此由内向外重复 3、4、2、4、2、4、2，最后 $S\\to bAb$ 打印 1，得到 34242421。关键是“归约顺序由内向外”。",
         "keyPointIds": [
           "ch06-kp04",
-          "ch06-kp08"
+          "ch06-kp07"
         ]
       },
       {
@@ -7462,7 +5249,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "自底向上从左到右归约：先读 a 归约 $B\\to a$ 得 \"a\"；再读 b，用 $B\\to Bb$ 得 \"b\"+\"a\"=\"ba\"；再读 a 得 \"a\"+\"ba\"=\"aba\"；再读 b 得 \"b\"+\"aba\"=\"baba\"。因此输出 baba，即输入串的逆序。",
         "keyPointIds": [
-          "ch06-kp04"
+          "ch06-kp04",
+          "ch06-kp05"
         ]
       },
       {
@@ -7542,8 +5330,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "L-SDD 转 SDT 的两条规则：继承属性要在分析到该符号之前算好，故动作紧靠在右部中 $A$ 的出现之前；左部符号的综合属性要等右部全部分析完，故动作放产生式末尾。A、B 把继承属性放末尾，D 把所有动作放末尾，都不对。",
         "keyPointIds": [
-          "ch06-kp07",
-          "ch06-kp08"
+          "ch06-kp08",
+          "ch06-kp06"
         ]
       },
       {
@@ -7570,8 +5358,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "A",
         "analysis": "S-SDD 只用综合属性，适合在自底向上（LR）分析中随归约求值；它不保证能在自顶向下 LL 分析中实现（LL 需要继承属性向下传递信息）。B 正确；C、D 是 L-SDD 的两种实现方式，均正确。",
         "keyPointIds": [
-          "ch06-kp07",
-          "ch06-kp04"
+          "ch06-kp04",
+          "ch06-kp07"
         ]
       },
       {
@@ -7597,8 +5385,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "SDD 定义“算什么”（属性与语义规则），SDT 进一步规定“何时算”（把动作嵌入产生式），所以 SDT 才是 SDD 的具体实施方案，C 说反了。A、B、D 均符合教材定义。",
         "keyPointIds": [
-          "ch06-kp07",
-          "ch06-kp04"
+          "ch06-kp04",
+          "ch06-kp07"
         ]
       },
       {
@@ -7624,7 +5412,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "综合属性依赖 $A$ 的子结点，必须等 $A$ 的右部全部分析完才能计算，不可能在 $A$ 出现之前算。A、B、C 都是非递归预测翻译的实现要点：扩展栈、区分继承/综合记录、按不同时机求值。",
         "keyPointIds": [
-          "ch06-kp01"
+          "ch06-kp08"
         ]
       },
       {
@@ -7650,7 +5438,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "在扩展的预测分析栈中，非终结符 $A$ 本身的位置存放综合记录（或指向综合记录的指针），综合属性值并不直接放在“$A$ 本身”的记录里，而是单独的综合记录，等右部分析完再回填。A、B、C 正确。",
         "keyPointIds": [
-          "ch06-kp01"
+          "ch06-kp08",
+          "ch06-kp05"
         ]
       },
       {
@@ -7676,6 +5465,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "继承属性由父结点或左兄弟决定，应在分析 $A$ 之前（即 $A$ 展开时）计算并向下传递，而不是等儿子们分析完。综合属性才是儿子们分析完后计算。A、B、C 描述的是扩展栈的复制机制。",
         "keyPointIds": [
+          "ch06-kp08",
           "ch06-kp05"
         ]
       },
@@ -7702,7 +5492,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "递归下降翻译的标准做法：把继承属性作为函数参数传入（自上而下/自左向右传递），把综合属性作为返回值传出（自下而上汇总）。D 正好说反。",
         "keyPointIds": [
-          "ch06-kp01"
+          "ch06-kp08",
+          "ch06-kp05"
         ]
       },
       {
@@ -7728,7 +5519,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "继承属性是通过函数参数传入的，不是通过返回值获得；返回值对应的是综合属性。C 把继承属性与返回值的对应关系弄反了。A、B、D 都是递归下降翻译的常规实现步骤。",
         "keyPointIds": [
-          "ch06-kp01"
+          "ch06-kp08"
         ]
       },
       {
@@ -7781,7 +5572,7 @@ window.COMPILER_REVIEW_DATA = {
         "analysis": "L-SDD 的继承属性可以沿分析方向传递；通过引入标记非终结符把内嵌动作改写为产生式，可把 LL 风格的 L-SDD 转换成适合 LR 自底向上求值的形式，这是教材中的标准变换。",
         "keyPointIds": [
           "ch06-kp08",
-          "ch06-kp04"
+          "ch06-kp06"
         ]
       },
       {
@@ -7805,6 +5596,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "正确",
         "analysis": "这正是 L-SDD 转 SDT 的两条规则：继承属性在分析该符号之前算好，动作紧靠其出现之前；综合属性等右部全部分析完再算，动作放产生式末尾。",
         "keyPointIds": [
+          "ch06-kp08",
           "ch06-kp05"
         ]
       },
@@ -7830,6 +5622,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "错误",
         "analysis": "这句话把两类属性的计算时机完全弄反了：综合属性要等子结点分析完，动作应放产生式末尾；继承属性要在分析该符号前算好，动作应放其出现之前。",
         "keyPointIds": [
+          "ch06-kp08",
           "ch06-kp05"
         ]
       },
@@ -7854,6 +5647,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "正确",
         "analysis": "为了把内嵌动作改写成适合自底向上分析的文法，常为每个动作位置引入唯一的标记非终结符 $M$，并配空产生式 $M\\to\\varepsilon$，其语义子程序执行原动作。唯一标记保证动作位置不混淆。",
         "keyPointIds": [
+          "ch06-kp07",
           "ch06-kp08"
         ]
       },
@@ -7907,7 +5701,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "按题图的属性文法，$\\#$ 在 $T$ 层、$\\wedge$ 在 $E$ 层。先算 $3\\#4=3+4=7$，再算 $1\\wedge2=1*2=2$，最后 $2\\wedge7=2*7=14$。故选 14。",
         "keyPointIds": [
-          "ch06-kp04"
+          "ch06-kp04",
+          "ch06-kp05"
         ]
       },
       {
@@ -7935,7 +5730,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "同上一题的结构：$T\\to T\\#n$ 先算 $3\\#4=7$，再算 $2\\wedge7=2*7=14$。答案 14。若误把 $\\#$ 当最低优先级会得到 $(2*3)+4=10$，那是把层次关系弄反了。",
         "keyPointIds": [
-          "ch06-kp04"
+          "ch06-kp04",
+          "ch06-kp05"
         ]
       },
       {
@@ -7962,8 +5758,7 @@ window.COMPILER_REVIEW_DATA = {
         "analysis": "符号表的内容和填写时机取决于语言和编译实现：有的在词法分析时先登记名字，有的在声明处理时填入类型/地址，有的在语义分析时补充。不能一概而论，C 正确。A、B 过于绝对；D 是语义错误而非语法错误。",
         "keyPointIds": [
           "ch06-kp01",
-          "ch06-kp03",
-          "ch06-kp02"
+          "ch06-kp03"
         ]
       },
       {
@@ -8020,8 +5815,8 @@ window.COMPILER_REVIEW_DATA = {
       },
       {
         "id": "q-ch07-003",
-        "chapterId": "ch07",
-        "chapterTitle": "第7章 中间代码生成",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
         "type": "单选题",
         "difficulty": 2,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -8041,7 +5836,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "声明语句的处理不仅构造符号表，通常也产生中间代码（如为变量分配空间、初始化等）。A、B、C 描述的是声明处理的核心任务：收集类型、计算大小、分配相对地址并写入符号表。",
         "keyPointIds": [
-          "ch07-kp01"
+          "ch06-kp01"
         ]
       },
       {
@@ -8070,8 +5865,8 @@ window.COMPILER_REVIEW_DATA = {
       },
       {
         "id": "q-ch07-005",
-        "chapterId": "ch07",
-        "chapterTitle": "第7章 中间代码生成",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
         "type": "判断题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -8089,13 +5884,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "错误",
         "analysis": "标识符的出现分定义性出现（声明、赋值左部、过程名等）和使用性出现（表达式引用等）。两者在语义分析和符号表处理中要区别对待。",
         "keyPointIds": [
-          "ch07-kp01"
+          "ch06-kp01"
         ]
       },
       {
         "id": "q-ch07-006",
-        "chapterId": "ch07",
-        "chapterTitle": "第7章 中间代码生成",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
         "type": "判断题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -8113,13 +5908,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "错误",
         "analysis": "声明语句、类型定义、过程说明等也要翻译（至少要进行符号表登记、存储分配和必要的初始化），并非只翻译可执行语句。",
         "keyPointIds": [
-          "ch07-kp01"
+          "ch06-kp01"
         ]
       },
       {
         "id": "q-ch07-007",
-        "chapterId": "ch07",
-        "chapterTitle": "第7章 中间代码生成",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
         "type": "判断题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -8137,7 +5932,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "正确",
         "analysis": "例如赋值语句 $x=y+1$ 中，$x$ 是定义性出现（被赋值），$y$ 是使用性出现。声明中的名字也是定义性出现。区分二者是语义分析和数据流分析的基础。",
         "keyPointIds": [
-          "ch07-kp01"
+          "ch06-kp01"
         ]
       },
       {
@@ -8163,7 +5958,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "赋值语句的翻译由语义规则规定：先计算 $b+c$ 存入临时变量，再把它赋给 $a$，生成 $(+,b,c,t_1)$、$(=,t_1,-,a)$ 等四元式。语法规则只保证结构合法。",
         "keyPointIds": [
-          "ch07-kp04"
+          "ch07-kp04",
+          "ch07-kp05"
         ]
       },
       {
@@ -8287,7 +6083,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "正确",
         "analysis": "数组引用 $L\\to L[E]$ 或 $L\\to \\mathrm{id}[E_1,E_2]$ 需要把下标的求值、偏移量累加与文法产生式对应起来，通过继承属性传递基地址/已算偏移，综合属性回传元素地址。",
         "keyPointIds": [
-          "ch07-kp01"
+          "ch07-kp05"
         ]
       },
       {
@@ -8468,7 +6264,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "错误",
         "analysis": "布尔表达式翻译成跳转代码后，逻辑运算符通常被“消解”为条件跳转和无条件跳转，最终目标代码中一般不再出现 &&、||、! 这类高级逻辑运算符。",
         "keyPointIds": [
-          "ch07-kp01"
+          "ch07-kp06"
         ]
       },
       {
@@ -8723,7 +6519,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "常见的参数传递方式包括传值（复制实参值）、传地址（传实参地址，可回写）、传结果（返回时把形参值复制回实参）、传名（按名替换，类似宏展开）。四者都可能出现在不同语言/实现中，故选 (1)(2)(3)(4)。",
         "keyPointIds": [
-          "ch08-kp02"
+          "ch08-kp08"
         ]
       },
       {
@@ -8853,7 +6649,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "A",
         "analysis": "编译程序不仅要为用户变量分配空间，还要为表达式求值产生的临时变量、寄存器使用等组织存储。B 错：C 的全局/静态变量仍是静态分配；C 错：动态数组大小运行时才定；D 错：类型不符是语义错误。",
         "keyPointIds": [
-          "ch08-kp02"
+          "ch08-kp08"
         ]
       },
       {
@@ -8880,7 +6676,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "A",
         "analysis": "与上一题同题干、同答案：编译程序要同时管理用户变量、临时变量和寄存器的存储。递归只要求活动记录用栈式动态分配，不等于所有变量都动态分配；动态数组大小运行时确定；类型不符属语义错误。",
         "keyPointIds": [
-          "ch08-kp02"
+          "ch08-kp08"
         ]
       },
       {
@@ -8906,14 +6702,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "目标代码生成阶段查符号表获取变量/过程的名字、类型、相对地址、存储类别等信息，用于把中间代码中的名字映射到运行时的存储地址，即地址分配。语义检查在前端完成。",
         "keyPointIds": [
-          "ch09-kp01",
-          "ch09-kp06"
+          "ch09-kp01"
         ]
       },
       {
         "id": "q-ch09-002",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "单选题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -8933,14 +6728,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "代码优化的目标是生成“运行时间短且占用存储空间小”的高质量目标代码。二者有时需要折中，但优化总体上同时改善时间和空间，而不是牺牲其一。",
         "keyPointIds": [
-          "ch09-kp06",
-          "ch09-kp01"
+          "ch08-kp01"
         ]
       },
       {
         "id": "q-ch09-003",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "单选题",
         "difficulty": 2,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -8960,13 +6754,14 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "基本块内优化是局部优化，典型手段是删除公共子表达式（多余运算）、删除无用赋值、常量合并等。代码外提、删除归纳变量、强度削弱属于循环优化；循环展开/合并是循环级变换。",
         "keyPointIds": [
-          "ch09-kp02"
+          "ch08-kp02",
+          "ch08-kp03"
         ]
       },
       {
         "id": "q-ch09-004",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "单选题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -8986,13 +6781,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "A",
         "analysis": "基本块是顺序执行的语句序列，控制流只能从第一条语句（唯一入口）进入，从最后一条语句（唯一出口）离开，中间没有跳转进入或离开。这是划分基本块的定义性特征。",
         "keyPointIds": [
-          "ch09-kp02"
+          "ch08-kp02"
         ]
       },
       {
         "id": "q-ch09-005",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "单选题",
         "difficulty": 2,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -9012,13 +6807,14 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "循环（自然循环）的结点集合必须强连通（任意两结点互相可达），且只有一个入口结点（从循环外进入循环的唯一结点）。非连通、多个入口都不符合循环的定义。",
         "keyPointIds": [
-          "ch09-kp01"
+          "ch08-kp02",
+          "ch08-kp05"
         ]
       },
       {
         "id": "q-ch09-006",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "判断题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -9036,13 +6832,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "错误",
         "analysis": "中间代码级优化（常量合并、公共子表达式删除、循环不变式外提等）主要基于程序的语义和结构，与具体目标机无关；依赖具体计算机的是目标代码级优化（寄存器分配、指令选择等）。",
         "keyPointIds": [
-          "ch09-kp01"
+          "ch08-kp01"
         ]
       },
       {
         "id": "q-ch09-007",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "判断题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -9060,15 +6856,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "正确",
         "analysis": "优化的前提是保持程序语义（对可观察行为等价），在此前提下减少运行时间或存储开销。若变换改变了程序结果，就不是优化而是错误变换。",
         "keyPointIds": [
-          "ch09-kp01",
-          "ch09-kp06",
-          "ch09-kp07"
+          "ch08-kp01"
         ]
       },
       {
         "id": "q-ch09-008",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "判断题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -9086,13 +6880,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "正确",
         "analysis": "程序流图以基本块为结点、以控制转移为有向边，刻画程序的控制流结构，是数据流分析和全局优化的基础表示。一个程序（或过程）通常可表示为一个流图。",
         "keyPointIds": [
-          "ch09-kp01"
+          "ch08-kp02"
         ]
       },
       {
         "id": "q-ch09-009",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "判断题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -9109,13 +6903,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "错误",
         "analysis": "优化可在多个层次进行：源程序级（算法/循环变换）、中间代码级（机器无关优化）、目标代码级（寄存器分配、指令调度、窥孔优化）。并非只能在中间代码层。",
         "keyPointIds": [
-          "ch09-kp01"
+          "ch08-kp01"
         ]
       },
       {
         "id": "q-ch09-010",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "单选题",
         "difficulty": 1,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -9135,13 +6929,14 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "经典数据流分析包括到达-定值、活跃变量、可用表达式、常量传播等。自然循环分析属于控制流分析（识别循环结构），不是数据流分析的应用。",
         "keyPointIds": [
-          "ch09-kp01"
+          "ch08-kp06",
+          "ch08-kp07"
         ]
       },
       {
         "id": "q-ch09-011",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "单选题",
         "difficulty": 2,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -9161,13 +6956,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "数据流分析的核心就是建立语句前后数据流值的约束关系（传递函数），由语句语义决定。说“不受语义约束”正好否定了数据流分析的基础，D 错。",
         "keyPointIds": [
-          "ch09-kp01"
+          "ch08-kp06"
         ]
       },
       {
         "id": "q-ch09-012",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "单选题",
         "difficulty": 3,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -9188,13 +6983,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "逆向数据流问题中，信息从后往前传播，传递函数以语句之后的数据流值作为输入、以语句之前的数据流值作为输出，C 说反了。A、B、D 正确。",
         "keyPointIds": [
-          "ch09-kp01"
+          "ch08-kp07"
         ]
       },
       {
         "id": "q-ch09-013",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "单选题",
         "difficulty": 3,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -9214,13 +7009,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "C",
         "analysis": "定义“定值 $d$ 到达 $p$”还要求该路径上没有被其他对 $x$ 的定值杀死。C 只要求存在路径，漏掉了“未被杀死”的条件，故不完整/错误。D 是对“到达”的直观解释，正确。",
         "keyPointIds": [
-          "ch09-kp01"
+          "ch08-kp06"
         ]
       },
       {
         "id": "q-ch09-014",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "单选题",
         "difficulty": 3,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -9240,13 +7035,13 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "D",
         "analysis": "到达定值是“或”问题：只要有一条路径上某定值到达，就应计入，因此 $\\mathrm{IN}[B]=\\bigcup_{P\\in\\mathrm{pred}(B)}\\mathrm{OUT}[P]$，是并集而不是交集。D 错。C 中“杀死其它对 $u$ 的定值”应理解为杀死该路径上先前的定值，表述是教材常见简化。",
         "keyPointIds": [
-          "ch09-kp01"
+          "ch08-kp06"
         ]
       },
       {
         "id": "q-ch09-015",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "单选题",
         "difficulty": 3,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -9268,13 +7063,14 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "A",
         "analysis": "按到达定值数据流方程：先算各基本块的 gen/kill，再从入口迭代求 IN/OUT，$\\mathrm{IN}[B_3]$ 是各前驱 OUT 的并集。按参考答案选 A。图片题需对照第 20 页原图逐块计算，不能只凭直觉。",
         "keyPointIds": [
-          "ch09-kp02"
+          "ch08-kp06",
+          "ch08-kp02"
         ]
       },
       {
         "id": "q-ch09-016",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "单选题",
         "difficulty": 3,
         "source": "收集的一些选择题和往年布置的作业含答案.pdf",
@@ -9296,7 +7092,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "B",
         "analysis": "本题选项均为图片，需对照第 20 页原图。按参考答案，选项 B 的叙述与到达定值计算结果矛盾，故错误。判断时可用“某定值是否被路径上的新定值杀死”逐项验证。",
         "keyPointIds": [
-          "ch09-kp01"
+          "ch08-kp06",
+          "ch08-kp02"
         ]
       },
       {
@@ -9348,437 +7145,2620 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "A",
         "analysis": "目标代码可以是汇编代码、绝对指令代码（地址已定）或可重定位指令代码（地址待重定位）。中间代码是前端产物，与目标机无关，不能直接作为目标代码。",
         "keyPointIds": [
-          "ch09-kp07",
-          "ch09-kp01",
-          "ch09-kp06"
+          "ch09-kp01"
         ]
       },
       {
-        "id": "q-ch02-021",
+        "id": "q-examA-001",
         "chapterId": "ch02",
         "chapterTitle": "第2章 形式语言基础",
-        "type": "计算与构造题",
-        "difficulty": 2,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
         "tags": [
-          "文法构造",
-          "无符号数",
-          "浮点数"
+          "符号串运算",
+          "连接"
         ],
-        "stem": "请写出无符号整数和浮点数的文法。",
-        "options": [],
-        "images": [
-          "images/b483905eff919186-page-026.png"
+        "stem": "设 $x=ab$，$y=ba$，则 $xy$ 为（ ）。",
+        "options": [
+          "A. abba",
+          "B. abab",
+          "C. baab",
+          "D. baba"
         ],
-        "answer": "无符号整数：$N\\to ND\\mid D$，$D\\to0\\mid1\\mid\\cdots\\mid9$。\n浮点数可写成：$F\\to N.N\\mid N$（也可加上指数部分 $F\\to N.N\\,E\\mid N\\,E$，$E\\to eN\\mid e{-}N$）。一种更完整的写法：\n$F\\to N.N\\mid N.N\\,E\\mid N\\,E$，$E\\to e\\,N\\mid e\\,{-}\\,N$，$N\\to ND\\mid D$，$D\\to0\\mid\\cdots\\mid9$。",
-        "analysis": "无符号整数由一位或多位数字组成，用左递归 $N\\to ND\\mid D$ 保证至少一位且可任意长。浮点数在整数部分后加小数点和小数部分；若支持指数，再引入 $E\\to eN$（或带符号指数）。注意文法只描述形式，不负责数值范围检查。",
-        "keyPointIds": [
-          "ch02-kp01"
-        ]
-      },
-      {
-        "id": "q-ch02-022",
-        "chapterId": "ch02",
-        "chapterTitle": "第2章 形式语言基础",
-        "type": "简答题",
-        "difficulty": 2,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
-        "tags": [
-          "语言与文法",
-          "对应关系"
-        ],
-        "stem": "语言和文法之间的对应关系是什么？",
-        "options": [],
         "images": [],
-        "answer": "文法和语言之间不存在一一对应关系。一个语言的语法可以由多种不同的文法来描述，而一个给定的文法所描述的语言是唯一的。语言的完整含义还包括语义，文法只是阐明语法的形式化工具。",
-        "analysis": "文法 $G$ 的语言 $L(G)$ 是由 $G$ 唯一确定的；但反过来，给定语言 $L$，可以有无数个等价文法（例如改变非终结符名字、增删无用产生式、等价变换）。因此“语言 $\\to$ 文法”是一对多，“文法 $\\to$ 语言”是多对一。语义不由文法单独决定。",
+        "answer": "A",
+        "analysis": "连接运算按“先 $x$ 后 $y$”的顺序拼接：$xy=ab\\cdot ba=abba$。选项 B 是 $xy$ 的字符重排，C 是 $yx$，均不符合连接的定义。",
         "keyPointIds": [
           "ch02-kp01"
         ]
       },
       {
-        "id": "q-ch02-023",
+        "id": "q-examA-002",
         "chapterId": "ch02",
         "chapterTitle": "第2章 形式语言基础",
-        "type": "计算与构造题",
-        "difficulty": 2,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
         "tags": [
-          "左线性文法",
-          "标识符"
+          "字母表",
+          "闭包"
         ],
-        "stem": "写出用来生成标识符的左线性文法。",
-        "options": [],
-        "images": [
-          "images/b483905eff919186-page-026.png"
+        "stem": "对任意字母表 $\\Sigma$，$\\Sigma^0$ 等于（ ）。",
+        "options": [
+          "A. $\\varnothing$",
+          "B. $\\{\\varepsilon\\}$",
+          "C. $\\varepsilon$",
+          "D. $\\Sigma$"
         ],
-        "answer": "设标识符以字母开头、后接字母或数字，一种左线性文法为：\n$I\\to I\\,L\\mid I\\,D\\mid L$，$L\\to A\\mid B\\mid\\cdots\\mid Z$，$D\\to0\\mid1\\mid\\cdots\\mid9$。\n其中 $I$ 是标识符，$L$ 是字母，$D$ 是数字；第一条产生式也可拆成 $I\\to IL\\mid ID\\mid L$。",
-        "analysis": "左线性文法的产生式形如 $A\\to B\\alpha$（非终结符在左、终结符在右），从开始符号出发不断在左侧“生长”出新字符。这里用 $I\\to IL$、$I\\to ID$ 追加字母/数字，用 $I\\to L$ 收尾，保证首字符是字母。若严格只允许 $A\\to Ba$ 形式，可把 $L,D$ 展开为具体字母/数字。",
+        "images": [],
+        "answer": "B",
+        "analysis": "$\\Sigma^n$ 表示长度为 $n$ 的串的集合。$n=0$ 时只有长度为零的空串，故 $\\Sigma^0=\\{\\varepsilon\\}$。注意空串 $\\varepsilon$ 是串，$\\{\\varepsilon\\}$ 才是集合，二者不能混为一谈。",
         "keyPointIds": [
           "ch02-kp01"
         ]
       },
       {
-        "id": "q-ch03-009",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "id": "q-examA-003",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
         "tags": [
-          "正则表达式",
-          "DFA构造",
-          "形式化描述"
+          "上下文无关文法",
+          "产生式"
         ],
-        "stem": "设有语言 $L=\\{\\alpha\\mid\\alpha\\in\\{0,1\\}^+$，且 $\\alpha$ 不以 0 开头，但以 00 结尾 $\\}$。\n（1）写出描述 $L$ 的正规表达式；\n（2）构造识别 $L$ 的 DFA，要求给出详细过程，画出构造过程中的 NFA、DFA 状态转换图，并给出 DFA 的形式化描述。",
-        "options": [],
-        "images": [
-          "images/b483905eff919186-page-022.png"
+        "stem": "上下文无关文法的每条产生式左部必须是（ ）。",
+        "options": [
+          "A. 任意符号串",
+          "B. 一个终结符",
+          "C. 一个非终结符",
+          "D. 至少两个非终结符"
         ],
-        "answer": "（1）$1(0\\mid1)^*00$。\n（2）NFA：先读 1，再任意读 0/1，最后连续读两个 0。子集构造后取状态：$q_0$（初态，尚无有效前缀）、$q_1$（已读首 1）、$q_2$（末尾已有一个 0）、$q_3$（末尾已有两个 0，终态）、$q_d$（死状态）。转移：$q_0\\xrightarrow{1}q_1,q_0\\xrightarrow{0}q_d$；$q_1\\xrightarrow{1}q_1,q_1\\xrightarrow{0}q_2$；$q_2\\xrightarrow{1}q_1,q_2\\xrightarrow{0}q_3$；$q_3\\xrightarrow{1}q_1,q_3\\xrightarrow{0}q_3$；$q_d\\xrightarrow{0,1}q_d$。DFA 形式化描述：$M=(\\{q_0,q_1,q_2,q_3,q_d\\},\\{0,1\\},\\delta,q_0,\\{q_3\\})$，$\\delta$ 如上。",
-        "analysis": "先按语言条件构造：首字符必须是 1（排除空串和以 0 开头的串），中间任意，最后两位必须是 00。正则式 $1(0|1)^*00$ 直接对应“1 + 任意中间 + 00”。\nNFA 可按连接、闭包、连接的顺序用 Thompson 构造法拼出；确定化时用子集法，关键是跟踪“当前已匹配到末尾 00 的哪个位置”。$q_2$ 表示末尾一个 0，$q_3$ 表示末尾两个 0；若在 $q_2$ 读到 1，说明末尾不是 0，回到 $q_1$；在 $q_3$ 读到 1 也回到 $q_1$，读到 0 继续保持终态（末尾仍是 00）。\n死状态 $q_d$ 用于接收以 0 开头的非法串，保证 DFA 完整。",
+        "images": [],
+        "answer": "C",
+        "analysis": "2 型文法（上下文无关文法）要求每条产生式形如 $A\\to\\beta$，其中 $A\\in V_N$ 是单个非终结符，$\\beta\\in(V_N\\cup V_T)^*$。左部若为任意串则是 0 型，若受长度限制则为 1 型；左部为终结符不符合文法定义。",
         "keyPointIds": [
-          "ch03-kp03",
-          "ch03-kp04",
-          "ch03-kp07"
+          "ch02-kp07"
         ]
       },
       {
-        "id": "q-ch03-010",
+        "id": "q-examA-004",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "句子",
+          "句型"
+        ],
+        "stem": "由开始符号推导出的、仅含终结符的符号串称为（ ）。",
+        "options": [
+          "A. 句柄",
+          "B. 句子",
+          "C. 活前缀",
+          "D. 项目"
+        ],
+        "images": [],
+        "answer": "B",
+        "analysis": "句型的定义是可由开始符号推导出的符号串，允许含非终结符；当其中不含非终结符（只含终结符）时称为句子。句柄是某右句型中待归约的直接短语；活前缀是规范句型不超过句柄末端的后缀；项目是产生式加点。",
+        "keyPointIds": [
+          "ch02-kp04"
+        ]
+      },
+      {
+        "id": "q-examA-005",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "句柄",
+          "简单子树"
+        ],
+        "stem": "某右句型中，给定语法树的最左简单子树的叶子序列是该句型的（ ）。",
+        "options": [
+          "A. 任意短语",
+          "B. 最长短语",
+          "C. 句柄",
+          "D. 开始符号"
+        ],
+        "images": [],
+        "answer": "C",
+        "analysis": "简单子树的根只有一层子结点，对应一次产生式展开，其叶子序列是直接短语。规范归约每一步归约当前右句型中最左的直接短语，因此“最左简单子树的叶子序列”就是句柄。注意不是任意短语，也不是最长短语。",
+        "keyPointIds": [
+          "ch02-kp05",
+          "ch02-kp04"
+        ]
+      },
+      {
+        "id": "q-examA-006",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "词法分析器",
+          "记号流"
+        ],
+        "stem": "词法分析器通常向语法分析器输出（ ）。",
+        "options": [
+          "A. 目标代码",
+          "B. 语法树",
+          "C. 字符编码表",
+          "D. 记号（token）流"
+        ],
+        "images": [],
+        "answer": "D",
+        "analysis": "词法分析器扫描字符流，识别单词并输出记号流，每个记号一般包含种别编码和属性值（如标识符名字、常数数值）。语法树由语法分析器构造，目标代码由后端生成。",
+        "keyPointIds": [
+          "ch04-kp01",
+          "ch04-kp02"
+        ]
+      },
+      {
+        "id": "q-examA-007",
         "chapterId": "ch03",
         "chapterTitle": "第3章 自动机基础",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
         "tags": [
-          "正则表达式",
-          "NFA",
-          "子集构造",
-          "DFA最小化"
+          "ε-闭包",
+          "ε-NFA"
         ],
-        "stem": "设字母表 $\\Sigma=\\{a,b\\}$，求以 $aa$ 或 $ab$ 结尾的字的正规集。\n（1）写出描述该语言的正规式；\n（2）构造该正规式对应的 NFA；\n（3）将 NFA 确定化（画出 DFA）；\n（4）将 DFA 最小化（画出最小化后的 DFA）。",
-        "options": [],
+        "stem": "图 A1 中，状态 2 的 $\\varepsilon$-闭包是（ ）。",
+        "options": [
+          "A. $\\{2\\}$",
+          "B. $\\{0,1,2\\}$",
+          "C. $\\{1,2\\}$",
+          "D. $\\{1\\}$"
+        ],
         "images": [
-          "images/b483905eff919186-page-024.png"
+          "images/5716ab6ab4342f79-page-001.png"
         ],
-        "answer": "（1）$(a\\mid b)^*a(a\\mid b)$。\n（2）NFA 由“任意前缀”、一个 $a$、最后一个 $a$ 或 $b$ 串联而成，终态为最后一条边到达的状态。\n（3）最小 DFA 取四个状态：$A$（初态，尚无可用的末尾模式）、$B$（末尾一个 $a$）、$C$（末尾 $aa$，终态）、$D$（末尾 $ab$，终态）。转移：$A\\xrightarrow{a}B,A\\xrightarrow{b}A$；$B\\xrightarrow{a}C,B\\xrightarrow{b}D$；$C\\xrightarrow{a}C,C\\xrightarrow{b}D$；$D\\xrightarrow{a}B,D\\xrightarrow{b}A$。\n（4）$A,B$ 非终态，$C,D$ 终态；$A$ 与 $B$ 由输入 $a$ 区分（$A\\to B$ 非终态，$B\\to C$ 终态）；$C$ 与 $D$ 由输入 $b$ 区分（$C\\to D$ 终态，$D\\to A$ 非终态）。四个状态两两可分，已最小。",
-        "analysis": "语言“以 aa 或 ab 结尾”等价于“倒数第二个字符是 a”，因此正则式 $(a|b)^*a(a|b)$。也可理解为任意前缀后接 a，再接一个任意字符。\n构造 DFA 时只需记住“最近读入的后缀属于哪一类”：$A$ 表示还没有可用的 a（初始或刚出现 bb 等），$B$ 表示最后一个字符是 a 但还不确定前一个，$C$ 表示末尾 aa，$D$ 表示末尾 ab。读入新字符后按“保留最后两位”更新。\n最小化：初态 $A$ 与 $B$ 都非终态，但读 a 后 $A$ 到非终态、$B$ 到终态，可分；$C,D$ 都终态，读 b 后 $C$ 到终态、$D$ 到非终态，可分。故四个状态都不能合并。",
+        "answer": "C",
+        "analysis": "$\\varepsilon$-闭包从状态 2 出发，包含 2 自身；沿空边只能到达 1（图中 $2\\xrightarrow{\\varepsilon}1$），1 没有外出空边，故 $E(2)=\\{2,1\\}$。0 只能经空边到达 1，从 2 无法回到 0，因此不含 0。",
         "keyPointIds": [
           "ch03-kp05",
-          "ch03-kp06",
           "ch03-kp04"
         ]
       },
       {
-        "id": "q-ch03-011",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
-        "tags": [
-          "NFA",
-          "子集构造",
-          "DFA最小化",
-          "正则表达式"
-        ],
-        "stem": "设字母表 $\\Sigma=\\{a,b\\}$，给出 $\\Sigma$ 上的正则式 $(a^*\\mid b^*)b(ba)^*$。\n（1）构造该正则式对应的 NFA（画出转换图）；\n（2）将 NFA 确定化（画出 DFA 转换图）；\n（3）将 DFA 最小化（画出最小化后的转换图）。",
-        "options": [],
-        "images": [
-          "images/b483905eff919186-page-027.png",
-          "images/b483905eff919186-page-028.png",
-          "images/b483905eff919186-page-029.png"
-        ],
-        "answer": "按 Thompson 构造法：$a^*$ 与 $b^*$ 并联，后接一个 $b$，再接 $(ba)^*$，得到 NFA。子集构造后得到 DFA，最小化后得到识别该语言的 DFA。参考答案见原页第 27–29 页三张图；其中第 28、29 页的参考解已标出错误，应以第 27 页为准。",
-        "analysis": "该正则式可理解为：先读若干个 a 或若干个 b（二者只能选一种，因为 $a^*|b^*$ 不是 $(a|b)^*$），再读一个 b，最后读若干个 ba。注意 $a^*|b^*$ 不允许 a、b 交替，这点在构造 NFA 时必须用两个并联分支体现，不能误写成 $(a|b)^*$。\n确定化时按 $\\varepsilon$-闭包和 move 逐步展开；最小化时先删不可达状态，再按终态/非终态划分并细化。原页给出了三种参考解，其中两种有错误，复习时应以标注正确的第 27 页为准，并自己用几个串（如 b、ab、bb、aba、bba）验证。",
-        "keyPointIds": [
-          "ch03-kp05",
-          "ch03-kp06",
-          "ch03-kp04"
-        ]
-      },
-      {
-        "id": "q-ch03-012",
-        "chapterId": "ch03",
-        "chapterTitle": "第3章 自动机基础",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
-        "tags": [
-          "正规文法",
-          "NFA",
-          "DFA最小化",
-          "URL"
-        ],
-        "stem": "下面是一个极其简化的 URL 的正规文法（见原页第 32 页图），构造识别 URL 串的有穷自动机并化简。可以使用 $A\\mid B$ 代表所有 letter，使用 $0\\mid1$ 代表所有数字。要求：为上式构造 NFA，确定化，最小化。",
-        "options": [],
-        "images": [
-          "images/b483905eff919186-page-032.png"
-        ],
-        "answer": "按原页给出的正规文法，先用 Thompson 构造法得到 NFA；再用子集法确定化为 DFA；最后删除不可达状态并合并等价状态，得到最简 DFA。参考答案的 NFA、确定化过程表和最终 DFA 均见第 32 页原图。",
-        "analysis": "由于文法产生式在扫描件中以图片给出，本题的关键是先把文法读成“协议 + 分隔符 + 主机/路径”的线性结构，再逐段用连接、闭包、或运算构造 NFA。确定化时注意把 $\\varepsilon$-闭包算全；最小化时先删不可达状态，再按终态/非终态划分。最终 DFA 应能接受形如 scheme://host/path 的简化 URL，并拒绝缺少分隔符或非法字符的串。",
-        "keyPointIds": [
-          "ch03-kp07",
-          "ch03-kp04",
-          "ch03-kp06"
-        ]
-      },
-      {
-        "id": "q-ch05-023",
+        "id": "q-examA-008",
         "chapterId": "ch05",
         "chapterTitle": "第5章 语法分析",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
         "tags": [
-          "LR(0)",
-          "SLR(1)",
-          "项目集规范族"
+          "FIRST集"
         ],
-        "stem": "给定文法 $G[S]$：$S\\to SaA\\mid a$，$A\\to AbS\\mid b$。\n（1）构造以 LR(0) 项目集为状态的识别规范句型活前缀的 DFA；\n（2）构造该文法的 LR(0) 分析表；\n（3）什么是 LR(0) 文法？该文法是 LR(0) 文法吗？为什么？\n（4）什么是 SLR(1) 文法？该文法是 SLR(1) 文法吗？为什么？",
-        "options": [],
-        "images": [
-          "images/b483905eff919186-page-023.png"
+        "stem": "设 $S\\to aA\\mid b$，$A\\to c\\mid\\varepsilon$，则 $\\mathrm{FIRST}(S)$ 是（ ）。",
+        "options": [
+          "A. $\\{a,b,c\\}$",
+          "B. $\\{a,b\\}$",
+          "C. $\\{a,b,\\varepsilon\\}$",
+          "D. $\\{c,\\varepsilon\\}$"
         ],
-        "answer": "（1）增广文法：$S'\\to S$，$S\\to SaA\\mid a$，$A\\to AbS\\mid b$。项目集：$I_0=\\{S'\\to\\cdot S,S\\to\\cdot SaA,S\\to\\cdot a\\}$；$I_1=\\{S'\\to S\\cdot,S\\to S\\cdot aA\\}$；$I_2=\\{S\\to a\\cdot\\}$；$I_3=\\{S\\to Sa\\cdot A,A\\to\\cdot AbS,A\\to\\cdot b\\}$；$I_4=\\{S\\to SaA\\cdot,A\\to A\\cdot bS\\}$；$I_5=\\{A\\to b\\cdot\\}$；$I_6=\\{A\\to Ab\\cdot S,S\\to\\cdot SaA,S\\to\\cdot a\\}$；$I_7=\\{A\\to AbS\\cdot,S\\to S\\cdot aA\\}$。\n（2）按项目集填 ACTION/GOTO 表（表略，见第 23 页原图）。\n（3）LR(0) 文法指 LR(0) 项目集规范族中无冲突（移进/归约、归约/归约）的文法。该文法不是 LR(0)，因为 $I_4$、$I_7$ 存在冲突。\n（4）SLR(1) 文法指用 FOLLOW 集解决 LR(0) 冲突后无冲突的文法。$\\mathrm{FOLLOW}(S)=\\{a,b,\\#\\}$，与 $\\{b\\}$、$\\{a\\}$ 等移进符号重叠，冲突无法用 FOLLOW 解决，故不是 SLR(1)。",
-        "analysis": "构造项目集时，$I_0$ 对 $S,a$ 求 GOTO 得到 $I_1,I_2$；$I_1$ 对 $a$ 得 $I_3$ 的核 $S\\to Sa\\cdot A$，再对 $A,b$ 求闭包；$I_3$ 对 $A,b$ 分别得 $I_4,I_5$；$I_4$ 对 $b$ 得 $I_6$ 的核 $A\\to Ab\\cdot S$，再对 $S,a$ 求闭包；$I_6$ 对 $S$ 得 $I_7$。\n冲突分析：$I_4$ 中 $S\\to SaA\\cdot$ 是归约项目，$A\\to A\\cdot bS$ 是移进项目，若 $b\\in\\mathrm{FOLLOW}(S)$ 则在 $b$ 上冲突；$I_7$ 中 $A\\to AbS\\cdot$ 与 $S\\to S\\cdot aA$ 在 $a$ 上冲突。由于 $\\mathrm{FOLLOW}(S)=\\{a,b,\\#\\}$ 同时含 $a,b$，FOLLOW 无法把冲突列分开，所以既非 LR(0) 也非 SLR(1)。",
+        "images": [],
+        "answer": "B",
+        "analysis": "$S$ 的两个候选式分别以终结符 $a$、$b$ 开头，且都不可空，所以 $\\mathrm{FIRST}(S)=\\{a,b\\}$。$c$ 属于 $\\mathrm{FIRST}(A)$ 而不属于 $\\mathrm{FIRST}(S)$；$\\mathrm{FIRST}$ 集中一般不必写 $\\varepsilon$，且 $S$ 不可空。",
+        "keyPointIds": [
+          "ch05-kp03"
+        ]
+      },
+      {
+        "id": "q-examA-009",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "LR(0)项目",
+          "移进项目"
+        ],
+        "stem": "LR(0) 项目 $A\\to\\alpha\\cdot a\\beta$ 中 $a$ 为终结符，该项目属于（ ）。",
+        "options": [
+          "A. 归约项目",
+          "B. 接受项目",
+          "C. 移进项目",
+          "D. 空产生式项目"
+        ],
+        "images": [],
+        "answer": "C",
+        "analysis": "圆点后是终结符，表示下一步可以读入 $a$ 并移进，故为移进项目。圆点在产生式最右端（$A\\to\\alpha\\cdot$）是归约项目；$S'\\to S\\cdot$ 是接受项目；圆点后为非终结符则是待约项目。",
         "keyPointIds": [
           "ch05-kp06"
         ]
       },
       {
-        "id": "q-ch05-024",
+        "id": "q-examA-010",
         "chapterId": "ch05",
         "chapterTitle": "第5章 语法分析",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "LALR(1)",
+          "同核心合并"
+        ],
+        "stem": "将规范 LR(1) 项目集中具有相同 LR(0) 核心的状态合并，得到的分析方法是（ ）。",
+        "options": [
+          "A. LL(1)",
+          "B. LR(0)",
+          "C. SLR(1)",
+          "D. LALR(1)"
+        ],
+        "images": [],
+        "answer": "D",
+        "analysis": "LALR(1) 的构造就是在规范 LR(1) 项目集规范族中，把 LR(0) 核心相同的状态合并，并将对应项目的展望符集合取并集。合并后状态数减少，但可能引入归约/归约冲突。SLR(1) 则是直接用 FOLLOW 集限制 LR(0) 归约。",
+        "keyPointIds": [
+          "ch05-kp09"
+        ]
+      },
+      {
+        "id": "q-examA-011",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "语言运算",
+          "连接",
+          "闭包"
+        ],
+        "stem": "关于语言的运算，恒成立的有（ ）。",
+        "options": [
+          "A. $L\\{\\varepsilon\\}=L$",
+          "B. $L\\varnothing=\\varnothing$",
+          "C. $L_1L_2=L_2L_1$",
+          "D. $L^*=\\{\\varepsilon\\}\\cup L^+$"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "A：与 $\\{\\varepsilon\\}$ 连接不改变任何串，成立。B：与空集连接得不到任何串，成立。D：闭包定义为 $\\bigcup_{i\\ge0}L^i$，正闭包为 $\\bigcup_{i\\ge1}L^i$，二者只差 $L^0=\\{\\varepsilon\\}$，成立。C：连接一般不可交换，如 $L_1=\\{a\\}$、$L_2=\\{b\\}$ 时 $L_1L_2=\\{ab\\}\\ne\\{ba\\}$。",
+        "keyPointIds": [
+          "ch02-kp01"
+        ]
+      },
+      {
+        "id": "q-examA-012",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "语言类",
+          "等价表达能力"
+        ],
+        "stem": "下列模型在语言表达能力上等价的有（ ）。",
+        "options": [
+          "A. 正则表达式",
+          "B. 有限自动机",
+          "C. 正规文法",
+          "D. 任意上下文无关文法"
+        ],
+        "images": [],
+        "answer": "ABC",
+        "analysis": "正则表达式、DFA/NFA、正规文法（3 型文法）三者刻画的语言类完全相同，都是正则语言。任意上下文无关文法（2 型）能生成 $\\{a^nb^n\\}$ 等非正则语言，表达能力严格更强，故不与前三者等价。",
+        "keyPointIds": [
+          "ch03-kp01"
+        ]
+      },
+      {
+        "id": "q-examA-013",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "LL(1)",
+          "预测分析表",
+          "SELECT集"
+        ],
+        "stem": "构造 LL(1) 预测分析表需要用到的有（ ）。",
+        "options": [
+          "A. 候选式的 FIRST 集",
+          "B. 非终结符的 FOLLOW 集",
+          "C. LR(0) 项目集规范族",
+          "D. 候选式能否推导空串的信息"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "对产生式 $A\\to\\alpha$，若 $\\alpha$ 不能推出 $\\varepsilon$，则把该产生式填入 $\\mathrm{FIRST}(\\alpha)$ 中的终结符列；若 $\\alpha$ 可空，还要填入 $\\mathrm{FOLLOW}(A)$ 的列。因此需要 FIRST、FOLLOW 和可空性信息。LR(0) 项目集规范族属于自底向上 LR 分析，与 LL(1) 表无关。",
+        "keyPointIds": [
+          "ch05-kp03",
+          "ch05-kp04"
+        ]
+      },
+      {
+        "id": "q-examA-014",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "文法四元组",
+          "产生式"
+        ],
+        "stem": "文法四元组 $G=(V_N,V_T,P,S)$ 中，$P$ 表示______。",
+        "options": [],
+        "images": [],
+        "answer": "产生式集合",
+        "analysis": "$V_N$ 是非终结符集合，$V_T$ 是终结符集合，$P$ 是产生式（规则）的有限集合，$S\\in V_N$ 是开始符号。产生式刻画了文法符号之间的替换关系。",
+        "keyPointIds": [
+          "ch02-kp02"
+        ]
+      },
+      {
+        "id": "q-examA-015",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "空串",
+          "串长"
+        ],
+        "stem": "空串的长度 $|\\varepsilon|=$______。",
+        "options": [],
+        "images": [],
+        "answer": "0",
+        "analysis": "空串是不含任何符号的串，按串长定义其长度为 0。注意区分空串 $\\varepsilon$（长度 0）与空集 $\\varnothing$（不含任何元素）。",
+        "keyPointIds": [
+          "ch02-kp01"
+        ]
+      },
+      {
+        "id": "q-examA-016",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "最右推导",
+          "规范规约"
+        ],
+        "stem": "最右推导的逆过程称为______规约。",
+        "options": [],
+        "images": [],
+        "answer": "规范（最左）",
+        "analysis": "最右推导（规范推导）每步替换最右非终结符；把它反过来看，就是从句子出发，每步归约当前句柄，而句柄正是最左直接短语，所以逆过程称为规范规约，也称最左归约。",
+        "keyPointIds": [
+          "ch02-kp03"
+        ]
+      },
+      {
+        "id": "q-examA-017",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "DFA最小化",
+          "不可达状态"
+        ],
+        "stem": "DFA 最小化前应先删除从初态______的状态。",
+        "options": [],
+        "images": [],
+        "answer": "不可达",
+        "analysis": "DFA 最小化的第一步是删除不可达状态：这些状态从初态出发任何输入串都到不了，保留它们不影响识别语言，却会干扰等价类划分。之后才是初始划分（终态/非终态）和逐步细化。",
+        "keyPointIds": [
+          "ch03-kp06"
+        ]
+      },
+      {
+        "id": "q-examA-018",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
         "tags": [
           "LR(1)",
-          "分析表",
-          "语法分析过程"
+          "展望符"
         ],
-        "stem": "设文法 $G$ 为 $S\\to E$，$E\\to TE\\mid\\varepsilon$，$T\\to eT\\mid t$。\n（1）证明它是 LR(1) 文法；\n（2）构造它的 LR(1) 分析表；\n（3）给出输入符号串 $etet$ 的分析过程。",
+        "stem": "LR(1) 中的“1”表示向前查看______个输入符号。",
         "options": [],
-        "images": [
-          "images/b483905eff919186-page-024.png",
-          "images/b483905eff919186-page-025.png"
-        ],
-        "answer": "（1）增广文法：$S'\\to S$，$S\\to E$，$E\\to TE$，$E\\to\\varepsilon$，$T\\to eT$，$T\\to t$。FIRST：$\\mathrm{FIRST}(E)=\\{e,t,\\varepsilon\\}$，$\\mathrm{FIRST}(T)=\\{e,t\\}$。构造 LR(1) 项目集，各状态中归约项目 $E\\to\\varepsilon\\cdot$ 的展望符只取 $\\mathrm{FOLLOW}(E)=\\{\\#\\}$，与 $E\\to\\cdot TE$ 的移进符号 $e,t$ 不重叠，无冲突，故是 LR(1)。\n（2）分析表按项目集填写（见第 25 页原图）。\n（3）$etet$ 的规范推导：$S\\Rightarrow E\\Rightarrow TE\\Rightarrow eTE\\Rightarrow etE\\Rightarrow etTE\\Rightarrow eteTE\\Rightarrow etetE\\Rightarrow etet$。分析过程按“移进 e/t、按 $T\\to eT$ 或 $T\\to t$ 归约、按 $E\\to TE$ 归约、最后按 $E\\to\\varepsilon$ 和 $S\\to E$ 归约”进行。",
-        "analysis": "该文法的语言是 $(e^*t)^*$。$E\\to TE\\mid\\varepsilon$ 用右递归生成任意多个 $T$，$T\\to eT\\mid t$ 生成 $e^*t$。\nLR(1) 无冲突的关键是空产生式 $E\\to\\varepsilon$ 的展望符：只有在整个串结束（#）时才允许把 $E$ 归约为空，而在读到 $e$ 或 $t$ 时应继续展开 $E\\to TE$。LR(1) 项目能精确携带这一展望符，SLR 用 FOLLOW(E) 也可以，但本题要求用 LR(1) 验证。\n分析 $etet$ 时，先读 e、t 归约出第一个 T，再读 e、t 归约出第二个 T，两个 T 依次与 E 组合，最后空 E 收尾。",
+        "images": [],
+        "answer": "1",
+        "analysis": "LR(1) 项目形如 $[A\\to\\alpha\\cdot\\beta,a]$，其中 $a$ 是展望符，表示归约成 $A$ 之后紧跟的一个输入符号。因此“1”指向前查看 1 个符号；LR(k) 则看 $k$ 个。",
         "keyPointIds": [
           "ch05-kp08"
         ]
       },
       {
-        "id": "q-ch05-025",
+        "id": "q-examA-019",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "二义性",
+          "最左推导"
+        ],
+        "stem": "同一句子存在两个不同的最左推导，就能证明该文法有二义性。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "正确",
+        "analysis": "最左推导与语法树是一一对应的：给定语法树，按“先展开最左非终结符”的规则得到唯一的最左推导。若同一句子有两个不同的最左推导，就对应两棵不同的语法树，按定义即为二义性文法。",
+        "keyPointIds": [
+          "ch02-kp06",
+          "ch02-kp03"
+        ]
+      },
+      {
+        "id": "q-examA-020",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "短语",
+          "直接短语"
+        ],
+        "stem": "任意一个短语都是直接短语。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "错误",
+        "analysis": "短语对应任意非终结符根子树的叶子序列，可以经过多步推导；直接短语只对应简单子树（根的直接子结点即叶子），即一步推导。多步推导得到的短语一般不是直接短语，如 $E\\Rightarrow E+T\\Rightarrow E+T*F$ 中 $E+T*F$ 是短语，但直接短语只有 $T*F$。",
+        "keyPointIds": [
+          "ch02-kp05"
+        ]
+      },
+      {
+        "id": "q-examA-021",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "ε边消除",
+          "终态"
+        ],
+        "stem": "图 A1 中，消去空边后状态 0 和 2 也应列为终态。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [
+          "images/5716ab6ab4342f79-page-001.png"
+        ],
+        "answer": "正确",
+        "analysis": "原终态是 1。消去 $\\varepsilon$ 边时，若某状态的 $\\varepsilon$-闭包含有原终态，则该状态应成为新终态。$E(0)=\\{0,1\\}$、$E(2)=\\{1,2\\}$ 都含 1，所以 0、2 均应标为终态（1 本身也是）。",
+        "keyPointIds": [
+          "ch03-kp04",
+          "ch03-kp05"
+        ]
+      },
+      {
+        "id": "q-examA-022",
         "chapterId": "ch05",
         "chapterTitle": "第5章 语法分析",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
         "tags": [
-          "LL(1)",
-          "SELECT集",
-          "预测分析表"
+          "左递归",
+          "LL(1)"
         ],
-        "stem": "已知文法 $G[S]$：$S\\to MH\\mid a$，$H\\to LSo\\mid\\varepsilon$，$K\\to dML\\mid\\varepsilon$，$L\\to eHf$，$M\\to K\\mid bLM$。判断 $G$ 是否是 LL(1) 文法，如果是，构造 LL(1) 分析表。",
-        "options": [],
-        "images": [
-          "images/b483905eff919186-page-030.png"
+        "stem": "消除左递归后所得文法一定是 LL(1) 文法。",
+        "options": [
+          "正确",
+          "错误"
         ],
-        "answer": "该文法是 LL(1) 文法。计算得 FIRST/FOLLOW 后，同一左部各候选式的 SELECT 集互不相交，预测分析表每个表项至多一条产生式。完整的 FIRST/FOLLOW 与预测分析表见第 30 页原图；构造时按 SELECT 规则：不可空候选式取 FIRST，可空候选式取 FOLLOW。",
-        "analysis": "本题的难点是 $M$ 和 $K$ 的可空性传播：$K\\to\\varepsilon$ 使 $K$ 可空，$M\\to K$ 使 $M$ 可空；$H\\to\\varepsilon$ 使 $H$ 可空；于是 $S\\to MH$ 也可空。计算 SELECT 时要先把可空非终结符集合求出来，再对每条产生式取 FIRST，若右部可空则并入左部 FOLLOW。\n判 LL(1) 时逐对检查同一左部的 SELECT 集是否相交；若全部不交则可构造无多重定义的预测分析表。由于原页表格以图片给出，复习时应自己按上述步骤复算一遍，重点核对 $M\\to K$ 与 $M\\to bLM$、$K\\to dML$ 与 $K\\to\\varepsilon$ 的 SELECT 集边界。",
+        "images": [],
+        "answer": "错误",
+        "analysis": "消除左递归只是消除了一类无限循环，并不保证 SELECT 集互不相交。改写后仍可能存在 FIRST/FIRST 冲突或 FIRST/FOLLOW 冲突，需要进一步提取左公因子、改写文法，甚至该语言本身就不是 LL(1) 语言。",
         "keyPointIds": [
+          "ch05-kp02",
           "ch05-kp04"
         ]
       },
       {
-        "id": "q-ch05-026",
+        "id": "q-examA-023",
         "chapterId": "ch05",
         "chapterTitle": "第5章 语法分析",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
         "tags": [
-          "消除左递归",
-          "LL(1)",
-          "预测分析过程"
+          "SLR(1)",
+          "FOLLOW集"
         ],
-        "stem": "文法 $G[S]$：$S\\to S*aT\\mid aT$，$T\\to+aT\\mid\\varepsilon$。改造文法为 LL(1) 文法，求预测分析表，然后写出句子 $a*a*a+a$ 的 LL(1) 预测分析过程。",
-        "options": [],
-        "images": [
-          "images/b483905eff919186-page-031.png"
+        "stem": "SLR(1) 在每个归约项目上都使用该项目自身的 LR(1) 展望符。",
+        "options": [
+          "正确",
+          "错误"
         ],
-        "answer": "（1）消除左递归：$S\\to aTS'$，$S'\\to*aTS'\\mid\\varepsilon$，$T\\to+aT\\mid\\varepsilon$。\n（2）FIRST：$\\mathrm{FIRST}(S)=\\{a\\}$，$\\mathrm{FIRST}(S')=\\{*,\\varepsilon\\}$，$\\mathrm{FIRST}(T)=\\{+,\\varepsilon\\}$。FOLLOW：$\\mathrm{FOLLOW}(S)=\\{\\#\\}$，$\\mathrm{FOLLOW}(S')=\\{\\#\\}$，$\\mathrm{FOLLOW}(T)=\\{*,\\#\\}$。预测分析表：$M[S,a]=S\\to aTS'$；$M[S',*]=S'\\to*aTS'$，$M[S',\\#]=S'\\to\\varepsilon$；$M[T,+]=T\\to+aT$，$M[T,*]=M[T,\\#]=T\\to\\varepsilon$。\n（3）$a*a*a+a$ 的分析：先由 $S\\to aTS'$ 读 a，$T\\to\\varepsilon$，$S'\\to*aTS'$ 读 *a，重复两次得到 $a*a*a$ 前缀，再 $T\\to+aT$ 读 +a，最后 $T\\to\\varepsilon$、$S'\\to\\varepsilon$ 接受。",
-        "analysis": "原文法 $S\\to S*aT\\mid aT$ 是直接左递归，改写为标准形式 $S\\to aTS'$、$S'\\to*aTS'\\mid\\varepsilon$。改写后 $S'$ 负责重复“$*aT$”，$T$ 负责可选的一个“$+a$”。\nFOLLOW 的计算：$S$ 是开始符号，加入 #；$S'$ 总在 $S$ 产生式末尾，继承 #；$T$ 后面可跟 $S'$ 的 FIRST（$*$）或 $S'$ 为空时的 FOLLOW($S'$)（#），故 FOLLOW(T)={*,#}。\n预测分析时按栈顶非终结符和当前输入查表，展开右部逆序压栈；读到匹配的 a、*、+ 就弹栈。该文法 SELECT 集两两不交，故是 LL(1)。",
+        "images": [],
+        "answer": "错误",
+        "analysis": "SLR(1) 并不携带项目级展望符，而是在归约项目 $A\\to\\alpha\\cdot$ 上统一使用产生式左部非终结符的 $\\mathrm{FOLLOW}(A)$ 来决定归约列。项目自身的 LR(1) 展望符是规范 LR(1)/LALR(1) 的做法。",
         "keyPointIds": [
-          "ch05-kp04",
-          "ch05-kp02"
+          "ch05-kp07"
         ]
       },
       {
-        "id": "q-ch05-027",
+        "id": "q-examA-024",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "计算与构造题",
+        "difficulty": 2,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "最左推导",
+          "语法树",
+          "短语",
+          "句柄"
+        ],
+        "stem": "给定文法 $S\\to AB,\\ A\\to aA\\mid a,\\ B\\to b$，考虑句子 $aab$。\n（1）分别写出最左推导和最右推导；\n（2）画出语法树，列出所有以非终结符为根的子树及简单子树（用根结点位置区分同名结点）；\n（3）列出所有短语、直接短语及句柄，重复的串须注明位置。",
+        "options": [],
+        "images": [],
+        "answer": "（1）最左推导：$S\\Rightarrow AB\\Rightarrow aAB\\Rightarrow aaB\\Rightarrow aab$；最右推导：$S\\Rightarrow AB\\Rightarrow Ab\\Rightarrow aAb\\Rightarrow aab$。\n（2）语法树根为 $S$，左子 $A_1$，右子 $B$；$A_1$ 的子结点为 $A_2$ 与 $a_1$，$A_2$ 的子结点为 $a_2$，$B$ 的子结点为 $b_3$。以非终结符为根的完整子树共 4 棵：$S$、$A_1$、$A_2$、$B$；简单子树为 $A_2\\to a_2$ 与 $B\\to b_3$。\n（3）短语：$aab$（位置 1–3）、$aa$（1–2）、$a$（2）、$b$（3）；直接短语：$a$（2）、$b$（3）；句柄：$a$（2）。",
+        "analysis": "先确认句子推导：两条推导都得到 $aab$，说明 $aab\\in L(G)$。画树时自顶向下按产生式展开：$S\\to AB$，$A\\to aA$，内层 $A\\to a$，$B\\to b$。\n短语的判定：看每个非终结符根子树的完整叶子序列。$S$ 的叶子是 $aab$；$A_1$ 的叶子是 $aa$；$A_2$ 的叶子是第二个 $a$；$B$ 的叶子是 $b$。第一个 $a$ 单独不是任何非终结符根子树的完整叶子序列，所以不是短语。\n直接短语对应简单子树（根的直接子结点就是叶子）：$A_2\\to a_2$ 与 $B\\to b_3$。最左直接短语是 $a_2$，即句柄。规范归约序列为 $aab\\Rightarrow aaB\\Rightarrow aAB\\Rightarrow AB\\Rightarrow S$。",
+        "keyPointIds": [
+          "ch02-kp03",
+          "ch02-kp04",
+          "ch02-kp05"
+        ]
+      },
+      {
+        "id": "q-examA-025",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
+        "tags": [
+          "ε-NFA",
+          "子集构造法",
+          "DFA最小化",
+          "正则表达式"
+        ],
+        "stem": "图 A1（见试卷第 1、2 页）是一个 $\\varepsilon$-NFA，字母表为 $\\{a,b\\}$。\n（1）求各状态的 $\\varepsilon$-闭包；按 $\\delta'(q,x)=E(\\delta(E(q),x))$ 消去空边，写出转移表与新终态集；\n（2）对无空边 NFA 用子集法确定化，列出可达子集并画完整 DFA 状态图；\n（3）最小化上述 DFA，画出最小状态图，写出等价正则表达式。",
+        "options": [],
+        "images": [
+          "images/5716ab6ab4342f79-page-001.png",
+          "images/5716ab6ab4342f79-page-002.png"
+        ],
+        "answer": "（1）$E(0)=\\{0,1\\}$，$E(1)=\\{1\\}$，$E(2)=\\{1,2\\}$；新终态集 $F'=\\{0,1,2\\}$（三个闭包都含原终态 1）。消空边转移表：\n| 状态 | a | b |\n|---|---|---|\n| →*0 | {1,2} | ∅ |\n| *1 | {1,2} | ∅ |\n| *2 | {1,2} | {1} |\n（2）可达子集：$X=\\{0\\}$，$Y=\\{1,2\\}$，$Z=\\{1\\}$，$D=\\varnothing$；初态 $X$，终态 $X,Y,Z$。转移：$X\\xrightarrow{a}Y,X\\xrightarrow{b}D$；$Y\\xrightarrow{a}Y,Y\\xrightarrow{b}Z$；$Z\\xrightarrow{a}Y,Z\\xrightarrow{b}D$；$D\\xrightarrow{a,b}D$。\n（3）初始划分 $\\{\\{X,Y,Z\\},\\{D\\}\\}$；$b$ 把 $Y$ 与 $X,Z$ 分开，$X,Z$ 在 $a,b$ 上目标相同，合并为 $U$，$Y$ 记为 $V$。最小区划 $\\{\\{X,Z\\},\\{Y\\},\\{D\\}\\}$：$U\\xrightarrow{a}V,U\\xrightarrow{b}D$；$V\\xrightarrow{a}V,V\\xrightarrow{b}U$；$D\\xrightarrow{a,b}D$。等价正则表达式为 $(a\\mid ab)^*$。",
+        "analysis": "消空边公式 $\\delta'(q,x)=E(\\delta(E(q),x))$ 的含义是：先取 $q$ 的闭包，再读一个字符走一步，最后对到达的状态再取闭包。例如 $\\delta'(0,a)=E(\\delta(\\{0,1\\},a))=E(\\{2\\})=\\{1,2\\}$。\n新终态判定：消空边后，$\\varepsilon$-闭包含原终态的状态都能在不多读字符的情况下接受，因此 0、1、2 均为终态。\n子集构造时注意补死状态 $D$，因为完整 DFA 要求每个状态对每个输入符号都有转移。最小化时 $D$ 与其余状态可由“能否接受空串”区分；$Y$ 与 $X,Z$ 由后缀 $b$ 区分（$Y$ 读 $b$ 到终态 $Z$，$X,Z$ 读 $b$ 到死状态）；$X$ 与 $Z$ 在 $a,b$ 上目标分别相同，可以合并。\n从最小图看，每轮先读 $a$ 到 $V$，再选择读 $b$ 回 $U$ 或直接经空串回 $U$，每轮生成 $ab$ 或 $a$，可零轮生成空串，故为 $(a\\mid ab)^*$。",
+        "keyPointIds": [
+          "ch03-kp05",
+          "ch03-kp06",
+          "ch03-kp02"
+        ]
+      },
+      {
+        "id": "q-examA-026",
         "chapterId": "ch05",
         "chapterTitle": "第5章 语法分析",
         "type": "计算与构造题",
         "difficulty": 3,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "source": "试卷A.pdf + 参考答案.pdf",
+        "examSet": "exam-A",
         "tags": [
-          "消除左递归",
-          "递归子程序",
-          "LL(1)",
+          "FIRST集",
+          "FOLLOW集",
+          "SELECT集",
+          "LL(1)分析表",
           "预测分析"
         ],
-        "stem": "已知文法 $G[S]$：$S\\to(L)\\mid a$，$L\\to L,S\\mid S$。\n（1）消除文法中的左递归，并为每个非终结符构造不带回溯的递归子程序；\n（2）经改写后的文法是否是 LL(1) 文法？给出它的预测分析表；\n（3）给出输入串 $(a,a)\\$$ 的分析过程，并说明该符号串是否为文法 $G[S]$ 的句子。",
+        "stem": "文法 $S\\to aAb,\\ A\\to cA\\mid\\varepsilon$，开始符号为 $S$。\n（1）求各非终结符的 FIRST 集、FOLLOW 集和各候选式的 SELECT 集；\n（2）构造 LL(1) 预测分析表并判断是否为 LL(1) 文法；\n（3）给出输入 $accb\\#$ 的预测分析过程，写明栈顶方向。",
+        "options": [],
+        "images": [],
+        "answer": "（1）$\\mathrm{FIRST}(S)=\\{a\\}$，$\\mathrm{FIRST}(A)=\\{c,\\varepsilon\\}$；$\\mathrm{FOLLOW}(S)=\\{\\#\\}$，$\\mathrm{FOLLOW}(A)=\\{b\\}$。SELECT：$S\\to aAb$ 为 $\\{a\\}$；$A\\to cA$ 为 $\\{c\\}$；$A\\to\\varepsilon$ 为 $\\{b\\}$。\n（2）非空表项：$M[S,a]=S\\to aAb$，$M[A,c]=A\\to cA$，$M[A,b]=A\\to\\varepsilon$，其余报错。同一左部各候选式的 SELECT 集互不相交，故是 LL(1) 文法。\n（3）分析过程（栈顶在右）：\n| 栈 | 剩余输入 | 动作 |\n|---|---|---|\n| #S | accb# | S→aAb |\n| #bAa | accb# | 匹配 a |\n| #bA | ccb# | A→cA |\n| #bAc | ccb# | 匹配 c |\n| #bA | cb# | A→cA |\n| #bAc | cb# | 匹配 c |\n| #bA | b# | A→ε |\n| #b | b# | 匹配 b |\n| # | # | 接受 |",
+        "analysis": "FIRST：$S$ 唯一候选式以 $a$ 开头；$A$ 的两候选式分别以 $c$ 开头和可空，所以 $\\mathrm{FIRST}(A)=\\{c,\\varepsilon\\}$。\nFOLLOW：$S$ 是开始符号，加入 $\\#$；$A$ 在 $S\\to aAb$ 中后面紧跟 $b$，故 $b\\in\\mathrm{FOLLOW}(A)$。此外 $A$ 还可出现在 $A\\to cA$ 末尾，需把 $\\mathrm{FOLLOW}(A)$ 传给自身，不增加新符号。\nSELECT：对不可空候选式取 FIRST；对 $A\\to\\varepsilon$ 取 $\\mathrm{FOLLOW}(A)=\\{b\\}$。三集合 $\\{a\\},\\{c\\},\\{b\\}$ 两两不交，故无冲突。\n预测分析时栈顶在右，展开 $A\\to cA$ 要把 $cA$ 逆序压栈（先压 $A$ 再压 $c$），所以栈顶始终是最左待匹配符号。",
+        "keyPointIds": [
+          "ch05-kp03",
+          "ch05-kp04"
+        ]
+      },
+      {
+        "id": "q-examB-001",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "语言连接",
+          "集合基数"
+        ],
+        "stem": "设 $L_1=\\{a,ab\\}$，$L_2=\\{\\varepsilon,b\\}$，则 $|L_1L_2|$ 为（ ）。",
+        "options": [
+          "A. 2",
+          "B. 3",
+          "C. 4",
+          "D. 5"
+        ],
+        "images": [],
+        "answer": "B",
+        "analysis": "逐对连接：$a\\varepsilon=a$，$ab\\varepsilon=ab$，$a b=ab$，$abb=abb$。集合去重后 $L_1L_2=\\{a,ab,abb\\}$，基数为 3。易错点是忘记 $L_2$ 含 $\\varepsilon$ 以及 $ab$ 的两种生成方式只算一次。",
+        "keyPointIds": [
+          "ch02-kp01"
+        ]
+      },
+      {
+        "id": "q-examB-002",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "左递归",
+          "递归类型"
+        ],
+        "stem": "文法 $S\\to Sa\\mid b$ 的递归类型是（ ）。",
+        "options": [
+          "A. 直接左递归",
+          "B. 直接右递归",
+          "C. 无递归",
+          "D. 仅间接右递归"
+        ],
+        "images": [],
+        "answer": "A",
+        "analysis": "产生式 $S\\to Sa$ 的右部以左部非终结符 $S$ 本身开头，故为直接左递归。右递归应形如 $S\\to aS$；间接左递归需经过其他非终结符绕回，如 $S\\to Aa,\\ A\\to S$。",
+        "keyPointIds": [
+          "ch02-kp06",
+          "ch02-kp09"
+        ]
+      },
+      {
+        "id": "q-examB-003",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "文法化简",
+          "有用符号"
+        ],
+        "stem": "文法化简中“有用符号”必须满足（ ）。",
+        "options": [
+          "A. 仅可达",
+          "B. 仅能生成终结符串",
+          "C. 仅出现在左部",
+          "D. 可达且能参与完整句子推导"
+        ],
+        "images": [],
+        "answer": "D",
+        "analysis": "有用符号需同时满足两个条件：从开始符号可达，且能推导出终结符串（可终止）。只满足一个仍是无用符号：不可达的符号不会出现在任何句子推导中；不可终止的符号会使含它的句型永远推不出句子。",
+        "keyPointIds": [
+          "ch02-kp08"
+        ]
+      },
+      {
+        "id": "q-examB-004",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "NFA",
+          "DFA判定"
+        ],
+        "stem": "图 B1 属于哪一类自动机？",
+        "options": [
+          "A. DFA",
+          "B. 不含空边的 NFA，且不是 DFA",
+          "C. 含空边的 NFA",
+          "D. 非有限自动机"
+        ],
+        "images": [
+          "images/50007477dfe12034-page-001.png"
+        ],
+        "answer": "B",
+        "analysis": "图中没有 $\\varepsilon$ 边，故不是含空边 NFA。但状态 $s$ 在输入 1 上有两个后继 $s$ 和 $t$，转移不唯一，因此不是 DFA，只能是不含空边的 NFA。",
+        "keyPointIds": [
+          "ch03-kp04",
+          "ch03-kp03"
+        ]
+      },
+      {
+        "id": "q-examB-005",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "DFA最小化",
+          "初始划分"
+        ],
+        "stem": "最小化一个完整 DFA 时，通常采用的初始划分是（ ）。",
+        "options": [
+          "A. 初态与非初态",
+          "B. 终态与非终态",
+          "C. 按入度划分",
+          "D. 每个状态单独一组"
+        ],
+        "images": [],
+        "answer": "B",
+        "analysis": "DFA 最小化用等价类划分：先按“是否终态”分成两组，因为终态接受空串、非终态不接受，必然不等价。之后不断用各输入符号的后继所属组细化，直到稳定。按初态划分、按入度划分都不是标准算法。",
+        "keyPointIds": [
+          "ch03-kp06"
+        ]
+      },
+      {
+        "id": "q-examB-006",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "NFA运行",
+          "状态集合"
+        ],
+        "stem": "图 B1 读完 11 后，所有可能所在状态组成的集合是（ ）。",
+        "options": [
+          "A. $\\{u\\}$",
+          "B. $\\{s,t\\}$",
+          "C. $\\{t,u\\}$",
+          "D. $\\{s,t,u\\}$"
+        ],
+        "images": [
+          "images/50007477dfe12034-page-001.png"
+        ],
+        "answer": "D",
+        "analysis": "从初态 $s$ 读第一个 1：可留在 $s$，也可到 $t$，得 $\\{s,t\\}$。再读第二个 1：$s$ 仍可留在 $s$ 或到 $t$；$t$ 可到 $u$，故得 $\\{s,t,u\\}$。NFA 跟踪的是“所有可能状态”，不能只取一条路径。",
+        "keyPointIds": [
+          "ch03-kp04"
+        ]
+      },
+      {
+        "id": "q-examB-007",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "FOLLOW集",
+          "结束标记"
+        ],
+        "stem": "$\\mathrm{FOLLOW}(A)$ 中可能出现但不会出现在任何候选式 FIRST 集中的符号是（ ）（$\\#$ 不属于文法字母表）。",
+        "options": [
+          "A. $a$",
+          "B. $b$",
+          "C. $\\varepsilon$",
+          "D. $\\#$"
+        ],
+        "images": [],
+        "answer": "D",
+        "analysis": "$\\#$ 是输入结束标记，只为开始符号的 FOLLOW 集引入，用来指示分析结束；它不是文法字母表中的符号，不会出现在任何候选式的 FIRST 集中。$\\varepsilon$ 不是输入符号，通常不列入 FOLLOW；$a,b$ 可同时出现在两处。",
+        "keyPointIds": [
+          "ch05-kp03"
+        ]
+      },
+      {
+        "id": "q-examB-008",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "LR分析表",
+          "GOTO表"
+        ],
+        "stem": "LR 分析器中 GOTO 表的列对应（ ）。",
+        "options": [
+          "A. 非终结符",
+          "B. 终结符",
+          "C. 状态编号",
+          "D. 产生式编号"
+        ],
+        "images": [],
+        "answer": "A",
+        "analysis": "ACTION 表的列是终结符及结束标记，元素为移进、归约、接受、报错；GOTO 表的列是非终结符，元素为归约后要转入的状态。行都是当前状态编号。",
+        "keyPointIds": [
+          "ch05-kp06"
+        ]
+      },
+      {
+        "id": "q-examB-009",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "SLR(1)",
+          "归约"
+        ],
+        "stem": "SLR(1) 中，项目 $A\\to\\alpha\\cdot$（非增广产生式）在哪些列填归约？",
+        "options": [
+          "A. 所有非终结符列",
+          "B. $\\mathrm{FIRST}(A)$",
+          "C. $\\mathrm{FOLLOW}(A)$",
+          "D. 仅结束标记列"
+        ],
+        "images": [],
+        "answer": "C",
+        "analysis": "SLR(1) 对归约项目 $A\\to\\alpha\\cdot$ 使用产生式左部非终结符的 FOLLOW 集：仅当当前输入符号 $a\\in\\mathrm{FOLLOW}(A)$ 时，才在 ACTION 表的 $a$ 列填归约。这样可避免把 $A$ 归约到不可能紧跟其后的上下文。",
+        "keyPointIds": [
+          "ch05-kp07"
+        ]
+      },
+      {
+        "id": "q-examB-010",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "最长匹配",
+          "标识符"
+        ],
+        "stem": "若一种词法规则采用最长匹配，则标识符规则扫描 abc12 后紧接空格时，应输出（ ）。",
+        "options": [
+          "A. a、b、c 三个标识符",
+          "B. 一个 abc12 标识符",
+          "C. abc 和 12 两个 token",
+          "D. 空串 token"
+        ],
+        "images": [],
+        "answer": "B",
+        "analysis": "最长匹配（maximal munch）要求在当前起点选择能匹配的最长前缀。标识符通常允许字母开头、后接字母或数字，故 abc12 整体是一个合法标识符，不会被拆成 abc 与 12。",
+        "keyPointIds": [
+          "ch04-kp06",
+          "ch04-kp02"
+        ]
+      },
+      {
+        "id": "q-examB-011",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "多选题",
+        "difficulty": 3,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "NFA",
+          "语言识别",
+          "子集构造"
+        ],
+        "stem": "关于图 B1，正确的说法有（ ）。",
+        "options": [
+          "A. 它识别所有含子串 11 的二进制串",
+          "B. 输入 101 被接受",
+          "C. 输入 0110 被接受",
+          "D. 确定化时，含 u 的可达子集为终态"
+        ],
+        "images": [
+          "images/50007477dfe12034-page-001.png"
+        ],
+        "answer": "ACD",
+        "analysis": "图 B1 从 $s$ 读 1 可留在 $s$ 或到 $t$，$t$ 读 1 到终态 $u$，且 $u$ 自环，因此存在接受路径当且仅当串中出现子串 11，A 正确。101 中只有一个 1，无法到达 $u$，B 错。0110 含 11，可经 $s\\to t\\to u$ 接受，C 正确。NFA 确定化时含 $u$ 的子集代表存在到达终态的路径，应标为终态，D 正确。",
+        "keyPointIds": [
+          "ch03-kp04",
+          "ch03-kp05"
+        ]
+      },
+      {
+        "id": "q-examB-012",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "乔姆斯基层级",
+          "空串约定"
+        ],
+        "stem": "关于四类文法，下列说法正确的有（ ）。",
+        "options": [
+          "A. 3 型语言类包含于 2 型语言类",
+          "B. 2 型语言类包含于 1 型语言类（按统一空串约定）",
+          "C. 任意 0 型语言都能由有限自动机识别",
+          "D. 3 型文法可采用统一右线性形式"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "乔姆斯基层级满足 3 型 $\\subseteq$ 2 型 $\\subseteq$ 1 型 $\\subseteq$ 0 型（统一允许开始符号的空产生式后包含关系成立），故 A、B 正确。有限自动机只识别正则语言（3 型），而 0 型是递归可枚举语言，远大于正则语言，C 错。3 型文法可统一写成右线性 $A\\to aB$ 或 $A\\to a$ 的形式（允许空串时再加特例），D 正确。",
+        "keyPointIds": [
+          "ch02-kp07"
+        ]
+      },
+      {
+        "id": "q-examB-013",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "文法化简",
+          "单产生式"
+        ],
+        "stem": "在标准文法化简过程中，可能需要进行的操作有（ ）。",
+        "options": [
+          "A. 消除不生成终结符串的符号",
+          "B. 消除不可达符号",
+          "C. 消除单产生式",
+          "D. 删除所有含递归的产生式"
+        ],
+        "images": [],
+        "answer": "ABC",
+        "analysis": "标准化简包括：删除不能推出终结符串的非终结符及其产生式；删除从开始符号不可达的符号；消除 $A\\to B$ 型单产生式；以及消除无用（不可终止）产生式。递归（尤其右递归）是生成无限语言的正常手段，不能一概删除，D 错。",
+        "keyPointIds": [
+          "ch02-kp08"
+        ]
+      },
+      {
+        "id": "q-examB-014",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "闭包",
+          "空集"
+        ],
+        "stem": "集合 $\\varnothing^*=$______。",
+        "options": [],
+        "images": [],
+        "answer": "{ε}",
+        "analysis": "任何集合的零次幂都定义为 $\\{\\varepsilon\\}$，即 $L^0=\\{\\varepsilon\\}$。因此 $\\varnothing^*=\\varnothing^0\\cup\\varnothing^1\\cup\\cdots=\\{\\varepsilon\\}\\cup\\varnothing=\\{\\varepsilon\\}$。空集的闭包不是空集。",
+        "keyPointIds": [
+          "ch02-kp01"
+        ]
+      },
+      {
+        "id": "q-examB-015",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "文法语言",
+          "正则表达式"
+        ],
+        "stem": "文法 $S\\to aS\\mid b$ 生成的语言的正则表达式是______。",
+        "options": [],
+        "images": [],
+        "answer": "a*b",
+        "analysis": "$S\\to aS$ 可在左侧不断生成任意多个 $a$，最后必须用 $S\\to b$ 收尾，因此语言为 $\\{a^nb\\mid n\\ge0\\}$，正则表达式 $a^*b$。注意 $a$ 必须全部在 $b$ 之前，不能写成 $(a|b)^*$。",
+        "keyPointIds": [
+          "ch03-kp07"
+        ]
+      },
+      {
+        "id": "q-examB-016",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "NFA转移",
+          "状态集合"
+        ],
+        "stem": "图 B1 中，$\\delta(s,1)=$______。",
         "options": [],
         "images": [
-          "images/b483905eff919186-page-033.png"
+          "images/50007477dfe12034-page-001.png"
         ],
-        "answer": "（1）消除左递归：$S\\to(L)\\mid a$，$L\\to SL'$，$L'\\to,SL'\\mid\\varepsilon$。递归子程序：$S$ 读 '(' 则调用 $L$ 再匹配 ')'，读 'a' 则匹配；$L$ 先调用 $S$，再调用 $L'$；$L'$ 读 ',' 则匹配后调用 $S$、再调用 $L'$，否则返回。\n（2）是 LL(1)。SELECT：$S\\to(L)$ 为 $\\{(\\}$，$S\\to a$ 为 $\\{a\\}$；$L\\to SL'$ 为 $\\{a,(\\}$；$L'\\to,SL'$ 为 $\\{,\\}$；$L'\\to\\varepsilon$ 为 $\\{)\\}$。预测分析表：$M[S,(]=S\\to(L)$，$M[S,a]=S\\to a$；$M[L,(]=M[L,a]=L\\to SL'$；$M[L',,]=L'\\to,SL'$；$M[L',)]=L'\\to\\varepsilon$。\n（3）$(a,a)\\$$：展开 $S\\to(L)$，匹配 '('；$L\\to SL'$，$S\\to a$ 匹配 a；$L'\\to,SL'$ 匹配逗号；$S\\to a$ 匹配 a；$L'\\to\\varepsilon$；匹配 ')'；接受。该串是句子。",
-        "analysis": "原文法 $L\\to L,S\\mid S$ 是直接左递归，标准改写为 $L\\to SL'$、$L'\\to,SL'\\mid\\varepsilon$，把“先 S 再若干 ,S”的列表结构显式化。\n递归子程序法中，每个非终结符对应一个过程，过程内按 SELECT 集选择分支：$S$ 看首符号是 '(' 还是 'a'；$L'$ 看是否是 ','，否则按空产生式返回。\n判断 LL(1)：五条产生式的 SELECT 集分别为 $\\{(\\},\\{a\\},\\{a,(\\},\\{,\\},\\{)\\}$，同一左部不交。分析 $(a,a)$ 时栈顶在右，展开 $L\\to SL'$ 要把 $L'$ 先压栈、$S$ 后压，保证先处理 $S$。",
+        "answer": "{s, t}",
+        "analysis": "在 NFA 中 $\\delta$ 的值是状态集合。从 $s$ 读 1 有两条边：一条自环回 $s$，一条到 $t$，所以 $\\delta(s,1)=\\{s,t\\}$。这也正说明该自动机不是 DFA。",
+        "keyPointIds": [
+          "ch03-kp04"
+        ]
+      },
+      {
+        "id": "q-examB-017",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "LL(1)",
+          "多重定义"
+        ],
+        "stem": "若预测分析表的同一表项需填入两条不同产生式，则该文法______LL(1) 文法。",
+        "options": [],
+        "images": [],
+        "answer": "不是",
+        "analysis": "LL(1) 文法的充要条件是预测分析表每个表项至多一条产生式（无多重定义）。同一表项出现两条产生式说明存在 SELECT 集冲突，分析器无法唯一确定展开哪条候选式，故不是 LL(1)。",
         "keyPointIds": [
           "ch05-kp04"
         ]
       },
       {
-        "id": "q-ch05-028",
+        "id": "q-examB-018",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "活前缀",
+          "LR分析"
+        ],
+        "stem": "LR 分析中，栈内文法符号串是某个右句型的______前缀。",
+        "options": [],
+        "images": [],
+        "answer": "活",
+        "analysis": "LR 分析栈中始终保存一个规范句型的活前缀：它不超过该句型句柄的末端，因而不会把句柄的一部分移出栈。识别活前缀正是 LR 分析器构造 DFA 的目的。",
+        "keyPointIds": [
+          "ch05-kp05"
+        ]
+      },
+      {
+        "id": "q-examB-019",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "DFA最小化",
+          "等价类"
+        ],
+        "stem": "两个 DFA 状态只要在每个输入符号上都转向同一划分组，就可在任何粗划分中立即认定等价。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "错误",
+        "analysis": "划分细化是一个迭代过程：在当前粗划分下同组只说明“暂时不能区分”，还必须继续检查后继是否落在同一组，直到划分稳定。若后继组后来又分裂，原状态也可能被分开。因此不能在任何粗划分中立即认定等价。",
+        "keyPointIds": [
+          "ch03-kp06"
+        ]
+      },
+      {
+        "id": "q-examB-020",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "正规文法",
+          "左线性",
+          "右线性"
+        ],
+        "stem": "正规文法的每条产生式都可以任意混用左线性和右线性形式，仍保证语言正则。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "错误",
+        "analysis": "左线性与右线性分别定义正则语言，但同一文法中任意混用可能生成非正则语言。反例：$S\\to aA\\mid\\varepsilon,\\ A\\to Sb$ 混用右线性与左线性，可生成 $\\{a^nb^n\\}$，不是正则语言。正规文法要求统一采用一种线性形式。",
+        "keyPointIds": [
+          "ch02-kp07"
+        ]
+      },
+      {
+        "id": "q-examB-021",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "判断题",
+        "difficulty": 1,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "二义性",
+          "LR文法"
+        ],
+        "stem": "二义性文法一定不是 LR(1) 文法。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "正确",
+        "analysis": "所有 LR 文法（LR(0)、SLR(1)、LALR(1)、LR(1)）都是无二义性文法：LR 分析对每个句子至多给出一个规范归约序列，也就至多一棵语法树。因此二义性文法不可能属于任何 LR 类。",
+        "keyPointIds": [
+          "ch05-kp08"
+        ]
+      },
+      {
+        "id": "q-examB-022",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "推导",
+          "语法树"
+        ],
+        "stem": "同一语法树可以对应不同顺序的一般推导。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "正确",
+        "analysis": "语法树只规定父子展开关系，不规定各分支的展开先后。对于互不依赖的非终结符，先展开哪一个都可以，因而同一棵树可对应多个一般推导；但最左推导和最右推导各自唯一。",
+        "keyPointIds": [
+          "ch02-kp03",
+          "ch02-kp04"
+        ]
+      },
+      {
+        "id": "q-examB-023",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "NFA接受",
+          "存在性"
+        ],
+        "stem": "图 B1 对 11 有一条路径未到达终态，因此必须拒绝 11。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [
+          "images/50007477dfe12034-page-001.png"
+        ],
+        "answer": "错误",
+        "analysis": "NFA 的接受准则是“存在一条到达终态的路径”，而不是“所有路径都到达终态”。11 可走 $s\\xrightarrow{1}t\\xrightarrow{1}u$，$u$ 是终态，因此 11 被接受；未到终态的那条路径不影响结论。",
+        "keyPointIds": [
+          "ch03-kp04"
+        ]
+      },
+      {
+        "id": "q-examB-024",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "文法化简",
+          "空产生式",
+          "单产生式",
+          "正则表达式"
+        ],
+        "stem": "文法为 $S\\to AB\\mid a,\\ A\\to aA\\mid\\varepsilon,\\ B\\to b,\\ C\\to cC,\\ D\\to d$，开始符号为 $S$。\n（1）按“先去不生成符号，再去不可达符号”的顺序化简，写出各阶段保留的文法；\n（2）在化简结果上消除空产生式和单产生式，保持语言不变；\n（3）给出原文法语言的正则表达式，并判断空串是否属于该语言。",
+        "options": [],
+        "images": [],
+        "answer": "（1）能生成终结符串的非终结符为 $S,A,B,D$，$C$ 不能生成（$C\\to cC$ 无限递归），删除 $C\\to cC$。此时从 $S$ 可达的非终结符为 $S,A,B$，$D$ 不可达，删除 $D\\to d$。结果为 $S\\to AB\\mid a,\\ A\\to aA\\mid\\varepsilon,\\ B\\to b$。\n（2）$A$ 可空，$S$ 不可空。消除空产生式：$S\\to AB\\mid B\\mid a$，$A\\to aA\\mid a$，$B\\to b$。再消除单产生式 $S\\to B$：$S\\to AB\\mid b\\mid a,\\ A\\to aA\\mid a,\\ B\\to b$。\n（3）语言为 $\\{a^nb\\mid n\\ge0\\}\\cup\\{a\\}$，正则表达式 $a^*b\\mid a$。空串不属于该语言：$AB$ 分支至少生成一个 $b$，另一分支生成 $a$。",
+        "analysis": "第一步的关键是“可终止性”：$C$ 的产生式右部仍含 $C$，无法在有限步推出终结符串，故 $C$ 不可终止。删除 $C$ 后 $D\\to d$ 虽可终止，但从 $S$ 不可达，也要删除。\n消空产生式时要考虑每个可空非终结符在右部的出现：$S\\to AB$ 中 $A$ 可空，因此补充 $S\\to B$（保留 $A$ 的版本）；$A\\to aA$ 中末尾 $A$ 可空，补充 $A\\to a$。\n单产生式 $S\\to B$ 用 $B$ 的产生式右部替换，得到 $S\\to b$。最终文法无空产生式、无单产生式，且语言不变。\n$n=0$ 时 $AB$ 生成 $b$，所以 $b$ 属于语言；空串没有产生式能直接或间接生成，故不属于。",
+        "keyPointIds": [
+          "ch02-kp08",
+          "ch02-kp02"
+        ]
+      },
+      {
+        "id": "q-examB-025",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
+        "tags": [
+          "NFA",
+          "子集构造法",
+          "右线性文法",
+          "DFA运行"
+        ],
+        "stem": "目标语言为 $L=a(a\\mid b)^*b$。图 B2（见试卷第 3 页）是识别该语言的 NFA 骨架，$\\alpha,\\beta$ 各为一个待填终结符。\n（1）填出 $\\alpha,\\beta$，给出 NFA 转移表，并说明输入 $ab$ 如何被接受；\n（2）用子集法确定化，列出可达子集、初态与终态，并画完整 DFA 状态图；\n（3）给出与图 B2 等价的右线性文法；\n（4）用所构造 DFA 跟踪输入 $abb$、$aba$，列出状态序列及接受结果。",
+        "options": [],
+        "images": [
+          "images/50007477dfe12034-page-003.png"
+        ],
+        "answer": "（1）$\\alpha=a$，$\\beta=b$。转移表：$q_0\\xrightarrow{a}\\{q_1\\}$，$q_0\\xrightarrow{b}\\varnothing$；$q_1\\xrightarrow{a}\\{q_1\\}$，$q_1\\xrightarrow{b}\\{q_1,q_2\\}$；$q_2$ 无转移。$ab$：$q_0\\xrightarrow{a}q_1\\xrightarrow{b}q_2$（终态），接受。\n（2）$X=\\{q_0\\}$，$Y=\\{q_1\\}$，$Z=\\{q_1,q_2\\}$，$D=\\varnothing$；初态 $X$，终态 $Z$。转移：$X\\xrightarrow{a}Y,X\\xrightarrow{b}D$；$Y\\xrightarrow{a}Y,Y\\xrightarrow{b}Z$；$Z\\xrightarrow{a}Y,Z\\xrightarrow{b}Z$；$D\\xrightarrow{a,b}D$。\n（3）右线性文法：$S\\to aA$，$A\\to aA\\mid bA\\mid bB$，$B\\to\\varepsilon$（可简写为 $S\\to aA,\\ A\\to aA\\mid bA\\mid b$）。\n（4）$abb$：$X\\xrightarrow{a}Y\\xrightarrow{b}Z\\xrightarrow{b}Z$，接受；$aba$：$X\\xrightarrow{a}Y\\xrightarrow{b}Z\\xrightarrow{a}Y$，拒绝。",
+        "analysis": "语言 $a(a|b)^*b$ 要求首字符 $a$、末字符 $b$、中间任意。骨架中 $q_0$ 只能读 $a$ 到 $q_1$，故 $\\alpha=a$；$q_1$ 读 $a$ 自环、读 $b$ 时既可继续留在 $q_1$（把 $b$ 当中间字符），也可进入 $q_2$（把 $b$ 当末尾），所以 $\\beta=b$ 且 $q_1$ 的 $b$ 转移有两个目标。\n子集构造要特别处理 $q_1$ 读 $b$：$\\delta(\\{q_1\\},b)=\\{q_1,q_2\\}=Z$，这是唯一的终态子集。$Z$ 读 $a$ 回到 $Y$，说明末尾 $b$ 之后若再读 $a$ 就不再是末尾，需重新等待下一个 $b$；$Z$ 读 $b$ 保持 $Z$，因为最后一个 $b$ 可不断后移。\n右线性文法按“状态即非终结符、终态可推出 $\\varepsilon$”构造：$q_0\\to a q_1$，$q_1\\to a q_1\\mid b q_1\\mid b q_2$，$q_2\\to\\varepsilon$。\n跟踪时严格按转移表走，$aba$ 最终停在非终态 $Y$，故拒绝。",
+        "keyPointIds": [
+          "ch03-kp07",
+          "ch03-kp05",
+          "ch03-kp03"
+        ]
+      },
+      {
+        "id": "q-examB-026",
         "chapterId": "ch05",
         "chapterTitle": "第5章 语法分析",
         "type": "计算与构造题",
         "difficulty": 3,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "source": "试卷B.pdf + 参考答案.pdf",
+        "examSet": "exam-B",
         "tags": [
+          "LR(0)项目集",
           "SLR(1)",
           "分析表",
           "语法分析过程"
         ],
-        "stem": "已知文法 $A\\to aAd\\mid aAb\\mid\\varepsilon$，判断该文法是否是 SLR(1) 文法，若是构造相应分析表，并对输入串 $ab\\#$ 给出分析过程。",
+        "stem": "增广文法为 $S'\\to S$，编号产生式为 (1) $S\\to Aa$，(2) $S\\to b$，(3) $A\\to b$。\n（1）构造 LR(0) 项目集规范族，并画出项目集 DFA 状态图；\n（2）说明它不是 LR(0) 文法，并构造 SLR(1) 的 ACTION/GOTO 表；\n（3）写出对输入 $ba\\#$ 的 SLR 分析过程。",
         "options": [],
-        "images": [
-          "images/b483905eff919186-page-034.png",
-          "images/b483905eff919186-page-035.png"
-        ],
-        "answer": "是 SLR(1) 文法。增广文法：$A'\\to A$，$A\\to aAd\\mid aAb\\mid\\varepsilon$。FOLLOW(A)={b,d,#}。项目集：$I_0=\\{A'\\to\\cdot A,A\\to\\cdot aAd,A\\to\\cdot aAb,A\\to\\cdot\\}$；$I_1=\\{A'\\to A\\cdot\\}$；$I_2=\\{A\\to a\\cdot Ad,A\\to a\\cdot Ab,A\\to\\cdot aAd,A\\to\\cdot aAb,A\\to\\cdot\\}$；$I_3=\\{A\\to aA\\cdot d,A\\to aA\\cdot b\\}$；$I_4=\\{A\\to aAd\\cdot\\}$；$I_5=\\{A\\to aAb\\cdot\\}$。$I_2$ 中移进 a 与按 $A\\to\\varepsilon$ 归约的列（b,d,#）不重叠；$I_3$ 按 d/b 移进，无冲突，故是 SLR(1)。\n分析 $ab\\#$：0 读 a 移进到 2；在 2 遇 b 用 $A\\to\\varepsilon$ 归约，GOTO(2,A)=3；在 3 读 b 移进到 5；用 $A\\to aAb$ 归约，弹栈后 GOTO(0,A)=1；在 1 遇 # 接受。",
-        "analysis": "该文法生成 $a^n\\alpha^n$，其中每个 $\\alpha$ 独立取 b 或 d（因为每层可选择 $aAd$ 或 $aAb$）。$A\\to\\varepsilon$ 是递归的基始。\nSLR 冲突检查：$I_2$ 同时有移进项目（圆点后 a）和归约项目 $A\\to\\cdot$。归约只在 FOLLOW(A)={b,d,#} 列进行，而移进只在 a 列，二者不重叠；$I_3$ 只有移进 d、b，也无冲突。因此可用 SLR(1)。\n分析 $ab$ 时，先读入 a，在看到 b 时选择用空产生式归约出内层 A，再用 $A\\to aAb$ 归约出整个 A，最后接受。注意空归约的时机由展望符 b 决定。",
+        "images": [],
+        "answer": "（1）$I_0=\\{S'\\to\\cdot S,\\ S\\to\\cdot Aa,\\ S\\to\\cdot b,\\ A\\to\\cdot b\\}$；$I_1=\\{S'\\to S\\cdot\\}$；$I_2=\\{S\\to A\\cdot a\\}$；$I_3=\\{S\\to b\\cdot,\\ A\\to b\\cdot\\}$；$I_4=\\{S\\to Aa\\cdot\\}$。转移：$I_0\\xrightarrow{S}I_1$，$I_0\\xrightarrow{A}I_2$，$I_0\\xrightarrow{b}I_3$，$I_2\\xrightarrow{a}I_4$。\n（2）$I_3$ 同时含两个归约项目 $S\\to b\\cdot$ 与 $A\\to b\\cdot$，在 LR(0) 下产生归约/归约冲突，故不是 LR(0) 文法。$\\mathrm{FOLLOW}(S)=\\{\\#\\}$，$\\mathrm{FOLLOW}(A)=\\{a\\}$。SLR 表：\n| 状态 | a | b | # | S | A |\n|---|---|---|---|---|---|\n| 0 |  | s3 |  | 1 | 2 |\n| 1 |  |  | acc |  |  |\n| 2 | s4 |  |  |  |  |\n| 3 | r3 |  | r2 |  |  |\n| 4 |  |  | r1 |  |  |\n无冲突，故是 SLR(1) 文法。\n（3）$ba\\#$：状态栈 0，输入 ba#，移进 s3；0,3 归约 r3（$A\\to b$），GOTO 2；0,2 遇 a 移进 s4；0,2,4 归约 r1（$S\\to Aa$），GOTO 1；0,1 遇 # 接受。",
+        "analysis": "LR(0) 项目集构造从 $I_0$ 开始：对圆点后的非终结符 $S,A$ 求闭包，加入它们的所有产生式项目；对圆点后的终结符 $b$ 及非终结符 $S,A$ 分别求 GOTO。注意 $S\\to\\cdot b$ 与 $A\\to\\cdot b$ 都会在读到 $b$ 后进入同一个状态 $I_3$，于是两个归约项目同处一态。\nLR(0) 归约不看展望符，$I_3$ 在两个项目间无法选择，故冲突。SLR(1) 用 FOLLOW 区分：$S\\to b\\cdot$ 只在 # 列归约（FOLLOW(S)），$A\\to b\\cdot$ 只在 a 列归约（FOLLOW(A)），两列不重叠，冲突消除。\n分析 $ba\\#$：$b$ 归约为 $A$ 而不是 $S$，因为下一个输入是 $a$，属于 FOLLOW(A)；若下一个是 # 则应归约为 $S$。这正是 SLR 展望符的作用。",
         "keyPointIds": [
-          "ch05-kp07",
-          "ch05-kp08",
+          "ch05-kp06",
+          "ch05-kp07"
+        ]
+      },
+      {
+        "id": "q-examC-001",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "语言平方",
+          "连接"
+        ],
+        "stem": "若 $L=\\{ab\\}$，则 $L^2$ 是（ ）。",
+        "options": [
+          "A. $\\{aabb\\}$",
+          "B. $\\{abab\\}$",
+          "C. $\\{ab,abab\\}$",
+          "D. $\\{a,b\\}$"
+        ],
+        "images": [],
+        "answer": "B",
+        "analysis": "$L^2=L\\cdot L=\\{ab\\}\\cdot\\{ab\\}=\\{abab\\}$。注意 $L^2$ 不是把串内字符翻倍（那是 $\\{aabb\\}$），而是两个串首尾连接；$L^2$ 也不包含 $L^1$ 的串。",
+        "keyPointIds": [
+          "ch02-kp01"
+        ]
+      },
+      {
+        "id": "q-examC-002",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "右递归",
+          "产生式"
+        ],
+        "stem": "下列产生式中，直接体现右递归的是（ ）。",
+        "options": [
+          "A. $A\\to Aa$",
+          "B. $A\\to aB$",
+          "C. $A\\to aA$",
+          "D. $A\\to Ba$"
+        ],
+        "images": [],
+        "answer": "C",
+        "analysis": "右递归要求左部非终结符出现在右部的最右端，形如 $A\\to\\alpha A$。$A\\to aA$ 符合。$A\\to Aa$ 是左递归；$A\\to aB$ 与 $A\\to Ba$ 中的 $B$ 不是 $A$ 本身，不构成对 $A$ 的直接递归。",
+        "keyPointIds": [
+          "ch02-kp06"
+        ]
+      },
+      {
+        "id": "q-examC-003",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "消除左递归"
+        ],
+        "stem": "对 $A\\to A\\alpha\\mid\\beta$（$\\alpha$ 非空且不含其他左递归），标准消除直接左递归的结果是（ ）。",
+        "options": [
+          "A. $A\\to\\beta A',\\ A'\\to\\alpha A'\\mid\\varepsilon$",
+          "B. $A\\to\\alpha A',\\ A'\\to\\beta$",
+          "C. $A\\to\\beta A$",
+          "D. $A\\to\\alpha\\mid\\beta$"
+        ],
+        "images": [],
+        "answer": "A",
+        "analysis": "标准公式：$A\\to A\\alpha\\mid\\beta$ 改写为 $A\\to\\beta A'$，$A'\\to\\alpha A'\\mid\\varepsilon$。其思想是先用 $\\beta$ 打头，之后重复任意多个 $\\alpha$。可用推导验证：$A\\Rightarrow\\beta A'\\Rightarrow\\beta\\alpha A'\\Rightarrow\\beta\\alpha\\alpha\\Rightarrow\\beta\\alpha^n$，与原文法一致。",
+        "keyPointIds": [
+          "ch02-kp09"
+        ]
+      },
+      {
+        "id": "q-examC-004",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "乔姆斯基层级",
+          "上下文无关语言"
+        ],
+        "stem": "文法 $S\\to aSb\\mid ab$ 生成的语言属于的最小乔姆斯基层级是（ ）。",
+        "options": [
+          "A. 3 型（正则）",
+          "B. 2 型（上下文无关）",
+          "C. 1 型但非 2 型",
+          "D. 0 型但非 1 型"
+        ],
+        "images": [],
+        "answer": "B",
+        "analysis": "该文法生成 $\\{a^nb^n\\mid n\\ge1\\}$。它是上下文无关语言（可由 2 型文法生成），但不是正则语言：有限自动机无法数清 $a$ 与 $b$ 的个数是否相等。因此最小层级是 2 型。",
+        "keyPointIds": [
+          "ch02-kp07"
+        ]
+      },
+      {
+        "id": "q-examC-005",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "正则表达式",
+          "ε-NFA"
+        ],
+        "stem": "与图 C1 等价的正则表达式是（ ）。",
+        "options": [
+          "A. $ab^*$",
+          "B. $(ab)^*$",
+          "C. $a^*b^*$",
+          "D. $a^*b$"
+        ],
+        "images": [
+          "images/f5807d65d6029070-page-001.png"
+        ],
+        "answer": "D",
+        "analysis": "图 C1 中 $r_0$ 经空边到 $r_1$，$r_1$ 读 $a$ 自环可生成任意多个 $a$，再读 $b$ 到终态 $r_2$，故语言为 $a^*b$。$ab^*$ 要求至少一个 $a$ 且 $b$ 可在 $a$ 前重复，$a^*b^*$ 允许无 $b$，$(ab)^*$ 只生成 $ab$ 的重复，均不符。",
+        "keyPointIds": [
+          "ch03-kp02",
+          "ch03-kp04"
+        ]
+      },
+      {
+        "id": "q-examC-006",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "子集构造法",
+          "状态数上界"
+        ],
+        "stem": "若 NFA 有 $n$ 个状态，子集法所得 DFA 状态数的理论上界为（ ）。",
+        "options": [
+          "A. $n$",
+          "B. $n^2$",
+          "C. $2^n$",
+          "D. $n!$"
+        ],
+        "images": [],
+        "answer": "C",
+        "analysis": "子集构造法的每个 DFA 状态对应 NFA 状态集的一个子集，$n$ 个状态共有 $2^n$ 个子集，故理论上界为 $2^n$。实际可达子集往往少得多，但最坏情况可接近该上界。",
+        "keyPointIds": [
+          "ch03-kp05"
+        ]
+      },
+      {
+        "id": "q-examC-007",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "LL(1)",
+          "最左推导"
+        ],
+        "stem": "LL(1) 中的第一个 L 和第二个 L 分别表示（ ）。",
+        "options": [
+          "A. 自左向右扫描、最左推导",
+          "B. 自左向右扫描、最右推导",
+          "C. 最左归约、最左推导",
+          "D. 最右归约、自左向右扫描"
+        ],
+        "images": [],
+        "answer": "A",
+        "analysis": "LL(1) 的第一个 L 表示从左到右扫描输入串，第二个 L 表示构造最左推导；括号中的 1 表示每步向前看一个输入符号。LR 的 L 同样是从左到右扫描，R 表示构造最右推导的逆过程（规范归约）。",
+        "keyPointIds": [
           "ch05-kp04"
         ]
       },
       {
-        "id": "q-ch06-028",
-        "chapterId": "ch06",
-        "chapterTitle": "第6章 符号表与语法制导翻译",
-        "type": "计算与构造题",
-        "difficulty": 2,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "id": "q-examC-008",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "单选题",
+        "difficulty": 3,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
         "tags": [
-          "SDD",
-          "综合属性",
-          "括号匹配"
+          "LR(1)闭包",
+          "展望符"
         ],
-        "stem": "文法 $G$ 的产生式如下：$S\\to a\\mid(L)$，$L\\to L,S\\mid S$。试写出一个语法制导定义（SDD），使其输出配对括号的个数。",
-        "options": [],
-        "images": [
-          "images/b483905eff919186-page-043.png"
+        "stem": "LR(1) 闭包中由 $[A\\to\\alpha\\cdot B\\beta,a]$ 引入 $[B\\to\\cdot\\gamma,b]$ 时，$b$ 来自（ ）。",
+        "options": [
+          "A. $\\mathrm{FOLLOW}(A)$",
+          "B. $\\mathrm{FIRST}(\\beta a)$",
+          "C. $\\mathrm{FIRST}(B)$",
+          "D. $\\mathrm{FOLLOW}(B)$"
         ],
-        "answer": "为 $S,L$ 引入综合属性 $h$，表示该符号生成的串中配对括号数：\n$S'\\to S\\ \\{\\mathrm{print}(S.h)\\}$；\n$S\\to a\\ \\{S.h=0\\}$；\n$S\\to(L)\\ \\{S.h=L.h+1\\}$；\n$L\\to L_1,S\\ \\{L.h=L_1.h+S.h\\}$；\n$L\\to S\\ \\{L.h=S.h\\}$。",
-        "analysis": "配对括号只由产生式 $S\\to(L)$ 产生：每用一次该产生式就增加一对括号，内部的 $L$ 可能还含括号，故 $S.h=L.h+1$。$a$ 不含括号，$h=0$。列表 $L\\to L,S$ 把左右两部分的括号数相加，$L\\to S$ 直接传递。所有属性都是综合属性，可在自底向上分析中随归约求值；根产生式打印总计数。",
+        "images": [],
+        "answer": "B",
+        "analysis": "LR(1) 闭包规则：对项目 $[A\\to\\alpha\\cdot B\\beta,a]$，为 $B$ 的每个产生式 $B\\to\\gamma$ 加入 $[B\\to\\cdot\\gamma,b]$，其中 $b\\in\\mathrm{FIRST}(\\beta a)$。若 $\\beta$ 可空，则 $b$ 可能取到 $a$，所以是 $\\mathrm{FIRST}(\\beta a)$ 而不是单独的 FOLLOW。",
         "keyPointIds": [
-          "ch06-kp04",
-          "ch06-kp05",
-          "ch06-kp07"
+          "ch05-kp08"
         ]
       },
       {
-        "id": "q-ch06-029",
-        "chapterId": "ch06",
-        "chapterTitle": "第6章 符号表与语法制导翻译",
-        "type": "计算与构造题",
+        "id": "q-examC-009",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "单选题",
         "difficulty": 2,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
         "tags": [
-          "SDD",
-          "综合属性",
-          "声明语句"
+          "规范LR(1)",
+          "归约列"
         ],
-        "stem": "文法 $G$ 的产生式如下：$P\\to D$；$D\\to D;D\\mid\\mathrm{id}:T\\mid\\mathrm{proc}\\ \\mathrm{id};D;S$。试写出各个产生式的语法制导翻译规则，打印该程序一共声明了多少个 id。",
-        "options": [],
-        "images": [
-          "images/b483905eff919186-page-043.png"
+        "stem": "对于 $[A\\to\\alpha\\cdot,t]$，规范 LR(1) 分析表在何处填该归约（$A$ 非增广开始符号）？",
+        "options": [
+          "A. 所有终结符列",
+          "B. 仅 $\\varepsilon$ 列",
+          "C. 仅 $t$ 列",
+          "D. 全部 GOTO 列"
         ],
-        "answer": "为 $D$ 引入综合属性 $h$，表示 $D$ 中声明的 id 个数：\n$P\\to D\\ \\{\\mathrm{printf}(D.h)\\}$；\n$D\\to D_1;D_2\\ \\{D.h=D_1.h+D_2.h\\}$；\n$D\\to\\mathrm{id}:T\\ \\{D.h=1\\}$；\n$D\\to\\mathrm{proc}\\ \\mathrm{id};D_1;S\\ \\{D.h=D_1.h+1\\}$。",
-        "analysis": "每个 $\\mathrm{id}:T$ 声明一个变量，贡献 1；过程声明 $\\mathrm{proc}\\ \\mathrm{id};D_1;S$ 中，过程名本身也声明了一个 id，加上过程体内 $D_1$ 声明的个数，故 $D.h=D_1.h+1$。并列声明 $D_1;D_2$ 把两部分的计数相加。所有属性为综合属性，可在归约时自底向上计算，最后在 $P\\to D$ 处打印。",
+        "images": [],
+        "answer": "C",
+        "analysis": "规范 LR(1) 只在项目自身的展望符 $t$ 列填归约 $A\\to\\alpha$。这正是 LR(1) 比 SLR(1) 精确的地方：SLR 用整个 FOLLOW(A) 填归约，而 LR(1) 用该状态中项目实际的展望符，能排除无效归约。",
         "keyPointIds": [
-          "ch06-kp04",
-          "ch06-kp07",
-          "ch06-kp05"
+          "ch05-kp08"
         ]
       },
       {
-        "id": "q-ch06-030",
-        "chapterId": "ch06",
-        "chapterTitle": "第6章 符号表与语法制导翻译",
-        "type": "计算与构造题",
+        "id": "q-examC-010",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "单选题",
         "difficulty": 2,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
         "tags": [
-          "属性文法",
-          "标注语法树",
-          "表达式求值"
+          "LALR(1)",
+          "同核心合并"
         ],
-        "stem": "以下是简单表达式（只含加、减运算）计算的一个属性文法（见原页第 43 页图）。试给出表达式 $3+4-5$ 的语法分析树和相应的带标注语法分析树。",
-        "options": [],
-        "images": [
-          "images/b483905eff919186-page-043.png"
+        "stem": "若一个规范 LR(1) 文法的同核心状态合并后无冲突，则该文法（ ）。",
+        "options": [
+          "A. 必是 LR(0)",
+          "B. 必是 LL(1)",
+          "C. 必有二义性",
+          "D. 是 LALR(1)"
         ],
-        "answer": "语法树（左结合）：$E\\to E-T$，左子 $E\\to E+T$（$3+4$），右子 $5$；$E\\to E+T$ 的左子是 $3$，右子是 $4$。带标注树：$3$ 的 $val=3$，$4$ 的 $val=4$，$3+4$ 的 $E.val=7$；$5$ 的 $val=5$，根 $E.val=7-5=2$。",
-        "analysis": "按“先加后减、同级左结合”构造语法树：$3+4-5=(3+4)-5$，所以减法是根，左子树是加法。属性文法通常为 $E\\to E_1+E_2\\ \\{E.val=E_1.val+E_2.val\\}$、$E\\to E_1-E_2\\ \\{E.val=E_1.val-E_2.val\\}$、$E\\to\\mathrm{num}\\ \\{E.val=\\mathrm{num}.lexval\\}$。自底向上标注：叶子 3、4、5 取词法值，加法结点算 7，根算 2。",
+        "images": [],
+        "answer": "D",
+        "analysis": "LALR(1) 文法的定义就是：把规范 LR(1) 项目集中 LR(0) 核心相同的状态合并后，分析表无冲突。因此合并后无冲突即说明该文法是 LALR(1)。它不一定是 LR(0)（LR(0) 更严格），也不一定是 LL(1)（LL(1) 与 LR 类不可简单互推）。",
         "keyPointIds": [
-          "ch06-kp04"
+          "ch05-kp09"
         ]
       },
       {
-        "id": "q-ch08-009",
-        "chapterId": "ch08",
-        "chapterTitle": "第8章 运行时存储与代码优化",
+        "id": "q-examC-011",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "推导",
+          "语法树"
+        ],
+        "stem": "下列关于推导和语法树的说法正确的有（ ）。",
+        "options": [
+          "A. 语法树叶子从左至右给出对应句型",
+          "B. 一般推导顺序不同必然导致不同语法树",
+          "C. 最左推导每步替换最左非终结符",
+          "D. 最右推导的逆过程是规范规约"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "A：语法树的叶子从左到右正是该树的边缘（句型），正确。C：最左推导的定义就是每步展开最左非终结符，正确。D：最右推导（规范推导）的逆过程是规范规约，正确。B：一般推导顺序不同不一定得到不同语法树，互不依赖的分支可按不同顺序展开同一棵树，故 B 错。",
+        "keyPointIds": [
+          "ch02-kp03",
+          "ch02-kp04"
+        ]
+      },
+      {
+        "id": "q-examC-012",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "文法类",
+          "包含关系"
+        ],
+        "stem": "对标准文法类关系，下列包含关系成立的有（ ）。",
+        "options": [
+          "A. $\\mathrm{LR}(0)\\subseteq\\mathrm{SLR}(1)$",
+          "B. $\\mathrm{SLR}(1)\\subseteq\\mathrm{LALR}(1)$",
+          "C. $\\mathrm{LALR}(1)\\subseteq\\mathrm{LR}(1)$",
+          "D. $\\mathrm{LR}(1)\\subseteq\\mathrm{LL}(1)$"
+        ],
+        "images": [],
+        "answer": "ABC",
+        "analysis": "标准包含链：LR(0) $\\subset$ SLR(1) $\\subset$ LALR(1) $\\subset$ LR(1)。每类文法都是前一类在冲突判定上的放宽，故 A、B、C 成立。LL(1) 与 LR(1) 是不同分析方向，LR(1) 并不包含于 LL(1)；事实上 LL(1) 语言类与 LR(1) 语言类的关系是 LL(1) $\\subset$ LR(1)（就文法类而言 LL(1) 文法都是 LR(1) 文法），D 方向反了。",
+        "keyPointIds": [
+          "ch05-kp07",
+          "ch05-kp08",
+          "ch05-kp09"
+        ]
+      },
+      {
+        "id": "q-examC-013",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "词法分析器",
+          "最长匹配"
+        ],
+        "stem": "关于词法分析器，正确的说法有（ ）。",
+        "options": [
+          "A. 可用状态转换表驱动扫描",
+          "B. 标识符与关键字可通过保留字表区分",
+          "C. 最长匹配意味着必须把整个文件识别为一个 token",
+          "D. 跳过注释时仍可更新行号"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "A：词法分析器本质上就是 DFA，可用状态转换表加查表驱动，正确。B：标识符与关键字词形相同，通常先按标识符识别，再查保留字表区分，正确。D：注释中可能含换行，跳过注释时必须累计行号以保证报错位置正确，正确。C：最长匹配只要求在当前位置取可识别的最长前缀，不是把整个文件当一个 token，错误。",
+        "keyPointIds": [
+          "ch04-kp01",
+          "ch04-kp06"
+        ]
+      },
+      {
+        "id": "q-examC-014",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "左递归"
+        ],
+        "stem": "若存在 $A\\Rightarrow^+ A\\alpha$，则称文法关于 $A$ 存在______。",
+        "options": [],
+        "images": [],
+        "answer": "左递归",
+        "analysis": "经过一步或多步推导后，非终结符 $A$ 又能推出以自己开头的串，称为左递归。若 $\\alpha=\\varepsilon$ 且只经一步，则是直接左递归；经过其他非终结符绕回则是间接左递归。",
+        "keyPointIds": [
+          "ch02-kp09"
+        ]
+      },
+      {
+        "id": "q-examC-015",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "SELECT集",
+          "可空候选式"
+        ],
+        "stem": "候选式 $\\alpha$ 可空时，$\\mathrm{SELECT}(A\\to\\alpha)$ 除 $\\mathrm{FIRST}(\\alpha)\\setminus\\{\\varepsilon\\}$ 外，还应并入______。",
+        "options": [],
+        "images": [],
+        "answer": "FOLLOW(A)",
+        "analysis": "若 $\\alpha$ 可空，则 $A$ 可能被替换为空串，此时能跟在 $A$ 后面的输入符号都可以用这条产生式，故 SELECT 集要并入 $\\mathrm{FOLLOW}(A)$。这也是 LL(1) 表中空产生式填入 FOLLOW 列的原因。",
+        "keyPointIds": [
+          "ch05-kp03"
+        ]
+      },
+      {
+        "id": "q-examC-016",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "增广文法",
+          "接受项目"
+        ],
+        "stem": "增广文法的 LR 接受项目在 LR(0) 表示下为______。",
+        "options": [],
+        "images": [],
+        "answer": "S′→S·",
+        "analysis": "增广文法引入 $S'\\to S$，其中 $S'$ 不出现在任何产生式右部。项目 $S'\\to S\\cdot$ 表示已识别完开始符号，输入也到达结束标记，分析器执行接受动作。",
+        "keyPointIds": [
+          "ch05-kp06"
+        ]
+      },
+      {
+        "id": "q-examC-017",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "LALR(1)",
+          "展望符合并"
+        ],
+        "stem": "同核心 LR(1) 项目集合并时，对应项目的展望符集合取______。",
+        "options": [],
+        "images": [],
+        "answer": "并集",
+        "analysis": "合并同核心状态时，两个状态中相同 LR(0) 项目的展望符集合要取并集，才能保留所有可能的归约上下文。合并后展望符变多，可能使原本不冲突的归约重叠，从而产生归约/归约冲突，这正是 LALR(1) 可能强于也不如 LR(1) 的原因。",
+        "keyPointIds": [
+          "ch05-kp09",
+          "ch05-kp08"
+        ]
+      },
+      {
+        "id": "q-examC-018",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "自动机运行",
+          "串长"
+        ],
+        "stem": "图 C1 接受的长度恰为 3 的串是______。",
+        "options": [],
+        "images": [
+          "images/f5807d65d6029070-page-001.png"
+        ],
+        "answer": "aab",
+        "analysis": "图 C1 识别 $a^*b$。长度恰为 3 的串必须由两个 $a$ 后接一个 $b$ 组成，即 aab。长度 1 的串是 b，长度 2 的是 ab，长度 $n\\ge1$ 的是 $a^{n-1}b$。",
+        "keyPointIds": [
+          "ch03-kp04"
+        ]
+      },
+      {
+        "id": "q-examC-019",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "左递归",
+          "二义性"
+        ],
+        "stem": "左递归文法一定是二义性文法。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "错误",
+        "analysis": "左递归只影响自顶向下分析可能无限循环，与二义性无必然联系。反例 $S\\to Sa\\mid b$ 是直接左递归文法，但它生成 $ba^*$，每个句子只有唯一的语法树，是无二义性的。",
+        "keyPointIds": [
+          "ch02-kp06",
+          "ch02-kp09"
+        ]
+      },
+      {
+        "id": "q-examC-020",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "判断题",
+        "difficulty": 1,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "正则表达式",
+          "等价"
+        ],
+        "stem": "两个不同正则表达式可能描述同一个语言。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "正确",
+        "analysis": "正则表达式的语法形式不唯一。例如 $a\\mid a$ 与 $a$ 描述同一语言 $\\{a\\}$，$(a^*)^*$ 与 $a^*$ 也都描述 $\\{a\\}^*$。正则表达式等价是指所代表的正则集相同，而不是书写形式相同。",
+        "keyPointIds": [
+          "ch03-kp02"
+        ]
+      },
+      {
+        "id": "q-examC-021",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "LR(1)",
+          "展望符"
+        ],
+        "stem": "LR(1) 中的展望符参与项目转换时，必须先被输入指针消耗。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "错误",
+        "analysis": "展望符只是“归约后允许紧跟的符号”这一约束信息，用于决定是否归约，并不是项目已识别右部的一部分。项目转换（GOTO）只由圆点后的文法符号驱动，展望符不消耗输入；只有移进动作才消耗输入符号。",
+        "keyPointIds": [
+          "ch05-kp08"
+        ]
+      },
+      {
+        "id": "q-examC-022",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "判断题",
+        "difficulty": 1,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "ε边",
+          "空串"
+        ],
+        "stem": "图 C1 从 $r_0$ 沿空边到 $r_1$ 时，不消耗输入字符。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [
+          "images/f5807d65d6029070-page-001.png"
+        ],
+        "answer": "正确",
+        "analysis": "$\\varepsilon$ 边表示不读入任何字符就能改变状态，是 $\\varepsilon$-NFA 的核心机制。正因如此，$\\varepsilon$-闭包要把沿空边可达的所有状态都纳入，且 $r_0$ 可以接受空串（若它是终态或闭包含终态）。",
+        "keyPointIds": [
+          "ch03-kp04"
+        ]
+      },
+      {
+        "id": "q-examC-023",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "句子",
+          "推导"
+        ],
+        "stem": "只有终结符组成的符号串都是给定文法的句子。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "错误",
+        "analysis": "句子要求能从开始符号推导出来，而不只是“仅含终结符”。例如文法 $S\\to a$ 的字母表含 $b$，终结符串 $b$ 不含非终结符，但不能由 $S$ 推出，故不是句子。",
+        "keyPointIds": [
+          "ch02-kp04"
+        ]
+      },
+      {
+        "id": "q-examC-024",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
         "type": "计算与构造题",
         "difficulty": 3,
-        "source": "收集的一些选择题和往年布置的作业含答案.pdf",
-        "examSet": "",
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
         "tags": [
-          "访问链",
-          "活动记录",
-          "嵌套过程"
+          "消除左递归",
+          "FIRST集",
+          "FOLLOW集",
+          "LL(1)分析表"
         ],
-        "stem": "访问链的构建：使用访问链分别画出下面 Pascal 程序执行到（1）第 1 次调用 r 之后；（2）第 2 次调用 r 之后，控制栈（运行栈）的内容。\n```pascal\nprogram pascal1;\n  procedure p;\n    var x: integer;\n    procedure q;\n      procedure r;\n      begin x:=2; ... if ... then p; end; {r}\n    begin r; end; {q}\n  begin q; end; {p}\nbegin p; end. {pascal1}\n```",
+        "stem": "表达式文法 $E\\to E+T\\mid T,\\ T\\to T*F\\mid F,\\ F\\to(E)\\mid i$，开始符号为 $E$。\n（1）消除直接左递归，保持语言不变；\n（2）求变换后所有非终结符的 FIRST 集与 FOLLOW 集；\n（3）列出预测分析表的全部非空表项，判断是否为 LL(1) 文法。",
+        "options": [],
+        "images": [],
+        "answer": "（1）$E\\to TE'$，$E'\\to+TE'\\mid\\varepsilon$；$T\\to FT'$，$T'\\to*FT'\\mid\\varepsilon$；$F\\to(E)\\mid i$。\n（2）FIRST：$E,T,F$ 均为 $\\{(,i\\}$；$E'$ 为 $\\{+,\\varepsilon\\}$；$T'$ 为 $\\{*,\\varepsilon\\}$。FOLLOW：$E,E'$ 均为 $\\{),\\#\\}$；$T,T'$ 均为 $\\{+,),\\#\\}$；$F$ 为 $\\{*,+,),\\#\\}$。\n（3）非空表项：$M[E,(]=M[E,i]=E\\to TE'$；$M[E',+]=E'\\to+TE'$，$M[E',)]=M[E',\\#]=E'\\to\\varepsilon$；$M[T,(]=M[T,i]=T\\to FT'$；$M[T',*]=T'\\to*FT'$，$M[T',+]=M[T',)]=M[T',\\#]=T'\\to\\varepsilon$；$M[F,(]=F\\to(E)$，$M[F,i]=F\\to i$。每个表项至多一条产生式，故是 LL(1) 文法。",
+        "analysis": "消除左递归的标准形式：$E\\to E+T\\mid T$ 改写为 $E\\to TE'$、$E'\\to+TE'\\mid\\varepsilon$；$T$ 同理得到 $T\\to FT'$、$T'\\to*FT'\\mid\\varepsilon$。改写后两个运算符都变成“右递归”，但语言不变。\nFIRST 的计算：$E$ 经 $T$ 到 $F$，$F$ 以 $($ 或 $i$ 开头；$E'$ 的两候选式以 $+$ 开头或为空；$T'$ 以 $*$ 开头或为空。\nFOLLOW 的计算：$E$ 是开始符号，加入 #；$E$ 在 $F\\to(E)$ 中后跟 $)$，故 $)\\in\\mathrm{FOLLOW}(E)$。$E'$ 在 $E\\to TE'$ 末尾，继承 FOLLOW(E)；$T$ 后跟 $+$（来自 $E\\to TE'$ 中 $T$ 后是 $E'$，而 $E'$ 以 $+$ 开头）以及 FOLLOW(E)。$T'$ 继承 FOLLOW(T)，$F$ 后跟 $*$ 以及 FOLLOW(T)。\n填表时，空产生式填入左部的 FOLLOW 列：$E'\\to\\varepsilon$ 填 $)$ 和 #，$T'\\to\\varepsilon$ 填 $+$、$)$、#。各列均无重复，故 LL(1)。",
+        "keyPointIds": [
+          "ch05-kp02",
+          "ch05-kp03",
+          "ch05-kp04"
+        ]
+      },
+      {
+        "id": "q-examC-025",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "右线性文法",
+          "Arden引理",
+          "DFA最小化",
+          "正则表达式"
+        ],
+        "stem": "右线性文法 $S\\to aS\\mid bA,\\ A\\to bA\\mid a$，字母表为 $\\{a,b\\}$。图 C2（见试卷第 3 页）是按该文法构造的自动机骨架，$\\lambda_1,\\ldots,\\lambda_4$ 为待填标号。\n（1）补全四个边标号，画出补全后的状态图，并给出转移表；\n（2）写出状态语言方程，并用 Arden 引理求等价正则表达式；\n（3）补全 DFA 并最小化，画最终状态图，说明各状态不能合并的理由。",
         "options": [],
         "images": [
-          "images/b483905eff919186-page-045.png",
-          "images/b483905eff919186-page-046.png"
+          "images/f5807d65d6029070-page-003.png"
         ],
-        "answer": "（1）第一次调用顺序为 pascal1 → p → q → r。控制栈自底向上：pascal1、p、q、r。访问链：r 的访问链指向其静态外层 q，q 指向 p，p 指向 pascal1；即 r→q→p→pascal1。要访问 p 中的 x，从 r 沿访问链到 q、再到 p。\n（2）第二次调用顺序为 pascal1 → p → q → r → p → q → r。栈自底向上：pascal1、p₁、q₁、r₁、p₂、q₂、r₂。访问链：r₂→q₂→p₂→pascal1？注意 p 是 pascal1 的直接内层，p₂ 的静态外层是 pascal1，故 p₂→pascal1；q₂→p₂，r₂→q₂。因此访问 p₂ 的 x 需 r₂→q₂→p₂。参考答案图见第 45、46 页。",
-        "analysis": "访问链（静态链）指向过程的静态外层（定义时的直接包围过程），而不是调用者（动态链）。本题中 p 定义在 pascal1 内，q 定义在 p 内，r 定义在 q 内，因此静态嵌套深度：pascal1=1，p=2，q=3，r=4。\n第一次调用：p 由主程序调用，p 的访问链指向 pascal1；q 由 p 调用且静态外层是 p，q 的访问链指向 p；r 的访问链指向 q。\n第二次调用：r 中又调用 p（递归式重入），新的 p₂ 仍定义在 pascal1 内，其访问链指向 pascal1（不是指向 r）；q₂ 指向 p₂，r₂ 指向 q₂。所以栈中每一层的访问链都按静态定义关系连接，与调用顺序无关。",
+        "answer": "（1）$\\lambda_1=a,\\ \\lambda_2=b,\\ \\lambda_3=b,\\ \\lambda_4=a$。转移表：$S\\xrightarrow{a}S$，$S\\xrightarrow{b}A$；$A\\xrightarrow{a}Z$，$A\\xrightarrow{b}A$；$Z$ 无转移（终态）。\n（2）$X_S=aX_S\\cup bX_A$，$X_A=bX_A\\cup aX_Z$，$X_Z=\\{\\varepsilon\\}$。由 Arden 引理 $X_A=b^*a$，代回得 $X_S=a^*(bb^*a)=a^*bb^*a$。\n（3）补死状态 $D$：$Z\\xrightarrow{a,b}D$，$D\\xrightarrow{a,b}D$。初始划分 $\\{\\{S,A,D\\},\\{Z\\}\\}$；输入 $a$ 把 $A$（到 $Z$）与 $S,D$（到非终态）分开，得 $\\{\\{S,D\\},\\{A\\},\\{Z\\}\\}$；$S$ 与 $D$ 由后缀 $ba$ 区分（$S\\xrightarrow{b}A\\xrightarrow{a}Z$，$D$ 永不到终态）。最终四个状态各成一组，不能再合并。最小 DFA 状态：$S\\xrightarrow{a}S,\\ S\\xrightarrow{b}A$；$A\\xrightarrow{a}Z,\\ A\\xrightarrow{b}A$；$Z,D$ 对 $a,b$ 到 $D$。",
+        "analysis": "由右线性文法直接读边：$S\\to aS$ 给 $S$ 一条 $a$ 自环，$S\\to bA$ 给 $S\\xrightarrow{b}A$；$A\\to bA$ 给 $A$ 一条 $b$ 自环，$A\\to a$ 给 $A\\xrightarrow{a}Z$，$Z$ 为终态。因此 $\\lambda_1=a$、$\\lambda_2=b$、$\\lambda_3=b$、$\\lambda_4=a$。\n状态语言方程中 $X_Q$ 表示从状态 $Q$ 出发可接受的后缀集合。$X_Z=\\{\\varepsilon\\}$ 因为 $Z$ 是终态。对 $X_A=bX_A\\cup a$ 用 Arden 引理（$X=AX\\cup B$，$A$ 不含空串时 $X=A^*B$）得 $X_A=b^*a$；再对 $X_S=aX_S\\cup bX_A$ 得 $X_S=a^*bX_A=a^*bb^*a$。\n最小化时，$Z$ 是唯一终态，首先与其余状态分开；$A$ 读 $a$ 到终态而 $S,D$ 读 $a$ 到非终态，故 $A$ 单独；$S$ 经 $ba$ 可到终态，$D$ 任何输入都停在 $D$，故 $S,D$ 可分。四个状态都可达且两两可分，已是最小 DFA。",
         "keyPointIds": [
-          "ch08-kp08"
+          "ch03-kp07",
+          "ch03-kp06"
+        ]
+      },
+      {
+        "id": "q-examC-026",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "试卷C.pdf + 参考答案.pdf",
+        "examSet": "exam-C",
+        "tags": [
+          "FOLLOW集",
+          "SLR冲突",
+          "LR(1)闭包",
+          "LALR"
+        ],
+        "stem": "增广文法 $S'\\to S,\\ S\\to L=R\\mid R,\\ L\\to*R\\mid i,\\ R\\to L$。本题只需构造指定的关键状态，不要求列完整规范族。\n（1）求 $\\mathrm{FOLLOW}(L)$、$\\mathrm{FOLLOW}(R)$；列出 $\\mathrm{GOTO}(I_0,L)$ 的 LR(0) 项目并指出 SLR 冲突；\n（2）从初始项目 $[S'\\to\\cdot S,\\#]$ 出发，完整列出 LR(1) 初态闭包 $J_0$；\n（3）计算 $J=\\mathrm{GOTO}(J_0,L)$，说明 LR(1) 在这个状态中如何避免上述冲突。",
+        "options": [],
+        "images": [
+          "images/f5807d65d6029070-page-004.png"
+        ],
+        "answer": "（1）$\\mathrm{FOLLOW}(L)=\\mathrm{FOLLOW}(R)=\\{=,\\#\\}$。$\\mathrm{GOTO}(I_0,L)=\\{S\\to L\\cdot=R,\\ R\\to L\\cdot\\}$。由于 $=\\in\\mathrm{FOLLOW}(R)$，在 $=$ 列既要移进 $=$（来自 $S\\to L\\cdot=R$），又要按 $R\\to L$ 归约，产生移进/归约冲突，故该文法不是 SLR(1)。\n（2）$J_0=\\{[S'\\to\\cdot S,\\#],\\ [S\\to\\cdot L=R,\\#],\\ [S\\to\\cdot R,\\#],\\ [R\\to\\cdot L,\\#],\\ [L\\to\\cdot*R,\\{=,\\#\\}],\\ [L\\to\\cdot i,\\{=,\\#\\}]\\}$。\n（3）$J=\\{[S\\to L\\cdot=R,\\#],\\ [R\\to L\\cdot,\\#]\\}$。在 $=$ 上只有移进（该项目的展望符是 #，不是 =）；在 # 上才按 $R\\to L$ 归约。冲突消除。",
+        "analysis": "FOLLOW 的计算：$S\\to L=R$ 中 $L$ 后紧跟 $=$，故 $=\\in\\mathrm{FOLLOW}(L)$；$R$ 在 $S\\to R$ 末尾，继承 FOLLOW(S)={#}；$R\\to L$ 把 FOLLOW(R) 传给 $L$，$S\\to L=R$ 中 $R$ 在末尾也继承 #，所以 $L,R$ 的 FOLLOW 都是 $\\{=,\\#\\}$。\n$I_0$ 的 LR(0) 核心包含 $S'\\to\\cdot S$、$S\\to\\cdot L=R$、$S\\to\\cdot R$、$R\\to\\cdot L$、$L\\to\\cdot*R$、$L\\to\\cdot i$。读到 $L$ 后，圆点越过 $L$ 得到 $S\\to L\\cdot=R$ 与 $R\\to L\\cdot$，即 $\\mathrm{GOTO}(I_0,L)$。\nSLR 的冲突根源：归约项目 $R\\to L\\cdot$ 用 $\\mathrm{FOLLOW}(R)$ 决定归约列，而 $=$ 在其中，于是与移进 $=$ 重叠。\nLR(1) 的改进：在 $J_0$ 中，$R\\to\\cdot L$ 的展望符是 #（因为 $S\\to\\cdot R$ 后跟 #），所以 $L$ 的闭包项目 $L\\to\\cdot*R$、$L\\to\\cdot i$ 的展望符由 $\\mathrm{FIRST}(\\varepsilon\\#)=\\{\\#\\}$ 与 $R\\to L$ 传播得到 #；但 $S\\to\\cdot L=R$ 分支中 $L$ 后跟 $=$，使 $L$ 项目的展望符还包含 =。关键在于 $J=\\mathrm{GOTO}(J_0,L)$ 中 $R\\to L\\cdot$ 的展望符仅为 #，所以只在 # 归约，$=$ 列留给移进。",
+        "keyPointIds": [
+          "ch05-kp07",
+          "ch05-kp08",
+          "ch05-kp09"
+        ]
+      },
+      {
+        "id": "q-examD-001",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "正闭包",
+          "闭包"
+        ],
+        "stem": "若 $L=\\{\\varepsilon,a\\}$，则 $L^+$ 与 $L^*$ 的关系是（ ）。",
+        "options": [
+          "A. $L^+\\subsetneq L^*$",
+          "B. $L^+=L^*$",
+          "C. 二者不相交",
+          "D. $L^*=\\varnothing$"
+        ],
+        "images": [],
+        "answer": "B",
+        "analysis": "一般地 $L^*=L^+\\cup\\{\\varepsilon\\}$。本题 $\\varepsilon\\in L$，所以 $L^+$ 已包含 $\\varepsilon$（取 $L^1$ 即得），于是 $L^+=L^*$。只有当 $\\varepsilon\\notin L$ 时才有 $L^+\\subsetneq L^*$。",
+        "keyPointIds": [
+          "ch02-kp01"
+        ]
+      },
+      {
+        "id": "q-examD-002",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "二义性",
+          "语法树"
+        ],
+        "stem": "证明文法有二义性，充分的方法是找出（ ）。",
+        "options": [
+          "A. 两个不同句子",
+          "B. 一个含左递归的产生式",
+          "C. 同一句子的两棵不同语法树",
+          "D. 两个名字不同的非终结符"
+        ],
+        "images": [],
+        "answer": "C",
+        "analysis": "二义性指同一句子存在两棵不同的语法树（等价地，两个不同的最左推导）。找到这样一个句子及两棵树，就构成二义性的充分证据。两个不同句子、左递归产生式、不同非终结符都不能说明二义性。",
+        "keyPointIds": [
+          "ch02-kp06",
+          "ch02-kp04"
+        ]
+      },
+      {
+        "id": "q-examD-003",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "句柄",
+          "规范规约"
+        ],
+        "stem": "以下关于句柄的描述正确的是（ ）。",
+        "options": [
+          "A. 右句型在规范规约中下一步应规约的直接短语",
+          "B. 右句型中最长的终结符串",
+          "C. 句型中任意产生式右部",
+          "D. 句型中最左的终结符"
+        ],
+        "images": [],
+        "answer": "A",
+        "analysis": "句柄是右句型（规范句型）中与某产生式右部匹配、且处于最左简单子树叶子位置的直接短语，规范规约下一步就归约它。它不是最长终结符串，也不是任意产生式右部，更不是单个最左终结符。",
+        "keyPointIds": [
+          "ch02-kp05",
+          "ch02-kp03"
+        ]
+      },
+      {
+        "id": "q-examD-004",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "自动机运行",
+          "最短输入"
+        ],
+        "stem": "图 D1 接受的最短输入是（ ）。",
+        "options": [
+          "A. 1",
+          "B. 01",
+          "C. 10",
+          "D. $\\varepsilon$"
+        ],
+        "images": [
+          "images/b54934c06f39dd37-page-001.png"
+        ],
+        "answer": "D",
+        "analysis": "图 D1 的初态 $p$ 同时是终态（双圈），因此不读任何字符即可接受，最短输入为空串 $\\varepsilon$。这是“初态为终态”最容易被忽略的结论。",
+        "keyPointIds": [
+          "ch03-kp03"
+        ]
+      },
+      {
+        "id": "q-examD-005",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "正则表达式",
+          "分配律"
+        ],
+        "stem": "正则表达式 $a(b\\mid\\varepsilon)$ 等价于（ ）。",
+        "options": [
+          "A. $ab^*$",
+          "B. $a\\mid ab$",
+          "C. $(a\\mid b)^*$",
+          "D. $a^*b$"
+        ],
+        "images": [],
+        "answer": "B",
+        "analysis": "连接对并运算满足分配律：$a(b\\mid\\varepsilon)=ab\\mid a\\varepsilon=ab\\mid a$，即 $a\\mid ab$。$ab^*$ 允许 $abb$ 等，$(a\\mid b)^*$ 允许任意串，$a^*b$ 首字符可为 $b$，均不等价。",
+        "keyPointIds": [
+          "ch03-kp02"
+        ]
+      },
+      {
+        "id": "q-examD-006",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "LL(1)",
+          "SELECT集冲突"
+        ],
+        "stem": "文法 $S\\to aA\\mid aB,\\ A\\to b,\\ B\\to c$ 不是 LL(1) 的直接原因是（ ）。",
+        "options": [
+          "A. 含左递归",
+          "B. 含空产生式",
+          "C. 两个 $S$ 候选式的 SELECT 集相交",
+          "D. 语言非正则"
+        ],
+        "images": [],
+        "answer": "C",
+        "analysis": "$S$ 的两个候选式 $aA$ 与 $aB$ 都以 $a$ 开头，$\\mathrm{SELECT}(S\\to aA)=\\mathrm{SELECT}(S\\to aB)=\\{a\\}$，交叠导致预测分析表同一表项要填两条产生式。该文法无左递归、无空产生式，语言也是正则的，故直接原因是 SELECT 冲突。",
+        "keyPointIds": [
+          "ch05-kp04",
+          "ch05-kp03"
+        ]
+      },
+      {
+        "id": "q-examD-007",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "LALR(1)",
+          "同核心"
+        ],
+        "stem": "从规范 LR(1) 构造 LALR(1) 时允许合并的状态必须有（ ）。",
+        "options": [
+          "A. 同一个状态编号",
+          "B. 相同的展望符集合",
+          "C. 相同的移入路径",
+          "D. 相同的 LR(0) 核心"
+        ],
+        "images": [],
+        "answer": "D",
+        "analysis": "LALR(1) 合并的判据是 LR(0) 核心相同，即忽略展望符后项目集合（含圆点位置的产生式）一致。合并时展望符取并集，因此并不要求展望符集合相同；状态编号和移入路径更不是判据。",
+        "keyPointIds": [
+          "ch05-kp09"
+        ]
+      },
+      {
+        "id": "q-examD-008",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "单选题",
+        "difficulty": 3,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "LALR(1)",
+          "冲突类型"
+        ],
+        "stem": "一个无冲突的规范 LR(1) 表在合并同核心状态后，新出现的冲突可能是（ ）。",
+        "options": [
+          "A. 归约/归约冲突",
+          "B. 新的移进/归约冲突",
+          "C. 移进/移进冲突",
+          "D. 接受/移进冲突必然出现"
+        ],
+        "images": [],
+        "answer": "A",
+        "analysis": "合并同核心状态只会把展望符集合取并集。移进动作由圆点后的终结符决定，不依赖展望符，所以移进/归约冲突不会因合并而新产生；但两个不同归约的展望符并集可能重叠，从而在某个输入符号上同时要求两种归约，形成归约/归约冲突。",
+        "keyPointIds": [
+          "ch05-kp09"
+        ]
+      },
+      {
+        "id": "q-examD-009",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 1,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "乔姆斯基层级",
+          "包含关系"
+        ],
+        "stem": "下列对四类语言的包含关系表述正确的是（统一空串约定）（ ）。",
+        "options": [
+          "A. 0 型 $\\subset$ 1 型 $\\subset$ 2 型 $\\subset$ 3 型",
+          "B. 3 型 $\\subset$ 2 型 $\\subset$ 1 型 $\\subset$ 0 型",
+          "C. 四类完全相等",
+          "D. 2 型与 3 型互不包含"
+        ],
+        "images": [],
+        "answer": "B",
+        "analysis": "乔姆斯基层级从受限到宽松依次是 3 型（正则）$\\subset$ 2 型（上下文无关）$\\subset$ 1 型（上下文有关）$\\subset$ 0 型（递归可枚举）。因此 B 正确，A 方向反了；四类并不相等；3 型语言一定是 2 型语言。",
+        "keyPointIds": [
+          "ch02-kp07"
+        ]
+      },
+      {
+        "id": "q-examD-010",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "DFA运行",
+          "状态序列"
+        ],
+        "stem": "图 D1 读取 10110 后停留在（ ）。",
+        "options": [
+          "A. $p$",
+          "B. 同时处于 $p,q$",
+          "C. $q$",
+          "D. 死状态"
+        ],
+        "images": [
+          "images/b54934c06f39dd37-page-001.png"
+        ],
+        "answer": "C",
+        "analysis": "图 D1 是 DFA，状态唯一。按边逐字符走：$p\\xrightarrow{1}q\\xrightarrow{0}q\\xrightarrow{1}p\\xrightarrow{1}q\\xrightarrow{0}q$，最终停在 $q$。串含 3 个 1（奇数），而终态是初态 $p$（偶数个 1），故该串被拒绝。",
+        "keyPointIds": [
+          "ch03-kp03"
+        ]
+      },
+      {
+        "id": "q-examD-011",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "短语",
+          "直接短语",
+          "句柄"
+        ],
+        "stem": "关于短语和直接短语，正确的有（ ）。",
+        "options": [
+          "A. 短语须对应完整的非终结符根子树叶子序列",
+          "B. 直接短语对应简单子树的叶子序列",
+          "C. 句柄一定是直接短语",
+          "D. 任何出现在句型中的产生式右部都是句柄"
+        ],
+        "images": [],
+        "answer": "ABC",
+        "analysis": "A、B 是短语与直接短语的定义。C：句柄是规范句型中最左的直接短语，因此必为直接短语。D：产生式右部只有在合适位置、且对应简单子树时才可能是句柄；仅“出现”不足以判定，句柄还要求是最左可归约的直接短语。",
+        "keyPointIds": [
+          "ch02-kp05"
+        ]
+      },
+      {
+        "id": "q-examD-012",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "文法变换",
+          "等价变换"
+        ],
+        "stem": "关于文法变换，正确的有（ ）。",
+        "options": [
+          "A. 提取左公因子可推迟候选式选择",
+          "B. 消除左递归通常会改变语法树形状",
+          "C. 语言等价的文法必有相同语法树",
+          "D. 保语言变换应注意是否保留空串"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "A：提取左公因子后先匹配公共前缀，把分支选择推迟到确实需要时，正确。B：消除左递归引入新非终结符和新的产生式结构，语法树形状通常改变但语言不变，正确。D：消除空产生式、消除左递归等变换若处理不当会丢掉空串，需专门检查，正确。C：语言等价只要求句子集合相同，语法树可以完全不同，错误。",
+        "keyPointIds": [
+          "ch05-kp02"
+        ]
+      },
+      {
+        "id": "q-examD-013",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "DFA接受",
+          "语言判定"
+        ],
+        "stem": "下列哪些输入被图 D1 接受？",
+        "options": [
+          "A. $\\varepsilon$",
+          "B. 01010",
+          "C. 101",
+          "D. 111"
+        ],
+        "images": [
+          "images/b54934c06f39dd37-page-001.png"
+        ],
+        "answer": "ABC",
+        "analysis": "图 D1 接受含偶数个 1 的串（初态 $p$ 为终态，读 1 在 $p,q$ 间切换）。$\\varepsilon$ 含 0 个 1，接受；01010 含 2 个 1，接受；101 含 2 个 1，接受；111 含 3 个 1，拒绝。",
+        "keyPointIds": [
+          "ch03-kp03"
+        ]
+      },
+      {
+        "id": "q-examD-014",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "正则表达式",
+          "空集"
+        ],
+        "stem": "正则表达式中的 $\\varnothing$ 表示______语言。",
+        "options": [],
+        "images": [],
+        "answer": "空",
+        "analysis": "$\\varnothing$ 表示不含任何串的语言（空语言），与 $\\{\\varepsilon\\}$（只含空串的语言）不同。注意 $\\varnothing^*=\\{\\varepsilon\\}$，而 $\\varnothing^+=\\varnothing$。",
+        "keyPointIds": [
+          "ch03-kp02"
+        ]
+      },
+      {
+        "id": "q-examD-015",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "终结符",
+          "非终结符"
+        ],
+        "stem": "终结符与非终结符集合的交集应为______。",
+        "options": [],
+        "images": [],
+        "answer": "空集（∅）",
+        "analysis": "文法四元组要求 $V_N\\cap V_T=\\varnothing$：一个符号不能同时既是终结符又是非终结符。否则在推导和识别时无法判断某符号是否还能继续展开。",
+        "keyPointIds": [
+          "ch02-kp02"
+        ]
+      },
+      {
+        "id": "q-examD-016",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 1,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "LR(0)闭包",
+          "待约项目"
+        ],
+        "stem": "LR(0) 项目集闭包遇到点后为非终结符 $B$ 时，应加入所有 $B\\to\\gamma$ 对应的项目______。",
+        "options": [],
+        "images": [],
+        "answer": "B→·γ",
+        "analysis": "闭包规则：若项目 $A\\to\\alpha\\cdot B\\beta$ 在项目集中，则对 $B$ 的每条产生式 $B\\to\\gamma$，把 $B\\to\\cdot\\gamma$ 加入同一项目集。圆点置于右部开头，表示尚未识别 $B$ 的任何部分。",
+        "keyPointIds": [
+          "ch05-kp06"
+        ]
+      },
+      {
+        "id": "q-examD-017",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "LALR(1)",
+          "状态数"
+        ],
+        "stem": "LALR(1) 项目集合并后，状态数与同一增广文法的______项目集规范族状态数相同。",
+        "options": [],
+        "images": [],
+        "answer": "LR(0)",
+        "analysis": "LALR(1) 按 LR(0) 核心合并规范 LR(1) 状态，每个不同的 LR(0) 核心恰好对应一个 LALR(1) 状态，所以状态数与 LR(0) 项目集规范族相同。这也是 LALR(1) 相对 LR(1) 节省空间的原因。",
+        "keyPointIds": [
+          "ch05-kp09"
+        ]
+      },
+      {
+        "id": "q-examD-018",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "上下文有关文法",
+          "非收缩"
+        ],
+        "stem": "上下文有关文法通常采用非收缩限制，即产生式 $\\alpha\\to\\beta$ 满足 $|\\alpha|$______$|\\beta|$（开始符号空产生式特例除外）。",
+        "options": [],
+        "images": [],
+        "answer": "≤",
+        "analysis": "1 型（上下文有关）文法要求除 $S\\to\\varepsilon$ 特例外，产生式右部长度不小于左部，即 $|\\alpha|\\le|\\beta|$。这保证推导过程中句型长度不收缩，也使成员判定可判定。",
+        "keyPointIds": [
+          "ch02-kp07"
+        ]
+      },
+      {
+        "id": "q-examD-019",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "初态",
+          "终态"
+        ],
+        "stem": "图 D1 的初态为终态，因此它接受任意输入串。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [
+          "images/b54934c06f39dd37-page-001.png"
+        ],
+        "answer": "错误",
+        "analysis": "初态为终态只保证接受空串，并不保证接受任意串。图 D1 读入 1 后到非终态 $q$，若此时输入结束则拒绝，例如 1、111 都不被接受。",
+        "keyPointIds": [
+          "ch03-kp03"
+        ]
+      },
+      {
+        "id": "q-examD-020",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "LR(1)",
+          "同核心"
+        ],
+        "stem": "两个具有相同 LR(0) 核心的 LR(1) 状态，其展望符必然完全相同。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "错误",
+        "analysis": "LR(0) 核心只记录产生式和圆点位置，忽略展望符。两个状态可以有相同的核心但不同的展望符集合——这正是需要合并（取并集）的原因，也是 LALR(1) 与 LR(1) 的差别所在。",
+        "keyPointIds": [
+          "ch05-kp09",
+          "ch05-kp08"
+        ]
+      },
+      {
+        "id": "q-examD-021",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "LL(1)",
+          "文法变换"
+        ],
+        "stem": "任何上下文无关文法都可以通过消除左递归和提取左公因子变成等价 LL(1) 文法。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "错误",
+        "analysis": "消除左递归和提取左公因子只能消除部分冲突，不能保证得到 LL(1)。有些上下文无关语言本身就不是 LL(1) 语言，例如含左递归且无法在不改变语言的前提下改写的语言，或存在固有二义性的语言。LL(1) 语言类是 CFG 语言类的真子集。",
+        "keyPointIds": [
+          "ch05-kp02",
+          "ch05-kp04"
+        ]
+      },
+      {
+        "id": "q-examD-022",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "判断题",
+        "difficulty": 2,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "DFA最小化",
+          "不可达状态"
+        ],
+        "stem": "最小完整 DFA 必须保留所有原 DFA 状态，包括不可达状态。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "错误",
+        "analysis": "最小化的第一步就是删除不可达状态。不可达状态从初态出发任何输入都到不了，删除后不影响识别语言，反而可能使状态数更少。保留它们所得的不是最小 DFA。",
+        "keyPointIds": [
+          "ch03-kp06"
+        ]
+      },
+      {
+        "id": "q-examD-023",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "判断题",
+        "difficulty": 1,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "规范归约",
+          "句柄"
+        ],
+        "stem": "规约时是将句柄替换为相应产生式的左部非终结符。",
+        "options": [
+          "正确",
+          "错误"
+        ],
+        "images": [],
+        "answer": "正确",
+        "analysis": "归约是推导的逆过程：把当前句型中的句柄（某产生式右部）替换成该产生式的左部非终结符。规范归约每一步都归约当前最左直接短语，即句柄。",
+        "keyPointIds": [
+          "ch02-kp03",
+          "ch02-kp05"
+        ]
+      },
+      {
+        "id": "q-examD-024",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "二义性",
+          "语法树",
+          "消除二义性",
+          "句柄"
+        ],
+        "stem": "文法 $E\\to E+E\\mid E*E\\mid i$，考虑句子 $i+i*i$。\n（1）画出两棵不同语法树，证明文法有二义性；\n（2）按“乘法高于加法、二者均左结合”改写为无二义性文法，并说明层次含义；\n（3）对改写文法中该句子的语法树，列出全部直接短语并指出初始句柄，说明其规约产生式。",
+        "options": [],
+        "images": [],
+        "answer": "（1）第一棵树：根 $E\\to E+E$，左子 $i$，右子 $E\\to E*E$（$i*i$），对应 $i+(i*i)$；第二棵树：根 $E\\to E*E$，左子 $E\\to E+E$（$i+i$），右子 $i$，对应 $(i+i)*i$。两棵树叶序同为 $i+i*i$，故二义。\n（2）$E\\to E+T\\mid T$，$T\\to T*F\\mid F$，$F\\to i$。$F$ 是基本因子，$T$ 聚合乘法项，$E$ 聚合加法项；乘法在 $T$ 层先结合，加法在 $E$ 层后结合；两级都用左递归体现左结合。\n（3）完整语法树的简单子树为三棵 $F\\to i$（位置 1、3、5）。直接短语是位置 1、3、5 上的三个 $i$；初始句柄是位置 1 的 $i$，用 $F\\to i$ 规约。",
+        "analysis": "二义性证明只需给出同一句子的两棵不同语法树。第一棵把 $*$ 放在 $+$ 的右子树，第二棵把 $+$ 放在 $*$ 的左子树，二者叶子序列相同但结合方式不同，语义分别为 $i+(i*i)$ 与 $(i+i)*i$。\n消除二义性的常用方法是分层：$E$ 处理加法、$T$ 处理乘法、$F$ 处理原子。由于 $T$ 只能经 $E\\to T$ 上升到 $E$，乘法自然优先于加法；左递归 $E\\to E+T$、$T\\to T*F$ 使同层运算符左结合。\n在改写文法中，$i+i*i$ 的唯一树为 $E(E(T(F(i)))+T(T(F(i))*F(i)))$。注意 $E\\to T$、$T\\to F$ 是单产生式，在完整树中它们的子结点仍有后代，不是简单子树，因此不产生直接短语。三棵 $F\\to i$ 都是简单子树，对应三个直接短语；最左边位置 1 的 $i$ 是初始句柄。",
+        "keyPointIds": [
+          "ch02-kp06",
+          "ch02-kp04",
+          "ch02-kp05"
+        ]
+      },
+      {
+        "id": "q-examD-025",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "DFA最小化",
+          "等价类",
+          "正则表达式",
+          "识别算法"
+        ],
+        "stem": "图 D2（见试卷第 3 页）为完整 DFA，字母表为 $\\{0,1\\}$。\n（1）删除不可达状态，给出初始划分及各轮细化结果；\n（2）画出最小完整 DFA 状态图，并给出任意两个不同等价类的区分后缀；\n（3）用自然语言说明所识别的语言，并写等价正则表达式；\n（4）写出转换表驱动识别算法的伪代码；跟踪输入 00110、1100，列出状态序列及接受结果。",
+        "options": [],
+        "images": [
+          "images/b54934c06f39dd37-page-003.png"
+        ],
+        "answer": "（1）可达状态为 $A,B,C,D,E$，$U$ 不可达，删除。初始划分 $P_0=\\{\\{A,B,C\\},\\{D,E\\}\\}$；输入 1 使 $A,B$ 转入非终态组、$C$ 转入终态组，故 $P_1=\\{\\{A,B\\},\\{C\\},\\{D,E\\}\\}$。$A,B$ 对 0、1 的目标组分别相同；$D,E$ 对 0、1 均回到自身组，$P_1$ 已稳定。\n（2）记 $X=\\{A,B\\}$，$Y=\\{C\\}$，$Z=\\{D,E\\}$。初态 $X$，终态 $Z$。转移：$X\\xrightarrow{0}Y,X\\xrightarrow{1}X$；$Y\\xrightarrow{0}Y,Y\\xrightarrow{1}Z$；$Z\\xrightarrow{0}Z,Z\\xrightarrow{1}Z$。区分后缀：$X,Y$ 由 1 区分（$X\\xrightarrow{1}X$ 非终态，$Y\\xrightarrow{1}Z$ 终态）；$X,Z$ 与 $Y,Z$ 均由空串区分（$Z$ 终态）。\n（3）语言为所有含子串 01 的二进制串，正则表达式 $(0\\mid1)^*01(0\\mid1)^*$。\n（4）伪代码：\n```\nstate := X\nfor ch in input:\n    if ch not in {0,1}: return false\n    state := table[state, ch]\nreturn state == Z\n```\n00110：$X\\xrightarrow{0}Y\\xrightarrow{0}Y\\xrightarrow{1}Z\\xrightarrow{1}Z\\xrightarrow{0}Z$，接受；1100：$X\\xrightarrow{1}X\\xrightarrow{1}X\\xrightarrow{0}Y\\xrightarrow{0}Y$，拒绝。",
+        "analysis": "先删不可达状态 $U$，它不影响语言但会使最小化结果偏大。初始划分按终态/非终态分成 $\\{A,B,C\\}$ 与 $\\{D,E\\}$。\n细化时对每个组检查各输入符号的后继落在哪个组。输入 1：$A,B$ 的后继在非终态组，$C$ 的后继在终态组，故把 $C$ 分出。此时 $\\{A,B\\}$ 在 0、1 上的后继组分别一致，$\\{D,E\\}$ 的后继都在自身组，划分稳定。\n从最小 DFA 看，状态 $X$ 表示“尚未见到 01”，$Y$ 表示“刚见到 0、正在等待 1”，$Z$ 表示“已经见到 01”。一旦进入 $Z$ 就自环，故语言是含子串 01。\n跟踪 00110 时，前两个 0 停在 $Y$，读到第一个 1 进入 $Z$ 并保持；1100 先停在 $X$，读到 0 到 $Y$，再读 0 仍在 $Y$，未见到 1 收尾，故拒绝。",
+        "keyPointIds": [
+          "ch03-kp06",
+          "ch03-kp08",
+          "ch03-kp02"
+        ]
+      },
+      {
+        "id": "q-examD-026",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "试卷D.pdf + 参考答案.pdf",
+        "examSet": "exam-D",
+        "tags": [
+          "LR(1)项目集",
+          "LALR(1)",
+          "归约归约冲突"
+        ],
+        "stem": "增广文法 $S'\\to S$，其余产生式为 $S\\to aAd\\mid bAe\\mid aBe\\mid bBd,\\ A\\to c,\\ B\\to c$。\n（1）从 $[S'\\to\\cdot S,\\#]$ 出发，分别列出读入前缀 $a$、$b$ 后的 LR(1) 项目集（含闭包）；\n（2）分别计算读入 $ac$、$bc$ 后的项目集，说明这两个状态各自是否有冲突；\n（3）合并上述同核心状态，指出 LALR 表中的冲突位置；判断该文法是否为 LR(1)、LALR(1)，并说明依据。",
+        "options": [],
+        "images": [],
+        "answer": "（1）$J_a=\\{[S\\to a\\cdot Ad,\\#],[S\\to a\\cdot Be,\\#],[A\\to\\cdot c,d],[B\\to\\cdot c,e]\\}$；$J_b=\\{[S\\to b\\cdot Ae,\\#],[S\\to b\\cdot Bd,\\#],[A\\to\\cdot c,e],[B\\to\\cdot c,d]\\}$。\n（2）$J_{ac}=\\{[A\\to c\\cdot,d],[B\\to c\\cdot,e]\\}$，两个归约的展望符 $d,e$ 不相交，无冲突；$J_{bc}=\\{[A\\to c\\cdot,e],[B\\to c\\cdot,d]\\}$，展望符 $e,d$ 不相交，无冲突。\n（3）两状态核心相同（均为 $A\\to c\\cdot,\\ B\\to c\\cdot$），合并为 $K=\\{[A\\to c\\cdot,\\{d,e\\}],[B\\to c\\cdot,\\{d,e\\}]\\}$。合并后在 $d,e$ 两列都同时要求按 $A\\to c$ 与 $B\\to c$ 归约，产生归约/归约冲突，故不是 LALR(1) 文法。它是 LR(1) 文法：上述两个状态本身无冲突，其余状态只作移进或 GOTO，增广完成状态只接受。",
+        "analysis": "读入 $a$ 后，圆点越过 $a$，得到两个 $S$ 项目；对圆点后的非终结符 $A,B$ 求闭包，$A\\to\\cdot c$ 的展望符由 $\\mathrm{FIRST}(d\\#)=\\{d\\}$ 得到，$B\\to\\cdot c$ 的展望符由 $\\mathrm{FIRST}(e\\#)=\\{e\\}$ 得到。读入 $b$ 时后缀分别是 $e,d$，故展望符互换。\n读入 $c$ 后，$A\\to c\\cdot$ 与 $B\\to c\\cdot$ 的展望符分别继承自各自闭包：$ac$ 分支是 $d$ 与 $e$，$bc$ 分支是 $e$ 与 $d$，都不重叠，所以规范 LR(1) 无冲突。\n但两个 $J$ 状态的 LR(0) 核心完全相同，LALR(1) 必须合并。合并后展望符取并集 $\\{d,e\\}$，于是 $d$ 列同时有“按 $A\\to c$ 归约”和“按 $B\\to c$ 归约”，$e$ 列同理，产生归约/归约冲突。这说明该文法属于 LR(1) 但不属于 LALR(1)，也是 LALR 合并可能引入冲突的典型例子。",
+        "keyPointIds": [
+          "ch05-kp08",
+          "ch05-kp09"
         ]
       },
       {
@@ -9800,9 +9780,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "（1）编译程序：若源语言为高级语言、目标语言为某台计算机的汇编语言或机器语言，则把源程序整体翻译成目标程序的翻译程序称为编译程序。\n（2）源程序：用源语言编写的程序；目标程序：用目标语言书写的、与源程序等价的程序。\n（3）前端：主要依赖源语言而与目标机无关的阶段，通常包括词法分析、语法分析、语义分析、中间代码生成，以及相关的符号表管理和出错处理；后端：依赖目标机、与中间代码有关的阶段，主要是目标代码生成及相关的出错处理和符号表操作。",
         "analysis": "编译程序的本质是“翻译”，且只翻译不执行，这与解释程序边解释边执行不同。前端/后端的划分依据是“是否依赖目标机”，这种划分便于把同一前端接到不同目标机的后端，提高可移植性。",
         "keyPointIds": [
-          "ch01-kp02",
-          "ch01-kp03",
-          "ch01-kp01"
+          "ch01-kp01",
+          "ch01-kp03"
         ]
       },
       {
@@ -9826,7 +9805,7 @@ window.COMPILER_REVIEW_DATA = {
         "analysis": "如果只问“主要构成成分”，回答词法、语法、语义、中间代码生成、优化、目标代码生成六部分即可；若问完整组成，再加上表格管理和错误处理共八部分。总体结构图见第 8 页，注意表格管理与错误处理是横向贯穿的支撑模块，不是串行阶段。",
         "keyPointIds": [
           "ch01-kp02",
-          "ch01-kp01"
+          "ch01-kp06"
         ]
       },
       {
@@ -9869,7 +9848,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "（1）语法分析；（2）语义分析；（3）语义分析；（4）词法分析（原课件标注为“语法”，属于不严谨说法）。",
         "analysis": "（1）else 必须与 if 配对，是语句结构问题，由语法分析发现。（2）下标越界是运行时/语义约束问题，编译期最多做静态检查，归为语义分析。（3）函数未定义是名字解析/类型检查问题，属语义分析。（4）数字中出现非法字符是单词构成问题，词法分析器在扫描记号时即可发现，严格说应归词法分析；原课件把它写成“语法”，复习时以词法分析为准并说明教材口径差异。",
         "keyPointIds": [
-          "ch01-kp01"
+          "ch01-kp06",
+          "ch01-kp02"
         ]
       },
       {
@@ -9890,6 +9870,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "$L(G)=\\{abc\\}$。",
         "analysis": "两条推导：$S\\Rightarrow Ac\\Rightarrow abc$；$S\\Rightarrow aB\\Rightarrow abc$。两条路径得到同一个终结符串 abc，语言是集合，故只有一个元素。该文法因此也是二义性的（同一句子两棵语法树）。",
         "keyPointIds": [
+          "ch02-kp02",
           "ch02-kp03"
         ]
       },
@@ -9911,6 +9892,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "$L(G_N)=V^+$，其中 $V=\\{0,1,\\ldots,9\\}$，即所有非空数字串（允许以 0 开头）。",
         "analysis": "$N\\to ND$ 在右侧不断追加数字，$N\\to D$ 收尾，因此可生成任意长度 $\\ge1$ 的数字串；由于没有限制首位非零，0 开头的串（如 007）也属于语言。若要求“非负整数且无前导零”，需另加约束。",
         "keyPointIds": [
+          "ch02-kp02",
           "ch02-kp01"
         ]
       },
@@ -9932,7 +9914,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "$G[S]$：$S\\to S+D\\mid S-D\\mid D$，$D\\to0\\mid1\\mid2\\mid3\\mid4\\mid5\\mid6\\mid7\\mid8\\mid9$。",
         "analysis": "表达式是数字用 +、- 连接，且运算符左结合。用左递归 $S\\to S+D\\mid S-D$ 保证左结合，用 $S\\to D$ 收尾；$D$ 生成单个数字。若要支持多位数，可把 $D$ 改为 $D\\to DD\\mid0\\mid\\cdots\\mid9$ 或引入数字串非终结符。",
         "keyPointIds": [
-          "ch02-kp01"
+          "ch02-kp02"
         ]
       },
       {
@@ -9955,9 +9937,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "（1）$E\\Rightarrow E+T\\Rightarrow T+T\\Rightarrow F+T\\Rightarrow i+T\\Rightarrow i+F\\Rightarrow i+(E)\\Rightarrow i+(E+T)\\Rightarrow i+(T+T)\\Rightarrow i+(F+T)\\Rightarrow i+(i+T)\\Rightarrow i+(i+F)\\Rightarrow i+(i+i)$。\n（2）$E\\Rightarrow E+T\\Rightarrow T+T\\Rightarrow F+T\\Rightarrow i+T\\Rightarrow i+T*F\\Rightarrow i+F*F\\Rightarrow i+i*F\\Rightarrow i+i*i$。\n语法树分别以 $+$ 为根（左 $i$，右括号子树）和以 $+$ 为根（右子树以 $*$ 为根）。",
         "analysis": "该文法的优先级由层次体现：$E$ 处理加法、$T$ 处理乘法、$F$ 处理原子，因此 $i+i*i$ 的唯一语法树是 $i+(i*i)$，乘法先结合。$i+(i+i)$ 中括号强制内层加法先算，语法树上表现为右子树的 $E$ 再展开为 $E+T$。写推导时每步只替换一个非终结符，最左推导每次替换最左非终结符。",
         "keyPointIds": [
-          "ch02-kp04",
           "ch02-kp03",
-          "ch02-kp06"
+          "ch02-kp04"
         ]
       },
       {
@@ -10003,7 +9984,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "是二义的。对串 $abc$ 有两条不同推导：$S\\Rightarrow Ac\\Rightarrow abc$ 与 $S\\Rightarrow aB\\Rightarrow abc$，对应两棵不同语法树。",
         "analysis": "二义性只要求存在一个句子有两棵不同语法树。这里两条推导分别先展开 $S\\to Ac$ 和 $S\\to aB$，虽然最终串相同，但结构不同，因此是二义性文法。注意该语言本身只有一个串 $\\{abc\\}$，说明“语言简单”并不等于“文法无二义”。",
         "keyPointIds": [
-          "ch02-kp06"
+          "ch02-kp06",
+          "ch02-kp03"
         ]
       },
       {
@@ -10027,8 +10009,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "$E\\Rightarrow E+T\\Rightarrow E+T*F$，故 $E+T*F$ 是句型。短语：相对于 $E$ 的 $E+T*F$，相对于 $T$ 的 $T*F$；直接短语：$T*F$；句柄：$T*F$。",
         "analysis": "画语法树：根 $E\\to E+T$，右子 $T\\to T*F$。$E$ 根子树的叶子是 $E+T*F$，$T$ 根子树的叶子是 $T*F$；没有更小的非终结符根子树（$T$、$F$ 在树中是单结点或未展开）。直接短语对应简单子树，即 $T\\to T*F$ 的叶子 $T*F$；最左直接短语也是它，故句柄为 $T*F$。",
         "keyPointIds": [
-          "ch02-kp05",
-          "ch02-kp04"
+          "ch02-kp04",
+          "ch02-kp05"
         ]
       },
       {
@@ -10053,9 +10035,9 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "（1）最左推导：$S\\Rightarrow ABS\\Rightarrow aBS\\Rightarrow aSBBS\\Rightarrow aBBS\\Rightarrow abBS\\Rightarrow abbS\\Rightarrow abbAa\\Rightarrow abbaa$。最右推导：$S\\Rightarrow ABS\\Rightarrow ABAa\\Rightarrow ABaa\\Rightarrow ASBBaa\\Rightarrow ASBbaa\\Rightarrow ASbbaa\\Rightarrow Abbaa\\Rightarrow abbaa$。\n（2）产生式可能包含：$S\\to ABS\\mid Aa\\mid\\varepsilon$，$A\\to a$，$B\\to SBB\\mid b$。\n（3）短语：$a$（相对 $A$）、$\\varepsilon$（相对 $S$）、$b$（相对 $B$）、$\\varepsilon bb$（相对 $B$）、$aa$（相对 $S$）、$a\\varepsilon bbaa$（相对 $S$）；直接短语：$a,\\varepsilon,b$；句柄：$a$。",
         "analysis": "按给定语法树反推产生式：根 $S$ 的子结点是 $A,B,S$，故有 $S\\to ABS$；$A$ 的子结点是 $a$，有 $A\\to a$；$B$ 的子结点是 $S,B,B$，有 $B\\to SBB$；某个 $B$ 的子结点是 $b$，有 $B\\to b$；某个 $S$ 的子结点是 $\\varepsilon$，有 $S\\to\\varepsilon$；另一个 $S$ 的子结点是 $A,a$，有 $S\\to Aa$。\n最左/最右推导按“每次展开最左/最右非终结符”重放树。短语看每个非终结符根子树的叶子；直接短语看简单子树。注意空串 $\\varepsilon$ 也是短语/直接短语（当 $S\\to\\varepsilon$ 是简单子树时），句柄取最左直接短语 $a$。",
         "keyPointIds": [
-          "ch02-kp05",
+          "ch02-kp04",
           "ch02-kp03",
-          "ch02-kp04"
+          "ch02-kp05"
         ]
       },
       {
@@ -10106,8 +10088,7 @@ window.COMPILER_REVIEW_DATA = {
         "analysis": "该正则式由三段连接：$(ab)^*$、$(a^*|b^*)$、$(ba)^*$。构造 NFA 时注意 $(ab)^*$ 的循环体是 ab 两个字符，$(ba)^*$ 的循环体是 ba，中间的 $a^*|b^*$ 是“全 a 或全 b”的并联。子集构造从 $\\varepsilon$-闭包开始，逐字符求 move 再取闭包；表中空白表示空集（可补死状态）。最后按“含原终态”标记终态。",
         "keyPointIds": [
           "ch03-kp05",
-          "ch03-kp03",
-          "ch03-kp04"
+          "ch03-kp07"
         ]
       },
       {
@@ -10133,9 +10114,9 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "先按右线性文法构造 NFA（非终结符为状态，$S$ 为初态，含 $Z$ 的状态为终态），子集构造后得到 7 个状态 0–6；最小化划分为 $\\{0\\},\\{1,2\\},\\{3,4\\},\\{5,6\\}$。记 $A=\\{0\\}$，$B=\\{1,2\\}$，$C=\\{3,4\\}$，$D=\\{5,6\\}$，最小 DFA 转移：$A\\xrightarrow{a}B,A\\xrightarrow{b}B$；$B\\xrightarrow{a}B,B\\xrightarrow{b}C$；$C\\xrightarrow{a}B,C\\xrightarrow{b}D$；$D\\xrightarrow{a}B,D\\xrightarrow{b}D$。终态为 $C,D$。",
         "analysis": "右线性文法 $A\\to aB$ 对应 NFA 中状态 $A$ 读 $a$ 到 $B$；$A\\to a$ 对应读到 $a$ 后进入终态。先画出 NFA，再用子集法把状态集合确定化，得到 0–6 七个 DFA 状态，其中含 $Z$ 的 3、4 为终态。\n最小化：初始划分 $\\{0,1,2,5,6\\}$ 与 $\\{3,4\\}$；用 b 细分出 $\\{0,5,6\\}$、$\\{1,2\\}$、$\\{3,4\\}$；再用 a,b 把 $\\{0\\}$ 与 $\\{5,6\\}$ 分开，最终四个等价类。合并后按类内代表状态的转移填写，得到上面的四状态 DFA。",
         "keyPointIds": [
+          "ch03-kp07",
           "ch03-kp05",
-          "ch03-kp06",
-          "ch03-kp04"
+          "ch03-kp06"
         ]
       },
       {
@@ -10211,9 +10192,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "（1）增广文法：$S'\\to S$，$S\\to UTa\\mid Tb$，$T\\to S\\mid Sc\\mid d$，$U\\to US\\mid e$。FIRST：$S,T$ 为 $\\{d,e\\}$，$U$ 为 $\\{e\\}$。FOLLOW：$S'\\{\\$\\}$，$S\\{a,b,c,d,e,\\$\\}$，$U\\{d,e\\}$，$T\\{a,b\\}$。\nLR(0) 项目集中 $I_1$ 含 $S'\\to S\\cdot$（接受）、$T\\to S\\cdot$（归约）、$T\\to S\\cdot c$（移进），存在接受/归约与移进/归约冲突，故不是 LR(0)。用 FOLLOW 检查：$\\mathrm{FOLLOW}(S')\\cap\\mathrm{FOLLOW}(T)=\\{\\$\\}\\cap\\{a,b\\}=\\varnothing$，$\\mathrm{FOLLOW}(T)\\cap\\{c\\}=\\varnothing$，$\\mathrm{FOLLOW}(S')\\cap\\{c\\}=\\varnothing$；$I_8$ 中 $\\mathrm{FOLLOW}(U)\\cap\\mathrm{FOLLOW}(T)\\cap\\{c\\}=\\varnothing$，冲突可由 FOLLOW 解决，故是 SLR(1) 文法。\n（2）按项目集与 FOLLOW 填 ACTION/GOTO 表（完整表见第 7 页原图）：状态 0 的移进/ GOTO 由 $S\\to\\cdot UTa$、$S\\to\\cdot Tb$、$T\\to\\cdot d$、$U\\to\\cdot e$ 决定；归约项按 FOLLOW 填列，接受项在 # 列。",
         "analysis": "该文法的 LR(0) 自动机有 11 个状态（$I_0$–$I_{10}$）。冲突集中在 $I_1$（$S'\\to S\\cdot$、$T\\to S\\cdot$、$T\\to S\\cdot c$）和 $I_8$（$U\\to US\\cdot$、$T\\to S\\cdot$、$T\\to S\\cdot c$ 等）。\nSLR 的解决思路：归约 $T\\to S$ 只在 FOLLOW(T)={a,b} 列进行，接受只在 # 列，移进 c 只在 c 列；三组列互不重叠，冲突消除。$I_8$ 中 $U\\to US\\cdot$ 用 FOLLOW(U)={d,e}，与 $T\\to S\\cdot$ 的 {a,b} 及移进 c 也不重叠。\n因此该文法不是 LR(0)（项目集有冲突），但可用 FOLLOW 解决，是 SLR(1)。构造分析表时逐状态填：移进项目填 s，归约项目填 r 并按 FOLLOW 限定列，GOTO 填非终结符转移。",
         "keyPointIds": [
-          "ch05-kp06",
-          "ch05-kp08",
-          "ch05-kp07"
+          "ch05-kp07",
+          "ch05-kp06"
         ]
       },
       {
@@ -10262,9 +10242,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "为 $D,L,T$ 引入综合属性 $type$，表示类型：\n$D\\to L,id\\ \\{D.type=L.type\\}$；\n$D\\to L\\ \\{D.type=L.type\\}$；\n$L\\to T\\ id\\ \\{L.type=T.type\\}$；\n$T\\to\\mathrm{int}\\ \\{T.type=\\mathrm{int}\\}$；\n$T\\to\\mathrm{real}\\ \\{T.type=\\mathrm{real}\\}$。",
         "analysis": "题目要求“只利用综合属性”，因此不能把类型作为继承属性从 $D$ 向下传。做法是让类型信息自底向上汇总：$T$ 由关键字确定类型，$L\\to T\\ id$ 把 $T$ 的类型作为 $L$ 的类型，$D$ 再把 $L$ 的类型上送。这样在归约 $D\\to L,id$ 时可直接得到整条声明的类型（同一行声明中所有变量同类型）。",
         "keyPointIds": [
-          "ch06-kp04",
           "ch06-kp05",
-          "ch06-kp07"
+          "ch06-kp09"
         ]
       },
       {
@@ -10289,9 +10268,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "按 LR 分析表移进/归约，并在归约时计算属性：\n| 状态栈 | 符号栈 | 剩余输入 | 综合属性 | 动作 |\n|---|---|---|---|---|\n| 0 | # | (a,(a))# | — | s2 |\n| 0,2 | #( | a,(a))# | — | s3 |\n| 0,2,3 | #(a | ,(a))# | 0 | r2（S→a） |\n| 0,2,5 | #(S | ,(a))# | 0 | r4（L→S） |\n| 0,2,4 | #(L | ,(a))# | 0 | s7 |\n| 0,2,4,7 | #(L, | (a))# | 0 | s2 |\n| 0,2,4,7,2 | #(L,( | a))# | 0 | s3 |\n| 0,2,4,7,2,3 | #(L,(a | ))# | 0 | r2 |\n| 0,2,4,7,2,5 | #(L,(S | ))# | 0 | r4 |\n| 0,2,4,7,2,4 | #(L,(L | ))# | 0 | s6 |\n| 0,2,4,7,2,4,6 | #(L,(L) | )# | 1 | r1（S→(L)） |\n| 0,2,4,7,8 | #(L,S | )# | 1 | r3（L→L,S） |\n| 0,2,4 | #(L | )# | 1 | s6 |\n| 0,2,4,6 | #(L) | # | 2 | r1 |\n| 0,1 | #S | # | 2 | 接受，输出 2 |",
         "analysis": "每次归约时执行对应语义动作：$S\\to a$ 令 $S.num=0$；$S\\to(L)$ 令 $S.num=L.num+1$；$L\\to S$ 传递；$L\\to L,S$ 把左右两部分的计数相加。\n最内层 $(a)$：$a$ 的 $num=0$，$L\\to S$ 得 0，$S\\to(L)$ 得 $0+1=1$。它作为外层列表的第二项，与外层第一项 $a$ 的 0 相加，得 $L.num=1$；最外层 $S\\to(L)$ 再加 1，得 2。\n本题的关键是把“综合属性域”与状态栈同步压/弹：归约时从栈顶弹出右部各符号的属性，按语义规则算出左部属性，再随 GOTO 压入新状态。",
         "keyPointIds": [
-          "ch06-kp04",
-          "ch06-kp07",
-          "ch06-kp05"
+          "ch06-kp06",
+          "ch06-kp07"
         ]
       },
       {
@@ -10312,6 +10290,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "$t_1=i*4$；$t_2=a[t_1]$；$c=t_2$。",
         "analysis": "数组元素地址 = 基地址 + 下标×元素大小。先算偏移 $i*4$ 存入 $t_1$，再用基地址 $a$ 加偏移取元素到 $t_2$，最后把 $t_2$ 赋给 $c$。若数组下界非 0，还要先减去下界；本题默认下界为 0。",
         "keyPointIds": [
+          "ch07-kp05",
           "ch07-kp04"
         ]
       },
@@ -10336,8 +10315,9 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "一种三地址代码（标号从 1 起）：\n```\n1: if a<b goto 3\n2: goto 12\n3: if c<5 goto 5\n4: goto 9\n5: if x>y goto 7\n6: goto 1\n7: t1 = x+1\n8: z = t1\n   goto 5\n9: x = y\n   goto 1\n12: ...\n```\n对应四元式可用 $(j<,a,b,3)$、$(j,-,-,12)$、$(j<,c,5,5)$、$(j,-,-,9)$、$(j>,x,y,7)$、$(j,-,-,1)$、$(+,x,1,t_1)$、$(=,t_1,-,z)$、$(j,-,-,5)$、$(=,y,-,x)$、$(j,-,-,1)$ 表示。",
         "analysis": "翻译控制流时用回填：while 的入口标号在循环体前确定，出口标号在循环结束后回填；if 的 then/else 入口与结束标号按布尔表达式的 truelist/falselist 回填。\n结构上，外层 while 的条件 $a<b$ 为真进入 if，为假跳出整个循环；if 的条件 $c<5$ 为真进入内层 while，为假执行 else 的 $x=y$；内层 while 的 $x>y$ 为真执行 $z=x+1$ 并回到内层条件，为假回到外层循环。\n写代码时标号要唯一，跳转目标必须与结构一致；用四元式时条件跳转形如 $(j<,a,b,标号)$，无条件跳转用 $(j,-,-,标号)$。",
         "keyPointIds": [
-          "ch07-kp04",
-          "ch07-kp07"
+          "ch07-kp06",
+          "ch07-kp07",
+          "ch07-kp04"
         ]
       },
       {
@@ -10387,13 +10367,14 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "（1）嵌套深度：sort 为 1；readarray、exchange、quicksort 为 2；partition 为 3。\n（2）控制栈自底向上：sort(1) → q(1,9)（quicksort，深度2）→ q(1,3)（quicksort，深度2）→ p(1,3)（partition，深度3）→ e（exchange，深度2）。访问链：q(1,9) 指向 sort；q(1,3) 指向 sort（quicksort 的静态外层是 sort，不是 q(1,9)）；p(1,3) 指向 q(1,3)（partition 定义在 quicksort 内）；e 指向 sort（exchange 定义在 sort 内，不是指向 p）。",
         "analysis": "嵌套深度按静态定义层次计算：sort 是主程序（深度1）；readarray、exchange、quicksort 都直接定义在 sort 内（深度2）；partition 定义在 quicksort 内（深度3）。\n访问链指向“静态外层”，即定义时的直接包围过程，而不是调用者。quicksort 定义在 sort 内，所以所有 quicksort 活动（包括递归产生的 q(1,3)）的访问链都指向 sort 的当前活动记录；partition 定义在 quicksort 内，故 p(1,3) 的访问链指向 q(1,3)；exchange 定义在 sort 内，故 e 的访问链指向 sort，而不是指向调用它的 partition。\n访问外层变量时沿访问链逐层查找；本题 exchange 要访问 sort 的全局数组 a 和 x，只需一层（e→sort）。",
         "keyPointIds": [
+          "ch08-kp09",
           "ch08-kp08"
         ]
       },
       {
         "id": "q-ch09-019",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "计算与构造题",
         "difficulty": 3,
         "source": "ch06-ch09习题课.pdf",
@@ -10414,13 +10395,15 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "（1）基本块：B1=(1)–(4)，B2=(5)–(8)，B3=(9)–(13)，B4=(14)–(15)，B5=(16)–(22)，B6=(23)–(30)。流图边：B1→B2；B2→B3（条件真）与 B3 的循环回边；B3→B4、B3→B6；B4→B5；B5→B2（回边）；B6 结束。\n（2）局部公共子表达式：B5 中 (14) 与 (16) 都是 $4*i$、(17) 与 (20) 都是 $4*j$；B6 中 (23) 与 (25) 都是 $4*i$、(26) 与 (29) 都是 $4*n$。\n（3）循环：① $\\{B2\\}$；② $\\{B3\\}$；③ $\\{B2,B3,B4,B5\\}$。",
         "analysis": "基本块的划分依据是“唯一入口、唯一出口”：遇到标号、跳转目标、跳转指令后的语句就切分。B1 是初始化，B2 是外层循环条件与递增，B3 是内层划分循环，B4/B5 是交换与赋值，B6 是收尾。\n公共子表达式要求同一基本块内、在两次计算之间相关变量未被重新定值。B5 中 $4*i$ 与 $4*j$ 各出现两次且中间 i、j 未变，可复用；B6 同理。\n循环识别用“回边”：若存在边 $n\\to h$ 且 $h$ 支配 $n$，则 $h$ 是循环头。B5→B2 构成外层循环 $\\{B2,B3,B4,B5\\}$；B3 内部自环构成 $\\{B3\\}$；B2 自环构成 $\\{B2\\}$。循环不变计算（如 $4*n$）可外提到循环前。",
         "keyPointIds": [
-          "ch09-kp02"
+          "ch08-kp02",
+          "ch08-kp03",
+          "ch08-kp05"
         ]
       },
       {
         "id": "q-ch09-020",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "计算与构造题",
         "difficulty": 3,
         "source": "ch06-ch09习题课.pdf",
@@ -10438,13 +10421,14 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "DAG 中 $H$ 与 $D$ 同结点（$A+C$），$I$ 与 $E$ 同结点（$A*C$），$B=3$ 为常量结点，$K=15$ 常量折叠。优化后语句序列：\n$D=A+C$；$E=A*C$；$F=E+D$；$L=15+F$。\n（$G$、$M$ 的结果在块后不再被引用，删除；$J=H+I=D+E=F$，可复用 $F$。）",
         "analysis": "构造 DAG 时，相同运算符和相同操作数指向同一结点：②与⑥都是 $A+C$，③与⑦都是 $A*C$，故 $H$ 复用 $D$、$I$ 复用 $E$。⑧ $J=H+I=D+E=F$，与④同值。⑨ $K=B*5=3*5=15$ 常量折叠。\n只有 $L$ 活跃，因此 $G$、$M$ 以及中间重复赋值都可删除。最终只需保留计算 $D$、$E$、$F$ 和 $L=15+F$ 的语句。这就是 DAG 优化的两个作用：消除公共子表达式、删除无用赋值。",
         "keyPointIds": [
-          "ch09-kp02"
+          "ch08-kp04",
+          "ch08-kp03"
         ]
       },
       {
         "id": "q-ch09-021",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "计算与构造题",
         "difficulty": 3,
         "source": "ch06-ch09习题课.pdf",
@@ -10462,13 +10446,14 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "与上一题同一 DAG，但活跃变量为 $G,L,M$，需保留 $G$ 与 $M$：\n$D=A+C$；$E=A*C$；$F=E+D$；$G=3*F$；$L=15+F$；$M=L$。",
         "analysis": "DAG 中 $H=D$、$I=E$、$J=D+E=F$、$K=15$，所以 $L=K+J=15+F$，$G=B*F=3*F$。由于 $G$、$L$、$M$ 都活跃，$G$ 和 $M$ 的赋值不能删除；$D$、$E$、$F$ 是计算 $G$ 和 $L$ 所需的中间量，也要保留。\n与第 20 题的区别只在活跃变量集合：活跃变量越多，可删除的赋值越少。这说明 DAG 优化必须结合基本块出口的活跃变量信息，不能只看表达式重复。",
         "keyPointIds": [
-          "ch09-kp02"
+          "ch08-kp04",
+          "ch08-kp07"
         ]
       },
       {
         "id": "q-ch09-022",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "计算与构造题",
         "difficulty": 3,
         "source": "ch06-ch09习题课.pdf",
@@ -10486,13 +10471,14 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "DAG 中 $G$ 与 $A$ 同结点（$B*C$），$H=G*G=A*A$，⑦ $F=H*G=H*A$（覆盖④的 $F$）。只有 $L$ 活跃，优化后：\n$A=B*C$；$H=A*A$；$L=H*A$。",
         "analysis": "①与⑤都是 $B*C$，合并为一个结点；⑥ $H=G*G$ 即 $A*A$；⑦ $F=H*G=H*A$。④ $F=2*E$ 的值被⑦覆盖且 $E$、$D$ 之后不再使用，故②③④都可删除。⑧ $L=F$ 与⑨ $M=L$ 中 $M$ 不活跃，只需保留 $L=H*A$。\n注意“删除无用赋值”要依据活跃变量：若 $D$、$E$ 或 $M$ 活跃，保留的语句会不同。DAG 只负责识别等价值，删除哪些赋值还要看出口活跃信息。",
         "keyPointIds": [
-          "ch09-kp02"
+          "ch08-kp04",
+          "ch08-kp03"
         ]
       },
       {
         "id": "q-ch09-023",
-        "chapterId": "ch09",
-        "chapterTitle": "第9章 目标代码生成",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
         "type": "计算与构造题",
         "difficulty": 3,
         "source": "ch06-ch09习题课.pdf",
@@ -10510,7 +10496,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "同一 DAG，活跃变量为 $G,L,M$，需保留 $G$ 的最终值：\n$G=B*C$；$H=G*G$；$L=H*G$；$M=L$。",
         "analysis": "$A$ 与 $G$ 都计算 $B*C$，但 $A$ 之后只被 $E$ 使用，而 $E$ 链最终被覆盖/删除；$G$ 活跃，所以保留 $G=B*C$。$H=G*G$，$L=H*G$，$M=L$。② $D=B/C$、③ $E=A+D$、④ $F=2*E$ 的结果都不活跃，删除。\n与第 22 题相比，活跃变量多了 $G$ 和 $M$，因此保留 $G$ 与 $M$，并把 $A$ 的表达式改为 $G$ 的表达式。这再次说明 DAG 优化要与活跃变量分析配合。",
         "keyPointIds": [
-          "ch09-kp02"
+          "ch08-kp04",
+          "ch08-kp07"
         ]
       },
       {
@@ -10564,8 +10551,7 @@ window.COMPILER_REVIEW_DATA = {
         "analysis": "该正则式与 $(ab)^*(a^*|b^*)(ba)^*$ 结构完全相同，只是把 a、b 换成 0、1，因此构造过程与答案一一对应。$ (01)^*$ 的循环体是 01，$(10)^*$ 的循环体是 10，中间的 $0^*|1^*$ 只允许全 0 或全 1。\n确定化时从初态的 $\\varepsilon$-闭包出发，对 0、1 分别求 move 再取闭包，得到上表。表中“—”表示空集；为使 DFA 完整，可引入死状态并在 0、1 上自环。终态是含原 NFA 终态的那些子集。",
         "keyPointIds": [
           "ch03-kp05",
-          "ch03-kp03",
-          "ch03-kp04"
+          "ch03-kp07"
         ]
       },
       {
@@ -10591,6 +10577,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "（1）$(a,(a,a))$：$S\\Rightarrow(T)\\Rightarrow(T,S)\\Rightarrow(S,S)\\Rightarrow(a,S)\\Rightarrow(a,(T))\\Rightarrow(a,(T,S))\\Rightarrow(a,(S,S))\\Rightarrow(a,(a,S))\\Rightarrow(a,(a,a))$。\n$(((a,a),\\cap,(a)),a)$：先由 $S\\Rightarrow(T)\\Rightarrow(T,S)$ 分成“左列表, a”，左侧再展开为 $((a,a),\\cap,(a))$：$T\\Rightarrow T,S\\Rightarrow T,S,S$，最左 $T\\Rightarrow(T)\\Rightarrow(T,S)\\Rightarrow(S,S)\\Rightarrow(a,a)$，中间 $S\\Rightarrow\\cap$，右侧 $S\\Rightarrow(T)\\Rightarrow(S)\\Rightarrow(a)$，最后补上外层 `,a`。\n（2）改写：$S\\to a\\mid\\cap\\mid(T)$，$T\\to ST'$，$T'\\to,ST'\\mid\\varepsilon$。递归子程序：$S$ 按首符选择匹配 a、∩ 或调用 $T$ 后匹配 `)`；$T$ 调用 $S$ 后调用 $T'$；$T'$ 遇 `,` 匹配后调用 $S$、再递归 $T'$，否则返回。\n（3）是 LL(1)。SELECT：$S\\to a$ 为 $\\{a\\}$，$S\\to\\cap$ 为 $\\{\\cap\\}$，$S\\to(T)$ 为 $\\{(\\}$；$T\\to ST'$ 为 $\\{a,\\cap,(\\}$；$T'\\to,ST'$ 为 $\\{,\\}$；$T'\\to\\varepsilon$ 为 $\\{)\\}$。预测分析表：$M[S,a]=S\\to a$，$M[S,\\cap]=S\\to\\cap$，$M[S,(]=S\\to(T)$；$M[T,a]=M[T,\\cap]=M[T,(]=T\\to ST'$；$M[T',,]=T'\\to,ST'$；$M[T',)]=T'\\to\\varepsilon$。",
         "analysis": "原文法 $T\\to T,S\\mid S$ 是直接左递归，改写为 $T\\to ST'$、$T'\\to,ST'\\mid\\varepsilon$，把“元素 + 若干逗号元素”的列表结构显式化。\n写最左推导时每次替换最左非终结符。$(a,(a,a))$ 的结构是“a, 括号列表”，括号列表又是“a,a”。第二个串是三层嵌套：外层一对括号里是“左列表, a”，左列表又是三个元素 $((a,a),\\cap,(a))$。按“先外后内、先左后右”的最左顺序展开即可。\nLL(1) 判定：六条产生式的 SELECT 集两两不交（同左部的 $S$ 三条、$T'$ 两条分别不交）。递归子程序按 SELECT 集选分支，不需要回溯。",
         "keyPointIds": [
+          "ch05-kp02",
           "ch05-kp04"
         ]
       },
@@ -10614,9 +10601,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "一种文法：$S\\to AB$，$A\\to aA\\mid\\varepsilon$，$B\\to bB\\mid b$。\n另一种等价写法：$S\\to AB$，$A\\to Aa\\mid\\varepsilon$，$B\\to Bb\\mid b$（左线性形式）。",
         "analysis": "该语言的串由“任意多个 a”后接“至少一个 b”组成，且只有一种句型 $a^mb^n$，可分成两个短语 $a^m$ 与 $b^n$。用 $S\\to AB$ 把两部分拼接：$A$ 生成 $a^m$（$m\\ge0$，允许空），$B$ 生成 $b^n$（$n\\ge1$，不允许空）。\n注意 $B\\to bB\\mid b$ 保证至少一个 b；若写成 $B\\to bB\\mid\\varepsilon$ 会错误地允许空串。$A\\to aA\\mid\\varepsilon$ 保证 a 可以为零个。",
         "keyPointIds": [
-          "ch02-kp01",
-          "ch02-kp02",
-          "ch02-kp07"
+          "ch02-kp02"
         ]
       },
       {
@@ -10639,6 +10624,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "$L(G)=\\{b^{2n-1}\\mid n\\ge1\\}$，即长度为奇数（$1,3,5,\\ldots$）的 b 串。",
         "analysis": "推导：$Z\\Rightarrow b$（长度1）；$Z\\Rightarrow bB\\Rightarrow bbZ\\Rightarrow bbb$（长度3）；再多一轮 $B\\Rightarrow bZ$ 与 $Z\\Rightarrow bB$ 会增加两个 b，故长度依次为 $1,3,5,\\ldots$，即 $2n-1$。\n用正规方程法：$Z=b\\mid bB$，$B=bZ$，代入得 $Z=b\\mid bbZ$。解 $Z=bbZ\\mid b$ 得 $Z=(bb)^*b=b(bb)^*=b^{2n-1}$。",
         "keyPointIds": [
+          "ch02-kp02",
           "ch02-kp03"
         ]
       },
@@ -10664,7 +10650,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "$(a)$ 不是句子：$S$ 只能推出 $(b)$ 或 $(AS)$，无法推出 $(a)$，故没有短语问题。\n$(A((SaA)(b)))$ 是句子 $S\\Rightarrow(AS)\\Rightarrow(A(AS))\\Rightarrow(A((SaA)(b)))$ 的句型。短语：$(A((SaA)(b)))$、$((SaA)(b))$、$(SaA)$、$(b)$；直接短语：$(SaA)$、$(b)$；句柄：$(SaA)$。",
         "analysis": "先看 $(a)$：$S$ 的产生式要求最外层括号内要么是 $b$，要么是 $A$ 后接 $S$；单个 $a$ 不能由 $S$ 推出（$a$ 只能出现在 $A$ 的括号内），所以 $(a)$ 不是句子。\n对 $(A((SaA)(b)))$ 画语法树：根 $S\\to(AS)$，左 $A\\to(a)$？不对，串首是 A 不是 a；实际是 $A$ 作为非终结符尚未展开，句型允许含非终结符。树中 $S$ 的孩子是 `(`、$A$、$S$、`)`；外层 $A$ 的孩子是 `(`、$S$、`a`、$A$、`)`；内层 $S$ 的孩子是 `(`、$A$、$S$、`)`；最内 $S$ 的孩子是 `(`、$b$、`)`。\n短语看每个非终结符根子树的叶子：$S$ 根为整个串，外层 $A$ 根为 $(A((SaA)(b)))$ 中的 $A$ 部分？注意 $A$ 本身在句型中未展开时是单个符号，不能单独构成短语。按完整子树，$S$ 根给出整个串，内层 $S$ 给出 $((SaA)(b))$，$A$ 根给出 $(SaA)$，最内 $S$ 给出 $(b)$。直接短语对应简单子树：$(SaA)$ 与 $(b)$；最左直接短语是 $(SaA)$，即句柄。",
         "keyPointIds": [
-          "ch02-kp05"
+          "ch02-kp05",
+          "ch02-kp04"
         ]
       },
       {
@@ -10687,7 +10674,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "取句型 $iiSeS$。语法树一：外层 $S\\to iSeS$，其 else 分支的 $S$ 再展开为 $iS$；语法树二：外层 $S\\to iS$，其 $S$ 再展开为 $iSeS$。两棵树叶序同为 $iiSeS$，故文法二义。",
         "analysis": "这是经典的“悬挂 else”文法：$i$ 表示 if，$e$ 表示 else，$S$ 表示语句。二义性来自 else 可以与较近的 if 配对，也可以与较远的 if 配对。\n对 $iiSeS$：一种结构是 $i(iSeS)$（else 属于外层 if），另一种是 $i(iS)eS$（else 属于内层 if）。两种结构对应两棵不同语法树，叶子序列相同，故二义。消除二义性的常用方法是规定 else 与最近的未配对 if 配对，并改写文法区分“配对语句/未配对语句”。",
         "keyPointIds": [
-          "ch02-kp06"
+          "ch02-kp06",
+          "ch02-kp04"
         ]
       },
       {
@@ -10712,8 +10700,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "（1）$S\\Rightarrow aAcBe\\Rightarrow aAbcBe\\Rightarrow aAbcde$，故 $aAbcde$ 是句型。\n（2）语法树：$S$ 的孩子为 $a,A,c,B,e$；$A$ 的孩子为 $A,b$；$B$ 的孩子为 $d$。\n（3）短语：$aAbcde$（$S$ 根）、$Ab$（$A$ 根）、$d$（$B$ 根）；简单短语：$Ab$（$A\\to Ab$）、$d$（$B\\to d$）；句柄：$Ab$。",
         "analysis": "推导：先用 $S\\to aAcBe$，再用 $A\\to Ab$ 把 $A$ 展开为 $Ab$，最后用 $B\\to d$ 把 $B$ 展开为 $d$，得到 $aAbcde$。注意 $A$ 还可以继续展开为 $b$，但句型允许含非终结符，所以停在 $Ab$ 是合法的。\n语法树按上述展开画：$S$ 的五个孩子是 $a,A,c,B,e$；$A$ 的两个孩子是 $A,b$（左递归产生式 $A\\to Ab$）；$B$ 的孩子是 $d$。短语是各非终结符根子树的叶子：$S$ 根为整个串，$A$ 根为 $Ab$，$B$ 根为 $d$。简单子树对应一次展开：$A\\to Ab$ 与 $B\\to d$，故直接短语为 $Ab,d$；最左直接短语 $Ab$ 是句柄。",
         "keyPointIds": [
-          "ch02-kp05",
-          "ch02-kp04"
+          "ch02-kp04",
+          "ch02-kp05"
         ]
       },
       {
@@ -10783,7 +10771,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "按“已匹配模式 101 的最长前缀”设状态：$q_0$ 初态，$q_1$ 已匹配 1，$q_2$ 已匹配 10，$q_3$ 已匹配 101（终态），$q_d$ 死状态。转移：$q_0\\xrightarrow{1}q_1,q_0\\xrightarrow{0}q_d$；$q_1\\xrightarrow{1}q_1,q_1\\xrightarrow{0}q_2$；$q_2\\xrightarrow{1}q_3,q_2\\xrightarrow{0}q_d$；$q_3\\xrightarrow{0}q_2,q_3\\xrightarrow{1}q_1$；$q_d\\xrightarrow{0,1}q_d$。",
         "analysis": "首字符必须是 1，故 $q_0$ 读 0 直接进入死状态。之后要匹配后缀 101，用 KMP 式的“最长已匹配前缀”作为状态：读到 1 后若再读 1，仍是前缀 1；读到 0 后若再读 1，已匹配 101，进入终态。\n终态 $q_3$ 读 0 时，后缀变为 10（匹配前缀 10），回到 $q_2$；读 1 时后缀为 1，回到 $q_1$。这样可处理重叠出现，例如 10101 应在最后再次接受。",
         "keyPointIds": [
-          "ch03-kp03"
+          "ch03-kp03",
+          "ch03-kp07"
         ]
       },
       {
@@ -10829,9 +10818,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "NFA：初态 $s$ 为终态（接受 $n=0$ 的空串）；$s\\xrightarrow{a}A$，$A\\xrightarrow{a}A$（生成 $a^n$）；$s\\xrightarrow{b}B$，$B\\xrightarrow{a}A$（生成 $ba^n$）；$A$、$B$ 均为终态（$B$ 为终态以接受 $n=0$ 时的单独 $b$）。",
         "analysis": "语言由两支组成：纯 $a$ 串（含空串）和 $b$ 后接任意多个 $a$（$n\\ge0$）。用初态 $s$ 同时作为 $a^*$ 分支的入口和空串接受；$s$ 读 $a$ 进入 $A$，$A$ 读 $a$ 自环，覆盖 $a^n$。$s$ 读 $b$ 进入 $B$，$B$ 读 $a$ 进入 $A$，覆盖 $ba^n$。\n因为 $n\\ge0$，单独的 $b$ 也属于语言，所以 $B$ 必须是终态；若题目写 $n\\ge1$，则 $B$ 非终态。",
         "keyPointIds": [
-          "ch03-kp03",
-          "ch03-kp04",
-          "ch03-kp07"
+          "ch03-kp01",
+          "ch03-kp03"
         ]
       },
       {
@@ -10877,7 +10865,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "算法三步：（1）把 $\\varepsilon$ 闭路合并为一个状态；（2）若某状态的 $\\varepsilon$-闭包含初态/终态，则标记为新的初态/终态；（3）逆序删除 $\\varepsilon$ 边，并对每条被删空边补上“前驱读字符到后继”的边。按此得到 $DFA_1$、$DFA_2$（见原页图），并删除无用状态。",
         "analysis": "消 $\\varepsilon$ 边的本质是“路径替换”：若 $p\\xrightarrow{\\varepsilon}q$，则对 $q$ 的每条 $a$ 转移 $q\\xrightarrow{a}r$，补上 $p\\xrightarrow{a}r$；删除空边后，原来经空边到达终态的路径仍然可用。\n新终态判定：若 $E(p)$ 含原终态，则 $p$ 应成为终态；新初态同理。逆序删除是为了先处理离终态远的空边，避免补边遗漏。最后删除从初态不可达的无用状态。\n这类题容易漏补“空边链”上的转移，建议先列每个状态的 $\\varepsilon$-闭包，再逐个闭包内状态补边。",
         "keyPointIds": [
-          "ch03-kp04"
+          "ch03-kp04",
+          "ch03-kp05"
         ]
       },
       {
@@ -10927,9 +10916,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "（1）扩展 DFA：把结束标记 # 作为特殊输入，接受状态在 # 上执行 ok，其余执行 no。压缩变换表按“当前状态 + 输入字符 → 下一状态/动作”组织，表中对每个状态列出 a、b、c、# 的转移（见第 6 页原图）。\n（2）$abbc\\#$：从初态 1 读 a 到 2；读 b 到 3；读 b 到 3（或按图到相应状态）；读 c 到 5；读 # 执行 ok，接受。",
         "analysis": "压缩变换表把 DFA 的转移表按状态压缩存储：每个状态一行，列出各输入字符对应的“变换”（下一状态）与“剩余输入”，以减少存储。扩展 DFA 加入 # 是为了统一处理输入结束：在终态读 # 返回 ok，在非终态读 # 返回 no。\n识别 $abbc$ 时严格按表逐字符转移，最后读 # 检查当前状态是否为终态。若中间遇到表中 no 或越界，立即拒绝。具体状态编号以原图为准，关键是掌握“扩展 + 压缩表 + 逐步查表”的流程。",
         "keyPointIds": [
-          "ch03-kp03",
-          "ch03-kp05",
-          "ch03-kp06"
+          "ch03-kp08",
+          "ch03-kp03"
         ]
       },
       {
@@ -10953,7 +10941,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "为每个非终结符写一个过程，按当前输入符号选择分支：\n$S$：若当前为 a，匹配 a，调用 $A$，调用 $S$，匹配 b；若当前为 b 或 d，调用 $B$，匹配 d。\n$A$：若当前为 c，匹配 c，调用 $S$；否则按 $A\\to\\varepsilon$ 直接返回。\n$B$：若当前为 b，匹配 b，递归调用 $B$；若当前为 d，匹配 d；否则报错。",
         "analysis": "递归子程序法的关键是先用 FIRST/FOLLOW 确定每个非终结符各候选式的 SELECT 集，再在过程入口用当前输入符号做分支。\n$S$ 的两条候选式分别以 a 和 FIRST(B)={b,d} 开头，不冲突；$A$ 的 $cS$ 以 c 开头，空产生式在 FOLLOW(A) 上生效；$B$ 的两条候选式以 b、d 区分，无回溯。\n实现时每个过程共享输入指针和当前记号，匹配成功就 `NEXT(w)` 读下一个记号，失败调用错误处理。由于文法无左递归且 SELECT 不交，递归下降不会无限循环。",
         "keyPointIds": [
-          "ch05-kp01",
+          "ch05-kp02",
           "ch05-kp04"
         ]
       },
@@ -10978,6 +10966,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "SELECT：$\\mathrm{sel}(1)=\\{a\\}$；$\\mathrm{sel}(2)=\\{b,d\\}$；$\\mathrm{sel}(3)=\\{c\\}$；$\\mathrm{sel}(4)=\\mathrm{FOLLOW}(A)=\\{a,b,d\\}$；$\\mathrm{sel}(5)=\\{b\\}$；$\\mathrm{sel}(6)=\\{d\\}$。\n同一左部的三对 SELECT 集 $\\{a\\}/\\{b,d\\}$、$\\{c\\}/\\{a,b,d\\}$、$\\{b\\}/\\{d\\}$ 两两不交，故是 LL(1) 文法。\n分析表：$M[S,a]=S\\to aASb$，$M[S,b]=M[S,d]=S\\to Bd$；$M[A,c]=A\\to cS$，$M[A,a]=M[A,b]=M[A,d]=A\\to\\varepsilon$；$M[B,b]=B\\to bB$，$M[B,d]=B\\to d$。",
         "analysis": "FIRST：$S$ 的候选式以 a 或 FIRST(B)={b,d} 开头；$A$ 以 c 开头或可空；$B$ 以 b、d 开头。\nFOLLOW：$A$ 在 $S\\to aASb$ 中后跟 $S$，FIRST(S)={a,b,d}，故 FOLLOW(A)={a,b,d}；$B$ 在 $S\\to Bd$ 中后跟 d，但 FOLLOW(B) 还含 $S\\to Bd$ 的 d，故 {d}（若 B 在别处出现则需另算）。\n填表时 $A\\to\\varepsilon$ 填入 FOLLOW(A) 的 a、b、d 三列；其余按 FIRST 填。每个表项至多一条产生式，故 LL(1)。",
         "keyPointIds": [
+          "ch05-kp03",
           "ch05-kp04"
         ]
       },
@@ -11001,8 +10990,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "是 LL(1) 文法。关键 SELECT 集：$\\mathrm{sel}(1)=\\mathrm{FIRST}(BCc)=\\{b,d,c\\}$；$\\mathrm{sel}(2)=\\{g\\}$；$\\mathrm{sel}(3)=\\{b\\}$；$\\mathrm{sel}(4)=\\mathrm{FOLLOW}(B)=\\{a,c,d,f,g,\\#\\}$；$\\mathrm{sel}(5)=\\{d,a\\}$；$\\mathrm{sel}(6)=\\{c\\}$；$\\mathrm{sel}(7)=\\{d\\}$；$\\mathrm{sel}(8)=\\mathrm{FOLLOW}(D)=\\{a,b,c,f,g,\\#\\}$；$\\mathrm{sel}(9)=\\{g\\}$；$\\mathrm{sel}(10)=\\{c\\}$。同一左部各 SELECT 集两两不交，故 LL(1)。",
         "analysis": "本题的难点是可空性链：$D\\to\\varepsilon$ 使 $D$ 可空，$D$ 可空又使 $C\\to DaB$ 的首符包含 $a$，$B\\to\\varepsilon$ 使 $B$ 可空，$A\\to BCc$ 的首符进一步包含 $C$ 的首符。\n逐条看：$A$ 的两条候选式以 $\\{b,d,c\\}$ 与 $\\{g\\}$ 开头，不交；$B$ 的非空候选式以 b 开头，空产生式填入 FOLLOW(B)（含 a,c,d,f,g,#），不交；$C$ 的两条以 $\\{d,a\\}$ 与 $\\{c\\}$ 开头，不交；$D$ 的 dD 以 d 开头，空产生式填 FOLLOW(D)，不交；$E$ 以 g、c 区分。\n因此预测分析表无多重定义，是 LL(1) 文法。计算时务必先求可空非终结符集合，再算 FIRST/FOLLOW，否则容易漏掉 $a$、$c$ 等首符。",
         "keyPointIds": [
-          "ch05-kp03",
-          "ch05-kp04"
+          "ch05-kp04",
+          "ch05-kp03"
         ]
       },
       {
@@ -11026,8 +11015,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "消除左递归并整理：$S\\to A$；$A\\to BA'$，$A'\\to iBA'\\mid\\varepsilon$；$B\\to CB'$，$B'\\to+CB'\\mid\\varepsilon$；$C\\to)A*\\mid($。\nSELECT：$\\mathrm{sel}(A'\\to iBA')=\\{i\\}$，$\\mathrm{sel}(A'\\to\\varepsilon)=\\{\\#,*\\}$；$\\mathrm{sel}(B'\\to+CB')=\\{+\\}$，$\\mathrm{sel}(B'\\to\\varepsilon)=\\{i,*,\\#\\}$；$C$ 的两条以 `)`、`(` 区分。各左部 SELECT 不交，故为 LL(1)。",
         "analysis": "原文法有直接左递归 $A\\to AiB$ 和 $B\\to B+C$。标准改写：$A\\to B\\mid AiB$ 变为 $A\\to BA'$、$A'\\to iBA'\\mid\\varepsilon$；$B\\to C\\mid B+C$ 变为 $B\\to CB'$、$B'\\to+CB'\\mid\\varepsilon$。\n$A'$ 的 FOLLOW 来自 $S\\to A$ 的 # 以及 $A'$ 在 $A$ 产生式末尾继承的 #；另外 $C\\to)A*$ 中 $A$ 后跟 `*`，故 FOLLOW(A') 含 `*`，空产生式填 # 和 *。\n$B'$ 的 FOLLOW 含 `i`（$A'\\to iBA'$ 中 B 后跟 A'，A' 可空）、`*`（$C\\to)A*$ 中 A 后跟 *，A 可空到 B？）和 #。填表后无冲突，故 LL(1)。",
         "keyPointIds": [
-          "ch05-kp04",
-          "ch05-kp02"
+          "ch05-kp02",
+          "ch05-kp04"
         ]
       },
       {
@@ -11051,7 +11040,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "（1）增广文法 $S'\\to S$。项目集：$I_0=\\{S'\\to\\cdot S,S\\to\\cdot aA,S\\to\\cdot bB\\}$；$I_1=\\{S'\\to S\\cdot\\}$；$I_2=\\{S\\to a\\cdot A,A\\to\\cdot0A,A\\to\\cdot1\\}$；$I_3=\\{S\\to b\\cdot B,B\\to\\cdot0B,B\\to\\cdot1\\}$；$I_4=\\{S\\to aA\\cdot\\}$；$I_5=\\{S\\to bB\\cdot\\}$；$I_6=\\{A\\to0\\cdot A,A\\to\\cdot0A,A\\to\\cdot1\\}$；$I_7=\\{A\\to1\\cdot\\}$；$I_8=\\{B\\to0\\cdot B,B\\to\\cdot0B,B\\to\\cdot1\\}$；$I_9=\\{B\\to1\\cdot\\}$；$I_{10}=\\{A\\to0A\\cdot\\}$；$I_{11}=\\{B\\to0B\\cdot\\}$。\n（2）所有状态无移进/归约或归约/归约冲突，故是 LR(0) 文法。",
         "analysis": "构造活前缀 DFA 就是构造 LR(0) 项目集规范族：从 $I_0$ 出发，对圆点后的每个文法符号求 GOTO，直到不再产生新项目集。$A$ 与 $B$ 的结构相同（$0^*1$），但属于不同非终结符，所以分别形成 $I_2$–$I_7$ 与 $I_3$–$I_9$ 两条支路。\n判定 LR(0)：逐状态检查是否同时含移进项目和归约项目，或含多个归约项目。本题每个状态要么只有移进/待约项目，要么只有一个归约项目（$I_4,I_5,I_7,I_9,I_{10},I_{11}$），故无冲突，是 LR(0) 文法。",
         "keyPointIds": [
-          "ch05-kp06"
+          "ch05-kp06",
+          "ch05-kp05"
         ]
       },
       {
@@ -11077,7 +11067,6 @@ window.COMPILER_REVIEW_DATA = {
         "analysis": "可归约前缀图（LR(0) 项目集 DFA）中，$I_3$ 含归约项目 $S\\to rD\\cdot$ 和移进项目 $D\\to D\\cdot,i$。LR(0) 归约不看向前瞻，任何输入都可归约，故与 `,` 的移进冲突，不是 LR(0)。\nSLR(1) 用 FOLLOW(S)={#} 限制归约：$S\\to rD$ 只在 # 列归约，而 `,` 列只移进，冲突消除。$D\\to D,i$ 与 $D\\to i$ 的归约用 FOLLOW(D)={,,#}，在 `,` 和 # 列归约，也不与移进冲突。\n分析表按“移进填 s、归约填 r、GOTO 填状态号”构造；该文法描述的是 $r$ 后接逗号分隔的 i 列表。",
         "keyPointIds": [
           "ch05-kp06",
-          "ch05-kp08",
           "ch05-kp07"
         ]
       },
@@ -11104,62 +11093,7 @@ window.COMPILER_REVIEW_DATA = {
         "analysis": "句柄识别器就是 LR(0) 项目集 DFA：从 $I_0$ 出发，对圆点后的文法符号求 GOTO。$E$ 与 $T$ 的递归结构使 $I_3$ 与 $I_0$ 类似（括号内重新开始分析表达式）。\nSLR 表用 FOLLOW 填归约列：FOLLOW(E)={+,),#}，FOLLOW(T)={+,),#}。归约项目 $E\\to T$ 在 +、)、# 列填 r2；$E\\to E+T$ 在 +、)、# 列填 r1；$T\\to i$ 同理填 r4；$T\\to(E)$ 填 r3。移进项目填 s。\n该文法无冲突，是 SLR(1) 文法，也是经典的表达式分析表。注意 $I_1$ 中 $E'\\to E\\cdot$ 在 # 列接受，$E\\to E\\cdot+T$ 在 + 列移进。",
         "keyPointIds": [
           "ch05-kp07",
-          "ch05-kp08",
-          "ch05-kp04"
-        ]
-      },
-      {
-        "id": "q-ch05-041",
-        "chapterId": "ch05",
-        "chapterTitle": "第5章 语法分析",
-        "type": "计算与构造题",
-        "difficulty": 3,
-        "source": "第五-六章  语法-语义分析_综合练习.ppt",
-        "examSet": "",
-        "tags": [
-          "句子证明",
-          "短语",
-          "句柄",
-          "LL(1)",
-          "LR(0)",
-          "算符优先"
-        ],
-        "stem": "给定文法 $G(S)$：$S\\to a\\mid\\wedge\\mid(T)$，$T\\to T,S\\mid S$。设符号串 $\\alpha=((a,\\wedge),a)$。\n（1）证明 $\\alpha$ 是文法的一个合法句子；\n（2）找出这个句子的短语、简单短语、句柄；\n（3）用 LL(1) 分析法：改写文法并构造预测分析表；\n（4）用 LR(0)（或 SLR(1)）分析法：构造可归约前缀图并判断；\n（5）用简单优先/算符优先分析法：求 FIRSTVT、LASTVT 与优先关系，判断属于哪种优先文法。",
-        "options": [],
-        "images": [
-          "images/f6bb9e121f6d789a-slide-001.png",
-          "images/f6bb9e121f6d789a-slide-002.png"
-        ],
-        "answer": "（1）$S\\Rightarrow(T)\\Rightarrow(T,S)\\Rightarrow(S,S)\\Rightarrow((T),S)\\Rightarrow((T,S),S)\\Rightarrow((S,S),S)\\Rightarrow((a,S),S)\\Rightarrow((a,\\wedge),S)\\Rightarrow((a,\\wedge),a)$，故是句子。\n（2）短语：$((a,\\wedge),a)$、$(a,\\wedge),a$、$(a,\\wedge)$、$a,\\wedge$、$a$、$\\wedge$、$a$；简单短语：三个叶子对应的 $a$、$\\wedge$、$a$；句柄：第一个 $a$。\n（3）原文法 $T\\to T,S\\mid S$ 含左递归且两候选式 SELECT 集相交，不是 LL(1)。改写：$S\\to a\\mid\\wedge\\mid(T)$，$T\\to ST'$，$T'\\to,ST'\\mid\\varepsilon$。SELECT：$S$ 三条为 $\\{a\\},\\{\\wedge\\},\\{ (\\}$；$T\\to ST'$ 为 $\\{a,\\wedge,(\\}$；$T'\\to,ST'$ 为 $\\{,\\}$；$T'\\to\\varepsilon$ 为 $\\{)\\}$。预测分析表按此填写，无冲突，故改写后是 LL(1)。\n（4）原文法（$T\\to T,S\\mid S$）的 LR(0) 可归约前缀图无冲突，是 LR(0) 文法（见原页第 7–8 页）。\n（5）FIRSTVT：$S\\{a,\\wedge,(\\}$，$T\\{,,a,\\wedge,(\\}$；LASTVT：$S\\{a,\\wedge,)\\}$，$T\\{,,a,\\wedge,)\\}$。简单优先关系不唯一，故不是简单优先文法；算符优先关系唯一且右部无相同串，故是算符优先文法。",
-        "analysis": "句子证明按最左推导逐层展开：先把 $S$ 变成 $(T)$，再把 $T$ 展开为 $T,S$，左侧 $T$ 再展开为 $(T)$ 和 $T,S$，逐个替换成 a 或 ∧。\n短语看每个非终结符根子树的叶子；简单短语只对应一层展开，即三个叶子；最左直接短语是第一个 a，故句柄为 a。\nLL(1) 的障碍是 $T\\to T,S\\mid S$ 的左递归和 SELECT 交叠；改写为 $T\\to ST'$、$T'\\to,ST'\\mid\\varepsilon$ 后，列表结构变成“元素 + 若干逗号元素”，SELECT 集分离。\nLR(0) 分析中，$T\\to T,S$ 的递归结构对应“已识别列表再读逗号和元素”，项目集无冲突。\n优先分析中，简单优先要求任意两个终结符之间至多一种优先关系，本题 $\\wedge$ 与 $,$、$)$ 等存在多种关系，故不是简单优先；算符优先只关心终结符之间的优先关系，本题关系唯一，故是算符优先文法。",
-        "keyPointIds": [
-          "ch05-kp10",
-          "ch05-kp04"
-        ]
-      },
-      {
-        "id": "q-ch06-033",
-        "chapterId": "ch06",
-        "chapterTitle": "第6章 符号表与语法制导翻译",
-        "type": "计算与构造题",
-        "difficulty": 2,
-        "source": "第五-六章  语法-语义分析_综合练习.ppt",
-        "examSet": "",
-        "tags": [
-          "翻译文法",
-          "语义动作",
-          "括号深度"
-        ],
-        "stem": "给定文法 $G(S)$：$S\\to a\\mid\\wedge\\mid(T)$，$T\\to T,S\\mid S$。构造翻译文法，完成：\n（1）统计符号串中 a 的个数和 ∧ 的个数；\n（2）计算符号串中括号的深度。",
-        "options": [],
-        "images": [
-          "images/f6bb9e121f6d789a-slide-013.png",
-          "images/f6bb9e121f6d789a-slide-014.png"
-        ],
-        "answer": "（1）引入全局变量 num1、num2，翻译文法：$S'\\to\\{num1=0;num2=0\\}S\\{\\mathrm{printf}(num1,num2)\\}$；$S\\to a\\{num1++\\}\\mid\\wedge\\{num2++\\}\\mid(T)$；$T\\to T,S\\mid S$。\n（2）引入 num（当前深度）、max（最大深度）：$S'\\to\\{num=0;max=0\\}S\\{\\mathrm{printf}(max)\\}$；$S\\to a\\mid\\wedge\\mid(\\{num++;\\mathrm{if}(num>max)max=num\\}T)\\{num--\\}$；$T\\to T,S\\mid S$。",
-        "analysis": "统计 a 和 ∧ 的个数时，在对应终结符的产生式后插入计数动作；初始化放在开始符号展开前，输出放在整个串分析完后。\n计算括号深度时，每读入一个 `(` 就把当前深度加 1 并更新最大值，每读入一个 `)` 就把深度减 1；深度是“当前嵌套层数”，最大值才是所求的括号深度。\n以 $((a,\\wedge),a)$ 为例：第一个 `(` 深度1，第二个 `(` 深度2，遇到 `)` 回到1，最后 `)` 回到0；max=2，与题目给出的结论一致。",
-        "keyPointIds": [
-          "ch06-kp01"
+          "ch05-kp05"
         ]
       },
       {
@@ -11182,8 +11116,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "a b - c + *（也可写成 a 0 b - c + *，用 0 减 b 表示一元负号）。",
         "analysis": "逆波兰式（后缀式）的规则是“操作数顺序不变，运算符跟在两个操作数之后”。先算 $-b$：b 后跟一元负号；再算 $(-b)+c$：b- c +；最后与 a 相乘：a b - c + *。\n注意一元负号在不同教材中可写成 `-`（一元）或 `0 b -`，考试时按课程约定书写；本题两者等价。",
         "keyPointIds": [
-          "ch07-kp03",
-          "ch07-kp06"
+          "ch07-kp03"
         ]
       },
       {
@@ -11206,8 +11139,7 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "a b c d e / + * +",
         "analysis": "按运算优先级从内到外：先 $d/e$ 得 `d e /`；再 $c+(d/e)$ 得 `c d e / +`；再 $b*$ 该结果得 `b c d e / + *`；最后 $a+$ 得 `a b c d e / + * +`。\n逆波兰式不需要括号，运算符的位置已经隐含了优先级和结合顺序。",
         "keyPointIds": [
-          "ch07-kp03",
-          "ch07-kp06"
+          "ch07-kp03"
         ]
       },
       {
@@ -11300,8 +11232,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "```\n( >, x, 0, t1 )\n( if, t1, -, - )\n( /, b, 2, t2 )\n( -, a, t2, t3 )\n( *, t3, c, t4 )\n( =, t4, -, x )\n( ie, -, -, - )\n```",
         "analysis": "先算条件 $x>0$ 到 $t_1$，用 `if` 四元式在条件为假时跳过 then 部分；then 部分按表达式优先级先算 $b/2$ 到 $t_2$，再算 $a-t_2$ 到 $t_3$，再乘 c 到 $t_4$，最后赋给 x；`ie` 标记 if 语句结束。\n四元式 $(op,arg_1,arg_2,result)$ 中，`if` 和 `ie` 的某些字段可为空；不同教材对 if 的跳转目标写法略有差异，但“条件、then、结束”三段结构一致。",
         "keyPointIds": [
-          "ch07-kp04",
-          "ch07-kp06"
+          "ch07-kp06",
+          "ch07-kp04"
         ]
       },
       {
@@ -11325,8 +11257,8 @@ window.COMPILER_REVIEW_DATA = {
         "answer": "```\n( wh, -, -, - )\n( ∨, a, b, t1 )\n( do, t1, -, - )\n( *, 2, a, t3 )\n( /, t3, 5, t4 )\n( =, t4, -, b )\n( we, -, -, - )\n```",
         "analysis": "`wh` 标记循环开始，计算条件 $a\\vee b$ 到 $t_1$，`do` 在条件为真时进入循环体；循环体先算 $2*a$ 到 $t_3$，再除以 5 到 $t_4$，赋给 b；`we` 标记循环结束并回跳条件。\n注意条件中的 $\\vee$ 按逻辑或处理，若采用短路求值，应翻译成跳转代码而非单个 `∨` 四元式；本题按课件约定用 `∨` 四元式。",
         "keyPointIds": [
-          "ch07-kp04",
-          "ch07-kp06"
+          "ch07-kp06",
+          "ch07-kp04"
         ]
       },
       {
@@ -11402,6 +11334,302 @@ window.COMPILER_REVIEW_DATA = {
         "analysis": "自底向上翻译要求语义动作只出现在产生式末尾（或能用标记非终结符在归约时执行），因此要把内嵌在中部的动作“提出来”，用新非终结符承载前缀部分。\n（1）赋值语句的前缀是 $v=$，把 `PUSH(v)` 和 `=` 合并到 $S_v$ 的产生式末尾，主产生式只在最后执行 ASSI。\n（2）if 的 IF 动作在 then 之前、EL 在 else 之前、IE 在末尾；引入 $S_i$ 表示“if(R) then 部分”，$S_e$ 表示“else 部分”，主产生式在末尾执行 IE。\n（3）while 的 WH 在条件前、DO 在循环体前、WE 在末尾；引入 $S_w$ 生成 WH，$S_d$ 生成 DO，主产生式在末尾执行 WE。这样每个动作都在某个产生式的末尾，可在 LR 归约时执行。",
         "keyPointIds": [
           "ch07-kp04"
+        ]
+      },
+      {
+        "id": "q-ch05-041",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "第五-六章  语法-语义分析_综合练习.ppt",
+        "examSet": "",
+        "tags": [
+          "句子证明",
+          "短语",
+          "句柄",
+          "LL(1)",
+          "LR(0)",
+          "算符优先"
+        ],
+        "stem": "给定文法 $G(S)$：$S\\to a\\mid\\wedge\\mid(T)$，$T\\to T,S\\mid S$。设符号串 $\\alpha=((a,\\wedge),a)$。\n（1）证明 $\\alpha$ 是文法的一个合法句子；\n（2）找出这个句子的短语、简单短语、句柄；\n（3）用 LL(1) 分析法：改写文法并构造预测分析表；\n（4）用 LR(0)（或 SLR(1)）分析法：构造可归约前缀图并判断；\n（5）用简单优先/算符优先分析法：求 FIRSTVT、LASTVT 与优先关系，判断属于哪种优先文法。",
+        "options": [],
+        "images": [
+          "images/f6bb9e121f6d789a-slide-001.png",
+          "images/f6bb9e121f6d789a-slide-002.png"
+        ],
+        "answer": "（1）$S\\Rightarrow(T)\\Rightarrow(T,S)\\Rightarrow(S,S)\\Rightarrow((T),S)\\Rightarrow((T,S),S)\\Rightarrow((S,S),S)\\Rightarrow((a,S),S)\\Rightarrow((a,\\wedge),S)\\Rightarrow((a,\\wedge),a)$，故是句子。\n（2）短语：$((a,\\wedge),a)$、$(a,\\wedge),a$、$(a,\\wedge)$、$a,\\wedge$、$a$、$\\wedge$、$a$；简单短语：三个叶子对应的 $a$、$\\wedge$、$a$；句柄：第一个 $a$。\n（3）原文法 $T\\to T,S\\mid S$ 含左递归且两候选式 SELECT 集相交，不是 LL(1)。改写：$S\\to a\\mid\\wedge\\mid(T)$，$T\\to ST'$，$T'\\to,ST'\\mid\\varepsilon$。SELECT：$S$ 三条为 $\\{a\\},\\{\\wedge\\},\\{ (\\}$；$T\\to ST'$ 为 $\\{a,\\wedge,(\\}$；$T'\\to,ST'$ 为 $\\{,\\}$；$T'\\to\\varepsilon$ 为 $\\{)\\}$。预测分析表按此填写，无冲突，故改写后是 LL(1)。\n（4）原文法（$T\\to T,S\\mid S$）的 LR(0) 可归约前缀图无冲突，是 LR(0) 文法（见原页第 7–8 页）。\n（5）FIRSTVT：$S\\{a,\\wedge,(\\}$，$T\\{,,a,\\wedge,(\\}$；LASTVT：$S\\{a,\\wedge,)\\}$，$T\\{,,a,\\wedge,)\\}$。简单优先关系不唯一，故不是简单优先文法；算符优先关系唯一且右部无相同串，故是算符优先文法。",
+        "analysis": "句子证明按最左推导逐层展开：先把 $S$ 变成 $(T)$，再把 $T$ 展开为 $T,S$，左侧 $T$ 再展开为 $(T)$ 和 $T,S$，逐个替换成 a 或 ∧。\n短语看每个非终结符根子树的叶子；简单短语只对应一层展开，即三个叶子；最左直接短语是第一个 a，故句柄为 a。\nLL(1) 的障碍是 $T\\to T,S\\mid S$ 的左递归和 SELECT 交叠；改写为 $T\\to ST'$、$T'\\to,ST'\\mid\\varepsilon$ 后，列表结构变成“元素 + 若干逗号元素”，SELECT 集分离。\nLR(0) 分析中，$T\\to T,S$ 的递归结构对应“已识别列表再读逗号和元素”，项目集无冲突。\n优先分析中，简单优先要求任意两个终结符之间至多一种优先关系，本题 $\\wedge$ 与 $,$、$)$ 等存在多种关系，故不是简单优先；算符优先只关心终结符之间的优先关系，本题关系唯一，故是算符优先文法。",
+        "keyPointIds": [
+          "ch05-kp10",
+          "ch05-kp04",
+          "ch05-kp06"
+        ]
+      },
+      {
+        "id": "q-ch06-033",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "计算与构造题",
+        "difficulty": 2,
+        "source": "第五-六章  语法-语义分析_综合练习.ppt",
+        "examSet": "",
+        "tags": [
+          "翻译文法",
+          "语义动作",
+          "括号深度"
+        ],
+        "stem": "给定文法 $G(S)$：$S\\to a\\mid\\wedge\\mid(T)$，$T\\to T,S\\mid S$。构造翻译文法，完成：\n（1）统计符号串中 a 的个数和 ∧ 的个数；\n（2）计算符号串中括号的深度。",
+        "options": [],
+        "images": [
+          "images/f6bb9e121f6d789a-slide-013.png",
+          "images/f6bb9e121f6d789a-slide-014.png"
+        ],
+        "answer": "（1）引入全局变量 num1、num2，翻译文法：$S'\\to\\{num1=0;num2=0\\}S\\{\\mathrm{printf}(num1,num2)\\}$；$S\\to a\\{num1++\\}\\mid\\wedge\\{num2++\\}\\mid(T)$；$T\\to T,S\\mid S$。\n（2）引入 num（当前深度）、max（最大深度）：$S'\\to\\{num=0;max=0\\}S\\{\\mathrm{printf}(max)\\}$；$S\\to a\\mid\\wedge\\mid(\\{num++;\\mathrm{if}(num>max)max=num\\}T)\\{num--\\}$；$T\\to T,S\\mid S$。",
+        "analysis": "统计 a 和 ∧ 的个数时，在对应终结符的产生式后插入计数动作；初始化放在开始符号展开前，输出放在整个串分析完后。\n计算括号深度时，每读入一个 `(` 就把当前深度加 1 并更新最大值，每读入一个 `)` 就把深度减 1；深度是“当前嵌套层数”，最大值才是所求的括号深度。\n以 $((a,\\wedge),a)$ 为例：第一个 `(` 深度1，第二个 `(` 深度2，遇到 `)` 回到1，最后 `)` 回到0；max=2，与题目给出的结论一致。",
+        "keyPointIds": [
+          "ch06-kp04",
+          "ch06-kp07"
+        ]
+      },
+      {
+        "id": "q-review-01-04",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "自编补充练习 · T 型图、交叉编译与自举",
+        "examSet": "",
+        "tags": [
+          "T 型图、交叉编译与自举"
+        ],
+        "stem": "一台 x86 主机上的编译器读取 C 源程序并生成 ARM 指令。它的宿主机和目标机分别是什么？",
+        "options": [],
+        "images": [],
+        "answer": "宿主机是 x86，目标机是 ARM。",
+        "analysis": "宿主机运行编译器，目标机运行生成的程序。两者指令集不同，这属于交叉编译。",
+        "keyPointIds": [
+          "ch01-kp04"
+        ]
+      },
+      {
+        "id": "q-review-04-04",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "自编补充练习 · 状态转换图与词法分析器的实现",
+        "examSet": "",
+        "tags": [
+          "状态转换图与词法分析器的实现"
+        ],
+        "stem": "标识符必须以字母开头，后续允许字母或数字。请描述一个识别单个标识符的状态转换图。",
+        "options": [],
+        "images": [],
+        "answer": "从初态读到字母进入接受态，接受态在读到字母或数字时自循环。",
+        "analysis": "初态不接受空串，初态读到数字也不匹配。扫描连续输入时，在接受态遇到分隔符即可结束标识符，把分隔符留给后续扫描。",
+        "keyPointIds": [
+          "ch04-kp04"
+        ]
+      },
+      {
+        "id": "q-review-04-05",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "自编补充练习 · 算术常数处理机与语义动作",
+        "examSet": "",
+        "tags": [
+          "算术常数处理机与语义动作"
+        ],
+        "stem": "扫描无符号十进制整数时用 v 保存累积值。已读入 12，再读到数字 3，应执行什么语义动作？",
+        "options": [],
+        "images": [],
+        "answer": "执行 v ← 10 × v + 3，结果为 123。",
+        "analysis": "十进制数追加一位时，旧值的每一位都左移一位，再加上新数字的数值。",
+        "keyPointIds": [
+          "ch04-kp05"
+        ]
+      },
+      {
+        "id": "q-review-04-07",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "自编补充练习 · Lex 原理与词法分析器的自动生成",
+        "examSet": "",
+        "tags": [
+          "Lex 原理与词法分析器的自动生成"
+        ],
+        "stem": "Lex 规则依次给出关键字 if 和标识符 [a-z]+。分别扫描 if 与 ifx 时，会选中哪条规则？",
+        "options": [],
+        "images": [],
+        "answer": "if 选关键字规则，ifx 选标识符规则。",
+        "analysis": "扫描 if 时两条规则都匹配两个字符，取先写的规则。扫描 ifx 时标识符规则匹配三个字符，最长匹配优先。",
+        "keyPointIds": [
+          "ch04-kp07"
+        ]
+      },
+      {
+        "id": "q-review-04-08",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "自编补充练习 · 词法错误的检测与恢复",
+        "examSet": "",
+        "tags": [
+          "词法错误的检测与恢复"
+        ],
+        "stem": "某语言不允许字符 @ 出现在任何词素中。扫描到它时，如何报告错误并保证后续扫描能继续？",
+        "options": [],
+        "images": [],
+        "answer": "记录非法字符及其位置，跳过这个字符，从下一字符重新扫描。",
+        "analysis": "在当前输入上重复尝试会停在同一位置。跳过一个已确认非法的字符可以恢复扫描，并保留后续合法词素。",
+        "keyPointIds": [
+          "ch04-kp08"
+        ]
+      },
+      {
+        "id": "q-review-07-02",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "自编补充练习 · 抽象语法树与 DAG",
+        "examSet": "",
+        "tags": [
+          "抽象语法树与 DAG"
+        ],
+        "stem": "表达式 (a+b)*(a+b) 中的变量在求值期间不变，运算无副作用。分别用普通语法树和共享公共子表达式的 DAG 表示，需要几个加法节点？",
+        "options": [],
+        "images": [],
+        "answer": "语法树需要两个加法节点，DAG 只需要一个。",
+        "analysis": "语法树的两个子树各自表示一次加法。DAG 可让乘法的两个操作数指向同一加法节点，因而能复用该结果。",
+        "keyPointIds": [
+          "ch07-kp02"
+        ]
+      },
+      {
+        "id": "q-review-09-02",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "自编补充练习 · 基本块代码生成与变量活跃信息",
+        "examSet": "",
+        "tags": [
+          "基本块代码生成与变量活跃信息"
+        ],
+        "stem": "基本块出口时 x 活跃，最新的 x 仅在 R1 中。若后继基本块按约定从内存读取 x，退出本块前需要做什么？",
+        "options": [],
+        "images": [],
+        "answer": "把 R1 中的 x 写回 x 的内存位置。",
+        "analysis": "后继需要的是本块计算的新值。内存仍保留旧值，释放寄存器前必须同步。",
+        "keyPointIds": [
+          "ch09-kp02"
+        ]
+      },
+      {
+        "id": "q-review-09-03",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "自编补充练习 · 寄存器分配三原则与描述表",
+        "examSet": "",
+        "tags": [
+          "寄存器分配三原则与描述表"
+        ],
+        "stem": "没有空闲寄存器。R1 和 R2 各自只存一个临时量，其中 R1 的值已不活跃，R2 的值下一条指令还要用。优先复用哪个寄存器？",
+        "options": [],
+        "images": [],
+        "answer": "优先复用 R1。",
+        "analysis": "R1 的旧值不会再被读取，无需保存。复用 R2 则可能需要写回和重新加载。",
+        "keyPointIds": [
+          "ch09-kp03"
+        ]
+      },
+      {
+        "id": "q-review-09-04",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "自编补充练习 · 寄存器描述符、地址描述符与 getReg",
+        "examSet": "",
+        "tags": [
+          "寄存器描述符、地址描述符与 getReg"
+        ],
+        "stem": "执行 LOAD R2, x 前，R2 仅存 y，内存中的 x 是最新值。加载后应如何更新两个变量的位置记录？",
+        "options": [],
+        "images": [],
+        "answer": "R2 的寄存器描述符改为 x，x 的地址描述符加入 R2，y 的地址描述符移除 R2。",
+        "analysis": "指令覆盖了 R2 中的旧值，同时为 x 增加了一份副本。保留 y 的旧位置记录会让后续代码读错值。",
+        "keyPointIds": [
+          "ch09-kp04"
+        ]
+      },
+      {
+        "id": "q-review-09-05",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "自编补充练习 · 多寄存器代码生成与 LOCR 寻址",
+        "examSet": "",
+        "tags": [
+          "多寄存器代码生成与 LOCR 寻址"
+        ],
+        "stem": "x 的现值同时位于内存和 R2，y 的现值仅在内存。按寄存器优先的 LOCR 规则，LOCR(x) 和 LOCR(y) 分别返回什么？",
+        "options": [],
+        "images": [],
+        "answer": "分别返回寄存器 R2 和 y 的内存地址。",
+        "analysis": "LOCR 查询当前值所在的位置。已有寄存器副本的 x 可以直接参与运算，y 必须从内存取值。",
+        "keyPointIds": [
+          "ch09-kp05"
+        ]
+      },
+      {
+        "id": "q-review-09-06",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "自编补充练习 · 控制流语句的目标代码生成与返填",
+        "examSet": "",
+        "tags": [
+          "控制流语句的目标代码生成与返填"
+        ],
+        "stem": "为 if (B) S1 else S2 生成代码时，条件为假的跳转和 S1 末尾的无条件跳转各应回填到哪里？",
+        "options": [],
+        "images": [],
+        "answer": "假跳转指向 S2 的首条指令，S1 末尾的跳转指向整个条件语句后的第一条指令。",
+        "analysis": "条件为假应跳过 S1。条件为真执行完 S1 后应跳过 S2。两个目标地址在对应位置生成时才能确定。",
+        "keyPointIds": [
+          "ch09-kp06"
+        ]
+      },
+      {
+        "id": "q-review-09-07",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "简答题",
+        "difficulty": 2,
+        "source": "自编补充练习 · 窥孔优化",
+        "examSet": "",
+        "tags": [
+          "窥孔优化"
+        ],
+        "stem": "普通内存上连续执行 STORE x, R1 和 LOAD R1, x，两条指令之间无跳转入口、无其他写入。哪一条可以通过窥孔优化删除？",
+        "options": [],
+        "images": [],
+        "answer": "可删除第二条 LOAD R1, x。",
+        "analysis": "第一条把 R1 的值写入 x，且不改变 R1。紧接着把相同值读回同一寄存器没有改变结果。",
+        "keyPointIds": [
+          "ch09-kp07"
         ]
       }
     ]
@@ -11569,24 +11797,24 @@ window.COMPILER_REVIEW_DATA = {
       "ch08": 9,
       "ch09": 7
     },
-    "questionCount": 343,
+    "questionCount": 355,
     "questionsByChapter": {
-      "ch01": 25,
-      "ch02": 82,
-      "ch03": 46,
-      "ch04": 7,
+      "ch01": 26,
+      "ch02": 70,
+      "ch03": 58,
+      "ch04": 11,
       "ch05": 76,
-      "ch06": 33,
-      "ch07": 40,
-      "ch08": 11,
-      "ch09": 23
+      "ch06": 37,
+      "ch07": 37,
+      "ch08": 31,
+      "ch09": 9
     },
     "questionsByType": {
       "单选题": 170,
       "多选题": 12,
       "判断题": 43,
       "填空题": 28,
-      "简答题": 10,
+      "简答题": 22,
       "计算与构造题": 80
     },
     "examCount": 4,
@@ -11622,5 +11850,5 @@ window.COMPILER_REVIEW_DATA = {
     ],
     "imageCount": 168
   },
-  "builtAt": "2026-11-30T15:50:35Z"
+  "builtAt": "2026-12-01T06:21:54Z"
 };

@@ -4,8 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>编译原理</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="assets/katex/katex.min.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,7 +12,7 @@
   <header class="top-nav" role="banner">
     <div class="top-nav__inner">
       <div class="top-nav__left">
-        <button class="brand" id="brandBtn" type="button" aria-label="返回知识学习">
+        <button class="brand" id="brandBtn" type="button" aria-label="返回首页">
           <span class="brand__mark" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="16 18 22 12 16 6"/>
@@ -24,7 +23,7 @@
         </button>
 
         <nav class="top-nav__links" aria-label="主导航">
-          <button class="nav-tab is-active" data-view="home" type="button">首页</button>
+          <button class="nav-tab is-active" data-view="home" aria-current="page" type="button">首页</button>
           <button class="nav-tab" data-view="knowledge" type="button">知识学习</button>
           <button class="nav-tab" data-view="practice" type="button">巩固练习</button>
           <button class="nav-tab" data-view="exams" type="button">真题模拟</button>
@@ -60,7 +59,7 @@
     <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="搜索考点与题目">
       <div class="search-modal__header">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="globalSearchInput" type="search" placeholder="搜索 74 个考点或 343 道题目（如 LL(1)、LR(0)、NFA、句柄、回填）" autocomplete="off" />
+        <input id="globalSearchInput" type="search" aria-label="搜索考点或题目" placeholder="搜索考点或题目，例如 LL(1)、NFA、回填" autocomplete="off" />
         <button class="icon-btn" id="closeSearchBtn" type="button" aria-label="关闭">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -114,6 +113,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="assets/katex/katex.min.js"></script>
   <script src="data/bundle.js"></script>
   <script src="markdown.js"></script>
   <script src="app.js"></script>
