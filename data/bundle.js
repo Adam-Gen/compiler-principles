@@ -11875,6 +11875,257 @@ window.COMPILER_REVIEW_DATA = {
         ]
       },
       {
+        "id": "q-ppt-focus-sdd-03",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译前端《第五章 语法分析1》幻灯片 9–13、《第五章 语法分析5》幻灯片 18–22",
+        "examSet": "",
+        "tags": [
+          "语法分析与语义翻译"
+        ],
+        "stem": "文法 `E → E + T | T`，`T → id | ( E )`。消除直接左递归，计算新非终结符的 FIRST、FOLLOW 和各候选式的 SELECT，写出对应分析表行。预测分析 `id+(id+)` 时，第一个空表项在哪里？",
+        "options": [],
+        "images": [],
+        "answer": "`E → T R`，`R → + T R | ε`。分析 `id+(id+)` 时，第一个空表项为 `M[T, )]`。",
+        "analysis": "`FIRST(R)={+,ε}`，`FOLLOW(R)=FOLLOW(E)={),$}`。因此 `R → + T R` 只填 `M[R,+]`，`R → ε` 填 `M[R,)]` 和 `M[R,$]`。在括号内匹配 `id` 后，遇 `+` 必须选非空分支。读完这个 `+` 后栈顶是 `T`，向前看是 `)`，而 `T` 只能从 `id` 或 `(` 开始。",
+        "keyPointIds": [
+          "ch05-kp02",
+          "ch05-kp03",
+          "ch05-kp04"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-sdd-04",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译前端《第五章 语法分析5》幻灯片 23、编译补充《ch06-自底向上LR语法分析方法》第 69–79 页",
+        "examSet": "",
+        "tags": [
+          "语法分析与语义翻译"
+        ],
+        "stem": "增广文法的原产生式是 `S → L = R | R`，`L → * R | id`，`R → L`。写出从初态沿 `L` 转移得到的两个 LR(0) 项目，计算 `FOLLOW(R)`，说明该状态在 `=` 列为何有 SLR 冲突。再写出同一状态的规范 LR(1) 项目的向前看符号。",
+        "options": [],
+        "images": [],
+        "answer": "SLR 在 `=` 上移进–归约冲突。规范 LR(1) 在此状态只允许于 `$` 上按 `R → L` 归约。",
+        "analysis": "`GOTO(I₀,L)` 有 `S → L · = R` 和 `R → L ·`。`S → L = R` 使 `=` 进入 `FOLLOW(L)`，`L → * R` 把 `FOLLOW(L)` 传给 `FOLLOW(R)`，而 `$` 从 `S → R` 传入。所以 `FOLLOW(R)={=,$}`。SLR 据此在 `=` 上填归约，与首个项目的移进重叠。规范 LR(1) 的两个项目是 `[S → L · = R, $]`、`[R → L ·, $]`，其中后者从初态的 `S → · R` 获得 `$`。其归约列仅为 `$`。",
+        "keyPointIds": [
+          "ch05-kp06",
+          "ch05-kp07",
+          "ch05-kp08"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-sdd-05",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译补充《ch06-语法制导翻译》幻灯片 24、27–29",
+        "examSet": "",
+        "tags": [
+          "语法分析与语义翻译"
+        ],
+        "stem": "声明文法 `D → T L`，`T → char | int`，`L → id R`，`R → , id R | ε`。设 `char` 宽 1 字节，`int` 宽 4 字节，首地址为 12，连续布局且无填充。设计一个 L 属性定义，为每个标识符写出类型与偏移，并返回下一个空闲地址。跟踪 `int x,y,z`。",
+        "options": [],
+        "images": [],
+        "answer": "`x、y、z` 的偏移分别为 **12、16、20**，下一个空闲地址为 **24**。",
+        "analysis": "`T` 综合得到 `type,width`。在 `D → T L` 中，令 `L` 继承 `T` 的类型和宽度，并给 `L.off=12`。在 `L → id R` 中，为 `id` 登记当前偏移，令 `R` 继承同样的类型和宽度、偏移增一个宽度。`R → , id R₁` 同样登记当前偏移并递推。`R → ε` 把继承偏移作为综合属性 `next` 返回，外层逐级复制。每个继承属性都由父结点或左边符号的信息得到，按从左到右遍历即可。",
+        "keyPointIds": [
+          "ch06-kp04",
+          "ch06-kp05",
+          "ch06-kp06"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-sdd-06",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译补充《ch06-语法制导翻译》幻灯片 24、27–29",
+        "examSet": "",
+        "tags": [
+          "语法分析与语义翻译"
+        ],
+        "stem": "对产生式 `A → B C`，给出规则 `B.in=A.in`，`B.out=2×B.in`，`C.in=B.out+1`，`C.out=C.in+3`，`A.out=C.out`。当 `A.in=4` 时画依赖链并算值。再分别判断把第一条换为 `B.in=C.out` 或 `B.in=C.seed` 的结果。第二种变体中的 `C.seed` 是独立常量 5。说明有没有环、能不能按 L 属性定义求值。",
+        "options": [],
+        "images": [],
+        "answer": "原规则 `A.out=12`，属于 L 属性定义。第一种变体有环。第二种变体无环且 `A.out=14`，仍违反 L 属性的依赖限制。",
+        "analysis": "原链为 `A.in→B.in→B.out→C.in→C.out→A.out`，值依次为 `4、4、8、9、12、12`。第一种从 `C.out` 接回 `B.in`，形成四点环，属性无法按拓扑序求值。第二种可以先得到独立的 `C.seed=5`，再计算 `B.out=10、C.in=11、C.out=14`。但 `B.in` 依赖右兄弟 `C` 的属性，仍违反该产生式上的 L 属性条件。",
+        "keyPointIds": [
+          "ch06-kp04",
+          "ch06-kp05",
+          "ch06-kp06"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-backend-04",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译补充《ch07-中间代码生成》幻灯片 97–105",
+        "examSet": "",
+        "tags": [
+          "中间代码到目标代码"
+        ],
+        "stem": "按回填方法生成 `if (a<b || (c<d && !(e<f))) x=1; else x=2;`。每个关系式占两条指令，先生成条件为真的跳转，再生成无条件跳转。指令从 1 编号。分别写出求出内层 `&&` 和外层 `||` 后的真假链，以及回填后的代码。",
+        "options": [],
+        "images": [],
+        "answer": "`&&` 完成时真链 `{6}`、假链 `{4,5}`。`||` 完成时真链 `{1,6}`、假链 `{4,5}`。",
+        "analysis": "三个关系式分别占 `1–2`、`3–4`、`5–6`。取反交换最后一组的真假链。处理 `&&` 时把 `3` 回填到 `5`，处理 `||` 时把 `2` 回填到 `3`。最后把整式真链填 `7`、假链填 `9`。\n\n```text\n1: if a<b goto 7\n2: goto 3\n3: if c<d goto 5\n4: goto 9\n5: if e<f goto 9\n6: goto 7\n7: x = 1\n8: goto 10\n9: x = 2\n10: 后续指令\n```",
+        "keyPointIds": [
+          "ch07-kp04",
+          "ch07-kp06",
+          "ch07-kp07"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-backend-05",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译补充《ch09-代码优化》幻灯片 88–90",
+        "examSet": "",
+        "tags": [
+          "中间代码到目标代码"
+        ],
+        "stem": "`B1: x=0; y=1` 后进入 `B2: x=x+y; if x<n goto B2`，条件失败转 `B3: return x`。写出三个块的 USE、DEF，并用 `OUT=∪IN[后继]`、`IN=USE∪(OUT−DEF)` 求不动点。`B1` 的 `y=1` 能删吗？",
+        "options": [],
+        "images": [],
+        "answer": "`IN[B1]={n}`，`IN[B2]={x,y,n}`，`IN[B3]={x}`。`B1` 中的 `y=1` 不能删。",
+        "analysis": "`B1` 的 `USE=∅、DEF={x,y}`。`B2` 的 `USE={x,y,n}、DEF=∅`，因为右边的 `x` 在本块首次定义前就被读，课件口径只把先定值的变量计入 DEF。`B3` 的 `USE={x}、DEF=∅`。\n\n`OUT[B3]=∅`。对 `B2`，先用后继 `B3` 得到 `{x}`，计算 `IN[B2]={x,y,n}`，再通过自环把它带回 `OUT[B2]`。因此 `OUT[B1]=OUT[B2]={x,y,n}`，再迭代集合不变。`y` 的值在进入循环后被使用。",
+        "keyPointIds": [
+          "ch08-kp02",
+          "ch08-kp03",
+          "ch08-kp07"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-backend-06",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译后端《第八章 优化》幻灯片 3、编译补充《ch09-代码优化》幻灯片 35–37、70–72",
+        "examSet": "",
+        "tags": [
+          "中间代码到目标代码"
+        ],
+        "stem": "`while (i<n) { t=a/b; s=s+t; i=i+1; }`。`a,b` 在循环内恒定，假设只有除零会使该除法触发异常，`t` 在出口不活跃。先判断何时可以把 `t=a/b` 外提，再写出一种在 `b` 可能为零时也保持行为的代码。",
+        "options": [],
+        "images": [],
+        "answer": "证明 `b≠0` 后可无条件外提。仅知 `b` 循环不变时，可先检查循环是否会进入，再在真分支计算一次。",
+        "analysis": "原循环在初始 `i>=n` 时不求值 `a/b`。无条件外提会在原来零次迭代的路径上增加可能的除零异常。可以生成 `if (i<n) { t=a/b; do { s=s+t; i=i+1; } while (i<n); }`。除了初次检查外，后面的循环条件仍在 `i` 自增后判断。计算 `t` 的位置保持了首次进入时的异常行为。",
+        "keyPointIds": [
+          "ch08-kp01",
+          "ch08-kp05",
+          "ch08-kp06"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-backend-07",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译后端《第九章 目标代码生成(1)》幻灯片 9–11、《第九章 目标代码生成(2)》幻灯片 3、14–17",
+        "examSet": "",
+        "tags": [
+          "中间代码到目标代码"
+        ],
+        "stem": "块入口 `R0` 存有最新 `x`，`R1` 存有最新 `y`，二者内存副本均过期。紧接着执行 `z=x+y`、`w=y+z`，块出口仅 `x,w` 活跃且需在内存。指令 `ADD Rd,Rs` 覆盖 `Rd`，`ST [v],R` 写回内存。给出使存储次数最少的代码和每步寄存器描述符。",
+        "options": [],
+        "images": [],
+        "answer": "最少两次存储。先写回 `x`，用 `R0` 承载 `z`，再用 `R1` 承载 `w` 并写回。",
+        "analysis": "```text\nST [x],R0\nADD R0,R1\nADD R1,R0\nST [w],R1\n```\n\n第一条后 `(R0:x,R1:y)`，且 `[x]` 有效。第二条后 `(R0:z,R1:y)`，`y` 留给下一条。第三条后 `(R0:z,R1:w)`，`z、y` 都无需写回。第四条后 `[w]` 有效。两项活跃变量各需一次内存写回，故已达到下界。",
+        "keyPointIds": [
+          "ch09-kp02",
+          "ch09-kp03",
+          "ch09-kp04"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-objective-03",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "多选题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译前端《第四章 词法分析》幻灯片 3、5、8–11",
+        "examSet": "",
+        "tags": [
+          "易失分题型"
+        ],
+        "stem": "词法约定：标识符为字母后接任意字母或数字，保留字只有 `if`，整数为非空数字串，运算符为 `<`、`<=`、`=`，忽略空白。按最长匹配扫描 `if1<=if<==23`。选出正确说法。",
+        "options": [
+          "A. `if1` 是一个标识符",
+          "B. `<==` 是一个 Token",
+          "C. `if1` 后的 `<=` 是一个 Token",
+          "D. 独立的 `if` 是关键字，整个输入产生六个 Token"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "先把 `if1` 整体识别为标识符，再扫描 `<=`。下一段恰为 `if`，查保留字表，得到关键字。结尾 `<==23` 的最大合法前缀是 `<=`，余下 `=` 和整数 `23`，合计六个 Token。",
+        "keyPointIds": [
+          "ch04-kp02",
+          "ch04-kp03",
+          "ch04-kp06"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-objective-04",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译前端《第五章 语法分析5》幻灯片 18–22",
+        "examSet": "",
+        "tags": [
+          "易失分题型"
+        ],
+        "stem": "设 `S → A b | c`，`A → d A | B`，`B → b | ε`。填出 `FIRST(A)`、`FOLLOW(B)`，再写出预测分析表的冲突格及冲突产生式。",
+        "options": [],
+        "images": [],
+        "answer": "`FIRST(A)={d,b,ε}`，`FOLLOW(B)={b}`。`M[B,b]` 同时填入 `B → b` 和 `B → ε`。",
+        "analysis": "`A` 可直接从 `d` 开始，也可经 `B` 从 `b` 开始或推出 ε。`A` 在 `S → A b` 中后继 `b`，`B` 在 `A → B` 末尾，继承 `FOLLOW(A)`。`SELECT(B→b)={b}`，`SELECT(B→ε)=FOLLOW(B)={b}`。冲突来自输入 `b` 既可能属于 `B`，也可能是 `S` 产生式尾部的 `b`。",
+        "keyPointIds": [
+          "ch05-kp03",
+          "ch05-kp04"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-objective-05",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "多选题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译后端《第八章 优化》幻灯片 6–7、10–14",
+        "examSet": "",
+        "tags": [
+          "易失分题型"
+        ],
+        "stem": "基本块依次为 `t=a+b`、`a=c`、`u=a+b`、`v=t`、`t=0`。出口只活跃 `u,v`，算术没有副作用且不陷阱。构造 DAG 后，选出正确说法。",
+        "options": [
+          "A. 两个 `a+b` 因为文本相同而共用同一节点",
+          "B. `t=0` 可以从重组结果删除",
+          "C. 能用 `c` 替代第二个加法里的 `a`",
+          "D. 第一个加法的结果必须保留给 `v`"
+        ],
+        "images": [],
+        "answer": "BCD",
+        "analysis": "新 `a` 是 `c` 的别名。第一个加法的输入是入口值 `a₀,b₀`，第二个的输入是 `c₀,b₀`。赋值 `v=t` 把 `v` 挂到第一个加法。`t=0` 只移动 `t` 的标记，旧加法仍由活跃的 `v` 保留。可以重组为 `v=a+b`、`u=c+b`。",
+        "keyPointIds": [
+          "ch08-kp03",
+          "ch08-kp04",
+          "ch08-kp07"
+        ]
+      },
+      {
         "id": "q-review-01-04",
         "chapterId": "ch01",
         "chapterTitle": "第1章 编译程序基本概念",
@@ -12279,25 +12530,25 @@ window.COMPILER_REVIEW_DATA = {
       "ch08": 9,
       "ch09": 7
     },
-    "questionCount": 373,
+    "questionCount": 384,
     "questionsByChapter": {
       "ch01": 26,
       "ch02": 70,
       "ch03": 59,
-      "ch04": 11,
-      "ch05": 77,
-      "ch06": 42,
-      "ch07": 41,
-      "ch08": 36,
-      "ch09": 11
+      "ch04": 12,
+      "ch05": 80,
+      "ch06": 44,
+      "ch07": 42,
+      "ch08": 39,
+      "ch09": 12
     },
     "questionsByType": {
       "单选题": 171,
-      "多选题": 15,
+      "多选题": 17,
       "判断题": 43,
-      "填空题": 30,
+      "填空题": 31,
       "简答题": 22,
-      "计算与构造题": 92
+      "计算与构造题": 100
     },
     "examCount": 4,
     "examSummaries": [
@@ -12332,5 +12583,5 @@ window.COMPILER_REVIEW_DATA = {
     ],
     "imageCount": 168
   },
-  "builtAt": "2026-12-01T09:27:15Z"
+  "builtAt": "2026-12-01T09:35:26Z"
 };
