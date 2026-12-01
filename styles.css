@@ -939,16 +939,16 @@ button { cursor: pointer; }
 /* Course overview */
 .home-stage { padding: 0 var(--page-gutter) 60px; }
 .home-spread { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr); gap: clamp(24px,5vw,72px); align-items: center; padding: clamp(32px,5vw,70px) 0; }
-.home-hero { min-width: 0; }
-.home-byline { color: var(--primary); display: flex; align-items: center; gap: 12px; margin: 0 0 16px; font-size: 14px; font-weight: 650; }
-.home-byline::before { content: ""; width: 28px; border-top: 2px solid; }
+.home-hero { min-width: 0; text-align: center; }
+.home-byline { color: var(--primary); display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 16px; font-size: 14px; font-weight: 650; }
+.home-byline::before, .home-byline::after { content: ""; width: 28px; border-top: 2px solid; }
 .home-hero__title { font: 700 clamp(50px,5vw,78px)/1.15 "Songti SC","Noto Serif CJK SC",SimSun,serif; margin: 0; letter-spacing: -.04em; }
-.home-intro { color: var(--text-secondary); line-height: 1.9; max-width: 27em; margin: 20px 0 24px; }
-.home-hero__actions, .home-facts { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.home-intro { color: var(--text-secondary); line-height: 1.9; max-width: 27em; margin: 20px auto 24px; }
+.home-hero__actions, .home-facts { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; }
 .home-hero__actions .btn { min-height: 44px; padding-inline: 20px; }
 .home-facts { margin: 32px 0 0; gap: 0; }
 .home-facts div { display: flex; flex-direction: column-reverse; padding: 0 clamp(14px,2vw,26px); border-left: 1px solid var(--border-strong); }
-.home-facts div:first-child { border: 0; padding-left: 0; }
+.home-facts div:first-child { border: 0; }
 .home-facts dt, .home-directory header span, .directory-count { font-size: 13px; color: var(--text-muted); }
 .home-facts dd { margin: 0; font: 500 28px/1.3 var(--font-mono); }
 .home-directory { border-top: 1px solid var(--border-strong); padding-top: 22px; }
@@ -1178,7 +1178,7 @@ button { cursor: pointer; }
   .home-spread, .directory-grid { grid-template-columns: 1fr; }
   .home-byline { margin-bottom: 10px; }
   .home-facts { margin-top: 20px; }
-  .home-intro { margin: 12px 0 18px; }
+  .home-intro { margin-block: 12px 18px; }
   .top-nav { height: auto; }
   .top-nav__inner { padding: 6px 14px 0; display: grid; grid-template-columns: 1fr auto; gap: 4px; }
   .top-nav__left { display: contents; }
