@@ -9836,6 +9836,256 @@ window.COMPILER_REVIEW_DATA = {
         ]
       },
       {
+        "id": "q-exam-focus-sdd-01",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "考试重点专项 · 原创练习",
+        "examSet": "",
+        "tags": [
+          "语法分析与语义翻译"
+        ],
+        "stem": "给出 SDD：`S → E {S.val = E.val}`，`E → E₁ + T {E.val = E₁.val + T.val}`，`E → T {E.val = T.val}`，`T → T₁ * F {T.val = T₁.val * F.val}`，`T → F {T.val = F.val}`，`F → num {F.val = num.lexval}`。\n\n用自底向上的思路判断 `2+3*4` 和 `2+*4` 是否可接受。对合法串列出归约与关键属性值，并写出最终输出。",
+        "options": [],
+        "images": [],
+        "answer": "接受 `2+3*4`，输出 **14**。拒绝 `2+*4`。",
+        "analysis": "1. 将 `2` 依次归约为 `F(2)、T(2)、E(2)`，再移进 `+`。\n2. 将 `3` 归约为 `F(3)、T(3)`，移进 `*` 和 `4`，把 `4` 归约为 `F(4)`。\n3. 先按 `T → T₁ * F` 归约得到 `T(12)`，再按 `E → E₁ + T` 得 `E(14)`。在输入结束时归约为 `S(14)` 并接受。\n4. `+` 后应开始一个 `T`，而 `T` 只能以 `num` 开始，因此 `2+*4` 在 `*` 处报错，无最终语义值。",
+        "keyPointIds": [
+          "ch06-kp04",
+          "ch06-kp05",
+          "ch06-kp07"
+        ]
+      },
+      {
+        "id": "q-exam-focus-sdd-02",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "考试重点专项 · 原创练习",
+        "examSet": "",
+        "tags": [
+          "语法分析与语义翻译"
+        ],
+        "stem": "给出 SDD：`S → d R {R.acc = d.val; S.val = R.out}`，`R → d R₁ {R₁.acc = 2 × R.acc + d.val; R.out = R₁.out}`，`R → ε {R.out = R.acc}`，`d` 只取 `0` 或 `1`。\n\n用预测分析的思路处理 `1011`，写出各层 `acc`、最终 `S.val`，并判断 `102` 是否可接受。",
+        "options": [],
+        "images": [],
+        "answer": "`acc` 依次为 **1、2、5、11**，`S.val = 11`。`102` 被拒绝。",
+        "analysis": "1. 读第一位 `1`，通过 `S → d R` 给首层 `R` 传入 `acc = 1`。\n2. 每读到一位，就在递归前计算下一层继承属性。读 `0` 得 `2`，读 `1` 得 `5`，再读 `1` 得 `11`。\n3. 到输入末尾选择 `R → ε`，令 `out = 11`。各层返回同一个 `out`，最终赋给 `S.val`。\n4. 读到 `2` 时无法继续匹配 `d`，也不能以 ε 接受，因为输入尚未结束。",
+        "keyPointIds": [
+          "ch06-kp04",
+          "ch06-kp05",
+          "ch06-kp08"
+        ]
+      },
+      {
+        "id": "q-exam-focus-backend-01",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "考试重点专项 · 原创练习",
+        "examSet": "",
+        "tags": [
+          "中间代码到目标代码"
+        ],
+        "stem": "把下面的嵌套 `while` / `if` 翻译成三地址码，划分基本块并画控制流图。对真分支的基本块构造 DAG，重组代码并生成目标指令。\n\n```text\nwhile (i < n) {\n  if (a > b) { x = a + b; y = a + b; }\n  else { x = b; y = b; }\n  i = i + 1;\n}\n```\n\n假设整数运算无副作用且不陷阱，真分支出口处 `x、y` 均活跃。目标机有一个寄存器 `R`，支持 `LD R,[v]`、`ADD R,[v]`、`ST [v],R` 和 `JMP label`。`a、b` 在内存中，循环自增块的标号为 `L_inc`。",
+        "options": [],
+        "images": [],
+        "answer": "真分支优化后只计算一次 a + b，并把结果写给 x 和 y，再跳到循环自增块。完整步骤见解析。",
+        "analysis": "一种三地址码如下，条件真时跳转，假时顺序执行。\n\n```text\n1: if i >= n goto 10\n2: if a <= b goto 6\n3: x = a + b\n4: y = a + b\n5: goto 8\n6: x = b\n7: y = b\n8: i = i + 1\n9: goto 1\n10: halt\n```\n\n基本块为 `B1=(1)`、`B2=(2)`、`B3=(3,4,5)`、`B4=(6,7)`、`B5=(8,9)`、`B6=(10)`。\n\n边为 `B1→B6/B2`、`B2→B4/B3`、`B3→B5`、`B4→B5`、`B5→B1`。\n\n```text\nB1 -> B6 (exit)\n |\n v\nB2 -> B4 --+\n |          |\n v          v\nB3 ------> B5 -> B1\n```\n\n`B3` 的 DAG 有入口叶节点 `a、b`，一个 `+(a,b)` 节点同时挂接 `x、y`。重组为 `x = a + b`、`y = x`、`goto 8`。寄存器中的和可以分别写回两个活跃变量。\n\n```text\nLD R,[a]\nADD R,[b]\nST [x],R\nST [y],R\nJMP L_inc\n```",
+        "keyPointIds": [
+          "ch07-kp04",
+          "ch07-kp06"
+        ]
+      },
+      {
+        "id": "q-exam-focus-backend-02",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "计算与构造题",
+        "difficulty": 2,
+        "source": "考试重点专项 · 原创练习",
+        "examSet": "",
+        "tags": [
+          "中间代码到目标代码"
+        ],
+        "stem": "将 `while (i < n) { if (x == 0) y = y + 2; i = i + 1; }` 写成带标号的三地址码。",
+        "options": [],
+        "images": [],
+        "answer": "外层条件失败跳到出口，内层条件失败跳到 `i` 自增，循环体末尾跳回外层条件。",
+        "analysis": "```text\nL_test: if i >= n goto L_exit\n        if x != 0 goto L_inc\n        y = y + 2\nL_inc:  i = i + 1\n        goto L_test\nL_exit: halt\n```\n\n`i` 的更新要放在 `if` 的汇合点，因此不管 `x` 是否为 0，每轮都执行一次。",
+        "keyPointIds": [
+          "ch07-kp04",
+          "ch07-kp06",
+          "ch07-kp07"
+        ]
+      },
+      {
+        "id": "q-exam-focus-backend-03",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "计算与构造题",
+        "difficulty": 2,
+        "source": "考试重点专项 · 原创练习",
+        "examSet": "",
+        "tags": [
+          "中间代码到目标代码"
+        ],
+        "stem": "独立使用下面的三地址码。找出首指令、划分基本块并列出所有控制流边。\n\n```text\n1: if i >= n goto 6\n2: if x == 0 goto 4\n3: y = y + 2\n4: i = i + 1\n5: goto 1\n6: halt\n```",
+        "options": [],
+        "images": [],
+        "answer": "首指令为 **1、2、3、4、6**。基本块为 `B1=[1]、B2=[2]、B3=[3]、B4=[4,5]、B5=[6]`。",
+        "analysis": "第 1 条是程序入口，`1、4、6` 是跳转目标，`2、3、6` 紧跟跳转指令。合并去重后得到首指令。\n\n边为 `B1→B5/B2`、`B2→B4/B3`、`B3→B4`、`B4→B1`。`B5` 停机，无后继。",
+        "keyPointIds": [
+          "ch08-kp02"
+        ]
+      },
+      {
+        "id": "q-exam-focus-backend-04",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "考试重点专项 · 原创练习",
+        "examSet": "",
+        "tags": [
+          "中间代码到目标代码"
+        ],
+        "stem": "对基本块 `t1=a+b; t2=a+b; x=t1*2; y=t2*2; z=0` 构造 DAG，列出节点及变量标记。假设出口处只有 `x、y` 活跃，整数运算无副作用且不陷阱，写出优化后的三地址码。",
+        "options": [],
+        "images": [],
+        "answer": "优化后可以写成 `t = a + b`、`x = t * 2`、`y = x`。",
+        "analysis": "1. 叶子是入口值 `a、b` 和常量 `2、0`。\n2. 建立 `+(a,b)` 节点，挂 `t1、t2` 两个标记。\n3. 建立 `*(+(a,b),2)` 节点，挂 `x、y` 两个标记。常量 `0` 的节点挂 `z`。\n4. `z` 出口不活跃，可删除赋值。两个活跃名字 `x、y` 都要保留，只计算一次乘法并复制结果。",
+        "keyPointIds": [
+          "ch08-kp03",
+          "ch08-kp04",
+          "ch08-kp07"
+        ]
+      },
+      {
+        "id": "q-exam-focus-backend-05",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "考试重点专项 · 原创练习",
+        "examSet": "",
+        "tags": [
+          "中间代码到目标代码"
+        ],
+        "stem": "给定已优化基本块 `t = a + b; x = t * 2; y = x`。出口处 `x、y` 活跃，进入时 `a、b` 在内存，`t` 出口不活跃。\n\n只有寄存器 `R`，可用 `LD R,[v]`、`ADD R,[v]`、`MUL R,#k`、`ST [v],R`。生成目标代码，注明何时写回。",
+        "options": [],
+        "images": [],
+        "answer": "```text\nLD R,[a]\nADD R,[b]\nMUL R,#2\nST [x],R\nST [y],R\n```",
+        "analysis": "`ADD` 后寄存器内是 `t`，可直接用于乘法。乘法结束后 `R` 同时代表最终的 `x` 和 `y`，在出口前分别写回两者。`t` 无需落地。",
+        "keyPointIds": [
+          "ch09-kp01",
+          "ch09-kp02",
+          "ch09-kp04"
+        ]
+      },
+      {
+        "id": "q-exam-focus-objective-01",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "考试重点专项 · 原创练习",
+        "examSet": "",
+        "tags": [
+          "易失分题型"
+        ],
+        "stem": "选出关于属性求值与分析过程的正确说法。",
+        "options": [
+          "A. S 属性定义只包含综合属性",
+          "B. 继承属性一律只能在结点归约后计算",
+          "C. LR 归约时可利用右部符号的属性计算左部综合属性",
+          "D. 计算某属性前，必须先得到它依赖的属性"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "S 属性定义只含综合属性。LR 可在归约时综合右部属性。属性必须满足依赖顺序，继承属性不会自动等到结点归约后才计算。",
+        "keyPointIds": [
+          "ch06-kp05",
+          "ch06-kp06",
+          "ch06-kp07"
+        ]
+      },
+      {
+        "id": "q-exam-focus-objective-02",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "考试重点专项 · 原创练习",
+        "examSet": "",
+        "tags": [
+          "易失分题型"
+        ],
+        "stem": "哪些指令属于标准基本块划分算法中的首指令候选？",
+        "options": [
+          "A. 程序第一条指令",
+          "B. 任意跳转的目标指令",
+          "C. 任意跳转之后紧邻的指令（如果存在）",
+          "D. 任意跳转之前紧邻的指令"
+        ],
+        "images": [],
+        "answer": "ABC",
+        "analysis": "入口、跳转目标和跳转后紧邻的指令都是候选。跳转前一条指令只有同时满足其他规则时才会成为首指令。",
+        "keyPointIds": [
+          "ch08-kp02"
+        ]
+      },
+      {
+        "id": "q-exam-focus-objective-03",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "考试重点专项 · 原创练习",
+        "examSet": "",
+        "tags": [
+          "易失分题型"
+        ],
+        "stem": "四元式通常写作 `(____, ____, ____, ____)`。回填用于补上生成跳转指令时尚未确定的 ____。",
+        "options": [],
+        "images": [],
+        "answer": "运算符、第一操作数、第二操作数、结果、跳转目标。",
+        "analysis": "四元式常记作 `(op, arg1, arg2, result)`。回填把待定跳转的指令位置保存在列表中，等目标地址确定后统一补写。",
+        "keyPointIds": [
+          "ch07-kp04",
+          "ch07-kp07"
+        ]
+      },
+      {
+        "id": "q-exam-focus-objective-04",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "考试重点专项 · 原创练习",
+        "examSet": "",
+        "tags": [
+          "易失分题型"
+        ],
+        "stem": "在同一个基本块内依次执行 `u=a+b; a=a+1; v=a+b`。怎样构造 DAG？",
+        "options": [
+          "A. 两个 `a+b` 共用同一节点",
+          "B. 两个表达式只需比较运算符就能合并",
+          "C. 两个 `a+b` 必须区分 `a` 的两个值",
+          "D. 只保留最后一个加法，直接用它给 `u` 赋值"
+        ],
+        "images": [],
+        "answer": "C",
+        "analysis": "第 1 个 `a+b` 使用入口值 `a₀`，第 2 个使用更新值 `a₁`。两个加法节点的操作数不同，不能因为符号文本相同就共用。",
+        "keyPointIds": [
+          "ch08-kp03",
+          "ch08-kp04"
+        ]
+      },
+      {
         "id": "q-ch01-022",
         "chapterId": "ch01",
         "chapterTitle": "第1章 编译程序基本概念",
@@ -11871,25 +12121,25 @@ window.COMPILER_REVIEW_DATA = {
       "ch08": 9,
       "ch09": 7
     },
-    "questionCount": 355,
+    "questionCount": 366,
     "questionsByChapter": {
       "ch01": 26,
       "ch02": 70,
       "ch03": 58,
       "ch04": 11,
       "ch05": 76,
-      "ch06": 37,
-      "ch07": 37,
-      "ch08": 31,
-      "ch09": 9
+      "ch06": 40,
+      "ch07": 40,
+      "ch08": 35,
+      "ch09": 10
     },
     "questionsByType": {
-      "单选题": 170,
-      "多选题": 12,
+      "单选题": 171,
+      "多选题": 14,
       "判断题": 43,
-      "填空题": 28,
+      "填空题": 29,
       "简答题": 22,
-      "计算与构造题": 80
+      "计算与构造题": 87
     },
     "examCount": 4,
     "examSummaries": [
@@ -11924,5 +12174,5 @@ window.COMPILER_REVIEW_DATA = {
     ],
     "imageCount": 168
   },
-  "builtAt": "2026-12-01T07:50:43Z"
+  "builtAt": "2026-12-01T09:20:42Z"
 };

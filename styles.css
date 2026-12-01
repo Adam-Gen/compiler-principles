@@ -806,6 +806,24 @@ button { cursor: pointer; }
 
 .runner-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .exam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.exam-focus { display: grid; gap: 18px; margin-bottom: 20px; }
+.exam-focus h2, .exam-focus h3 { margin: 0; }
+.exam-focus h2 { font-size: 22px; }
+.exam-focus h3 { font-size: 16px; }
+.exam-focus p { margin: 6px 0 0; color: var(--text-secondary); line-height: 1.6; }
+.exam-focus__topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.exam-focus__topics article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+}
+.exam-focus__topics p { flex: 1; margin-bottom: 12px; }
+@media (max-width: 760px) {
+  .exam-focus__topics { grid-template-columns: 1fr; }
+}
 .exam-timer { font-family: var(--font-mono); font-size: 13.5px; font-weight: 600; padding: 6px 12px; border-radius: var(--r-pill); background: var(--text-primary); color: var(--bg-surface); }
 .exam-timer.is-urgent { background: var(--danger); color: #ffffff; }
 

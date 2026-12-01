@@ -931,10 +931,11 @@
   }
 
   function exitPractice() {
+    const mode = ui.practice?.mode;
     const position = ui.practice && ui.practice.learningPosition;
     ui.practice = null;
     if (!position) {
-      setView('practice');
+      setView(mode === 'exam-focus' ? 'exams' : 'practice');
       return;
     }
     ui.knowledgeChapterId = position.chapterId;
@@ -1342,11 +1343,44 @@
   }
 
   function renderExamLobby() {
+    const focusTopics = [
+      {
+        title: '语法分析与语义翻译',
+        description: '给定输入串和带语义规则的 SDD，判断文法能否接受输入。在推导或归约时按依赖顺序计算属性，输出合法串的语义值。'
+      },
+      {
+        title: '中间代码到目标代码',
+        description: '把 while、if 或嵌套语句翻译成三地址码，找首指令、划分基本块并画控制流图。为指定基本块构造 DAG，重组优化后的代码，再按给定机器模型生成目标指令。'
+      },
+      {
+        title: '易失分题型',
+        description: '往年填空和多选失分较多。练习时逐项核对多选条件，填空时写清关键术语，再用单选巩固课件概念。'
+      }
+    ].map((topic) => ({
+      ...topic,
+      questionIds: QUESTIONS.filter((q) => q.id.startsWith('q-exam-focus-') && q.tags.includes(topic.title)).map((q) => q.id)
+    }));
+
     subNav.classList.remove('is-hidden');
     subNavInner.innerHTML = `<h2 class="sub-bar__title">真题模拟</h2><span class="meta-label">试卷 A–D · 每套 26 题 · 120 分钟</span>`;
 
     appRoot.innerHTML = `
       <div class="page-wrap view-enter">
+        <section class="card exam-focus" aria-labelledby="examFocusHeading">
+          <div>
+            <h2 id="examFocusHeading">考试重点与专项训练</h2>
+            <p>课堂复习提示提到两类综合题，每类约 20 分，合计约 40 分。分值和是否拆成小题仍待确认，以正式安排为准。</p>
+          </div>
+          <div class="exam-focus__topics">
+            ${focusTopics.map((topic, index) => `
+              <article>
+                <h3>${MD.escapeHtml(topic.title)}</h3>
+                <p>${MD.escapeHtml(topic.description)}</p>
+                <button class="btn btn--secondary btn--sm" data-exam-focus="${index}" type="button" ${topic.questionIds.length ? '' : 'disabled'}>专项训练（${topic.questionIds.length} 题）</button>
+              </article>
+            `).join('')}
+          </div>
+        </section>
         <div class="exam-grid">
           ${EXAMS.map((ex) => {
             const rec = store.examRecords[ex.id];
@@ -1370,6 +1404,12 @@
       </div>
     `;
 
+    appRoot.querySelectorAll('[data-exam-focus]').forEach((btn) => {
+      btn.onclick = () => {
+        const topic = focusTopics[Number(btn.dataset.examFocus)];
+        startPracticeSession(topic.title, 'exam-focus', topic.questionIds);
+      };
+    });
     appRoot.querySelectorAll('[data-start-exam]').forEach((btn) => { btn.onclick = () => startExam(btn.dataset.startExam); });
     appRoot.querySelectorAll('[data-study-exam]').forEach((btn) => {
       btn.onclick = () => {
