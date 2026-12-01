@@ -4605,6 +4605,1321 @@ window.COMPILER_REVIEW_DATA = {
         ]
       },
       {
+        "id": "q-ai-coverage_advanced-01",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第五章 语法分析》1–5 与补充 LR 分析课件",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "关于分析器的两类构树方向，哪些说法正确？",
+        "options": [
+          "A. 自顶向下从开始符号出发",
+          "B. 自底向上从输入出发尝试归约",
+          "C. 自底向上只能处理字符，不能处理 Token",
+          "D. 两者都可用语法树描述识别结果"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "自顶向下从开始符号按推导寻找输入，自底向上把输入逐步归约成开始符号，两者均在 Token 层工作。",
+        "keyPointIds": [
+          "ch05-kp01"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-02",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第五章 语法分析》1–5 与补充 LR 分析课件",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "直接写 `E→E+T|T` 的递归下降函数。如果先按第一个候选式递归调用 `E()`，首次调用在消耗输入前会再次调用 ____。",
+        "options": [],
+        "images": [],
+        "answer": "E",
+        "analysis": "第一项是直接左递归，尚未读记号就会递归调用自身。消除左递归后，可用循环识别后续的 `+ T`。",
+        "keyPointIds": [
+          "ch05-kp02"
+        ],
+        "acceptedAnswers": [
+          [
+            "E",
+            "E()"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-03",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第五章 语法分析》1–5 与补充 LR 分析课件",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "文法 `S→aA`、`A→bA|ε`。按列写出预测分析表 `M[A,b]` 的产生式右部 ____、`M[A,$]` 的产生式右部 ____。",
+        "options": [],
+        "images": [],
+        "answer": "bA / ε",
+        "analysis": "读 b 只能继续展开；输入结束符在 FOLLOW(A)，因此选空产生式。",
+        "keyPointIds": [
+          "ch05-kp04"
+        ],
+        "acceptedAnswers": [
+          [
+            "bA"
+          ],
+          [
+            "ε",
+            "epsilon",
+            "空串"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-04",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第五章 语法分析》1–5 与补充 LR 分析课件",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "已知状态 I 的项目为 `S→·aA`、`S→·aB`。又有 `A→x`、`B→y`。求 `GOTO(I,a)` 后，哪些项目会出现？",
+        "options": [
+          "A. S→a·A",
+          "B. S→aA·",
+          "C. A→·x",
+          "D. B→·y"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "圆点跨过 a 得到两个核项目。圆点后是 A 和 B，闭包加入其右部圆点置于开头的项目。",
+        "keyPointIds": [
+          "ch05-kp06"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-05",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第五章 语法分析》1–5 与补充 LR 分析课件",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "LR(1) 项目 `[S→·A B,$]`，其中 `A→a`、`B→b|ε`。闭包加入 `[A→·a, ?]` 时，问号有哪些可能值？",
+        "options": [
+          "A. b",
+          "B. a",
+          "C. ε",
+          "D. $"
+        ],
+        "images": [],
+        "answer": "AD",
+        "analysis": "看 A 后面的 B 以及原向前看 `$`。`FIRST(B$)` 包含 b，且 B 可空，所以也有 `$`。",
+        "keyPointIds": [
+          "ch05-kp08"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-06",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第五章 语法分析》1–5 与补充 LR 分析课件",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "两个规范 LR(1) 状态只有项目 `A→x·` 与 `B→x·`，向前看分别为 `{a}`、`{b}` 和 `{b}`、`{a}`。合并同心项集后，哪些说法成立？",
+        "options": [
+          "A. 两状态同心",
+          "B. 合并后两个归约项目的向前看集合都是 {a,b}",
+          "C. 合并后在 a 上出现移进–归约冲突",
+          "D. 合并后在 b 上出现归约–归约冲突"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "两个状态的 LR(0) 核相同，合并时按项目对向前看求并集。两个完成项目于是都能在 a、b 上归约。",
+        "keyPointIds": [
+          "ch05-kp09"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-07",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第五章 语法分析》1–5 与补充 LR 分析课件",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "给定产生式 `E→E+T|T`、`T→id`。按算符优先关系规则，从 `E→E+T` 得到 `+ <· t`，其中 t 遍历 ____ 集。",
+        "options": [],
+        "images": [],
+        "answer": "FIRSTVT(T)",
+        "analysis": "终结符 `+` 后紧跟非终结符 T，由该产生式建立 `+ <· FIRSTVT(T)`。",
+        "keyPointIds": [
+          "ch05-kp10"
+        ],
+        "acceptedAnswers": [
+          [
+            "FIRSTVT(T)",
+            "FIRSTVT"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-08",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第六章 符号表组织》与补充《ch06-语法制导翻译》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "进入代码生成时，编译器需要查找变量 x 的类型宽度和栈帧偏移。这些静态属性通常查 ____。",
+        "options": [],
+        "images": [],
+        "answer": "符号表",
+        "analysis": "符号表用声明绑定找到变量记录，供类型检查、存储分配和代码生成使用。",
+        "keyPointIds": [
+          "ch06-kp01"
+        ],
+        "acceptedAnswers": [
+          [
+            "符号表",
+            "symbol table",
+            "Symbol Table"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-09",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第六章 符号表组织》与补充《ch06-语法制导翻译》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "若实现把各作用域存为哈希表栈，并要求内层声明可遮蔽外层同名变量，哪些操作合理？",
+        "options": [
+          "A. 进入作用域时压入新表",
+          "B. 查找时从栈顶开始",
+          "C. 新增内层 x 要覆盖外层表中的 x",
+          "D. 同层重复声明可通过当前表检查"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "每个作用域维护独立映射。查找从内到外，同层是否重复由本层判断。",
+        "keyPointIds": [
+          "ch06-kp02"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-10",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第六章 符号表组织》与补充《ch06-语法制导翻译》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "全局声明 `int x`，函数内声明 `bool x`，其内层代码块又声明 `float x`。进入最内块后查得 x 的类型为 ____，离开该块但仍在函数内时为 ____。",
+        "options": [],
+        "images": [],
+        "answer": "float / bool",
+        "analysis": "词法作用域按最接近的可见声明解析。离开一个块只移除该块的绑定。",
+        "keyPointIds": [
+          "ch06-kp03"
+        ],
+        "acceptedAnswers": [
+          [
+            "float",
+            "浮点型",
+            "浮点"
+          ],
+          [
+            "bool",
+            "布尔型",
+            "布尔"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-11",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第六章 符号表组织》与补充《ch06-语法制导翻译》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "语法规则 `N→digit N₁` 配合属性 `N.width=1+N₁.width`。哪些结论正确？",
+        "options": [
+          "A. N.width 可以是综合属性",
+          "B. 属性规则等同于新的语法产生式",
+          "C. 该计算依赖右部 N₁.width",
+          "D. 执行规则前必须先计算 N.width"
+        ],
+        "images": [],
+        "answer": "AC",
+        "analysis": "产生式约束句法结构，属性规则规定怎样计算语义信息。两者结合构成语法制导定义的一部分。",
+        "keyPointIds": [
+          "ch06-kp04"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-12",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第六章 符号表组织》与补充《ch06-语法制导翻译》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "在 `D→T L` 中，`L.in=T.type`，L 子树的第一条动作就使用 `L.in`。将 L 属性定义写成自顶向下的动作时，赋值应放在 T ____、L ____ 的位置。",
+        "options": [],
+        "images": [],
+        "answer": "之后 / 之前",
+        "analysis": "先分析 T 得到其综合属性，再传入 L。把赋值拖到 L 结束会使子树动作读不到继承属性。",
+        "keyPointIds": [
+          "ch06-kp08"
+        ],
+        "acceptedAnswers": [
+          [
+            "之后",
+            "后",
+            "右侧"
+          ],
+          [
+            "之前",
+            "前",
+            "左侧"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-13",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第六章 符号表组织》与补充《ch06-语法制导翻译》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "语言允许把 int 隐式转成 real，禁止反向窄化。`r` 为 real，`i` 为 int。哪些检查结果符合规则？",
+        "options": [
+          "A. r=i 合法",
+          "B. i=r 可无条件隐式转换",
+          "C. r=i 的转换方向是 int→real",
+          "D. 若 i+r 按 real 运算，应转换 i"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "`r=i` 合法且需提升，`i=r` 不合法。混合运算若选用 real 操作，需要先提升 i。",
+        "keyPointIds": [
+          "ch06-kp09"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-14",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第7章 中间语言(1)》与补充《ch07-中间代码生成》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "关于编译器引入中间表示，哪些说法成立？",
+        "options": [
+          "A. 可作为多个前端和后端之间的接口",
+          "B. 必须采用某台目标机的二进制编码",
+          "C. 可供优化阶段分析",
+          "D. 同一程序可以有不止一种合法 IR"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "IR 使前后端解耦并为分析和优化提供结构。同一输入可以有不同的语义等价 IR。",
+        "keyPointIds": [
+          "ch07-kp01"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-15",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第7章 中间语言(1)》与补充《ch07-中间代码生成》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "分析 `a*b+a*b`，假设两个乘法的操作数绑定相同且无副作用。表达式 AST 有 ____ 个乘法节点，共用重复子表达式的 DAG 可只保留 ____ 个乘法节点。",
+        "options": [],
+        "images": [],
+        "answer": "2 / 1",
+        "analysis": "树为两处使用分别建子树，DAG 允许加法的两个操作数边都指向同一个乘法节点。",
+        "keyPointIds": [
+          "ch07-kp02"
+        ],
+        "acceptedAnswers": [
+          [
+            "2",
+            "二",
+            "两"
+          ],
+          [
+            "1",
+            "一"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-16",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第7章 中间语言(1)》与补充《ch07-中间代码生成》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "将 `(a−b)*c` 转为后缀式。保留操作数顺序，使用 ASCII 减号与乘号。结果是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "ab-c*",
+        "analysis": "先输出左子树 `a b -`，再输出右操作数 c，最后输出根运算 `*`。",
+        "keyPointIds": [
+          "ch07-kp03"
+        ],
+        "acceptedAnswers": [
+          [
+            "ab-c*",
+            "ab−c*",
+            "ab-c×",
+            "ab−c×"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-17",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第7章 中间语言(1)》与补充《ch07-中间代码生成》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "四元式约定 `(op,arg1,arg2,result)`。对三地址指令 `t=x-y`，第二操作数为 ____，结果字段为 ____。",
+        "options": [],
+        "images": [],
+        "answer": "y / t",
+        "analysis": "减法的第一操作数是 x，第二操作数是 y。四元式显式记录临时结果 t。",
+        "keyPointIds": [
+          "ch07-kp04"
+        ],
+        "acceptedAnswers": [
+          [
+            "y"
+          ],
+          [
+            "t"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-18",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第7章 中间语言(1)》与补充《ch07-中间代码生成》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "二维数组 A 按行优先，两个下标从 0 开始，每行 6 个元素，元素宽 4 字节。`A[2,3]` 相对首地址的字节偏移为 ____。",
+        "options": [],
+        "images": [],
+        "answer": "60",
+        "analysis": "行优先线性下标为 `2×6+3=15`，乘元素宽度得到 60 字节。",
+        "keyPointIds": [
+          "ch07-kp05"
+        ],
+        "acceptedAnswers": [
+          [
+            "60",
+            "60字节"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-19",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第八章 优化》与补充《ch08-运行存储分配》《ch09-代码优化》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "对于语义保持的优化，哪些改写在给定条件下有效？",
+        "options": [
+          "A. 删除对死变量的纯且不会失败的赋值",
+          "B. 将确定的整数常量表达式 2+3 换为 5",
+          "C. 为提速可以改变有可观察副作用的执行顺序",
+          "D. 把纯的整数 x+0 改为 x"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "无副作用、不抛异常的死赋值可以删除。编译期求出确定的常量值，或把表达式换成等价形式，也保持行为。",
+        "keyPointIds": [
+          "ch08-kp01"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-20",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第八章 优化》与补充《ch08-运行存储分配》《ch09-代码优化》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "循环中 `i` 每次加 1，`p=4*i`，假设整数运算不溢出。用加法维护 p 来替代每轮乘法时，在对应的 i 更新后，p 每轮应增加 ____。",
+        "options": [],
+        "images": [],
+        "answer": "4",
+        "analysis": "相邻两轮的 p 差是 `4*(i+1)-4*i=4`，属于强度削弱。初始化仍取第一轮对应的 `4*i`。",
+        "keyPointIds": [
+          "ch08-kp05"
+        ],
+        "acceptedAnswers": [
+          [
+            "4",
+            "+4"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-21",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第八章 优化》与补充《ch08-运行存储分配》《ch09-代码优化》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "控制流从入口分两支：左支 `d1:x=1`，右支 `d2:x=2`，汇合块先读 x，再执行 `d3:x=3`。哪些到达定值说法成立？",
+        "options": [
+          "A. 汇合入口 d1 可到达",
+          "B. 汇合入口只能保留一个前驱的定值",
+          "C. 汇合入口 d2 可到达",
+          "D. 执行 d3 后，x 的 d1 和 d2 被杀死"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "到达定值是前向的可能性分析，汇合对前驱求并集。同一变量的新定值杀死先前定值。",
+        "keyPointIds": [
+          "ch08-kp06"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-22",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第八章 优化》与补充《ch08-运行存储分配》《ch09-代码优化》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "活跃变量分析中，`B1` 的两个后继入口活跃集合分别为 `{x}`、`{y}`。在 B1 出口，哪些变量活跃？按 x、y 的顺序用逗号分隔填入 ____。",
+        "options": [],
+        "images": [],
+        "answer": "x,y",
+        "analysis": "只要一条后继路径会先读该变量，它在 B1 出口就活跃，因而求并集。",
+        "keyPointIds": [
+          "ch08-kp07"
+        ],
+        "acceptedAnswers": [
+          [
+            "x,y",
+            "x、y",
+            "{x,y}"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-23",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第八章 优化》与补充《ch08-运行存储分配》《ch09-代码优化》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "函数可能递归，每次调用有独立局部变量。另一个对象在函数返回后仍然存活，且无特定静态分配保证。哪些判断成立？",
+        "options": [
+          "A. 递归同时存活的调用要区分活动记录",
+          "B. 调用帧可按后进先出管理",
+          "C. 跨返回存活的对象可放在堆上",
+          "D. 所有递归层的局部变量都必须复用同一固定内存单元"
+        ],
+        "images": [],
+        "answer": "ABC",
+        "analysis": "每个尚未返回的调用通常有独立活动记录，适合栈式管理。对象生命周期超越调用时常用堆或其他合适的长生命周期存储。",
+        "keyPointIds": [
+          "ch08-kp08"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-24",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第八章 优化》与补充《ch08-运行存储分配》《ch09-代码优化》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "按词法嵌套，函数 C 在 B 内定义，B 在 A 内定义。C 访问 A 中的局部变量。沿静态链从 C 的活动记录出发，需要跳 ____ 次。",
+        "options": [],
+        "images": [],
+        "answer": "2",
+        "analysis": "静态链跟随词法父过程，路径是 C→B→A。动态调用顺序不决定这两个链接。",
+        "keyPointIds": [
+          "ch08-kp09"
+        ],
+        "acceptedAnswers": [
+          [
+            "2",
+            "二",
+            "两"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-25",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第九章 目标代码生成》及补充《ch11-代码生成》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "目标机 X 支持带立即数的 ADD，目标机 Y 只允许寄存器加法。对 IR `t=x+5`，哪些目标代码生成决策合理？",
+        "options": [
+          "A. X 可直接选用立即数加法",
+          "B. Y 也必须原样使用同一条立即数加法",
+          "C. Y 可先把 5 装到寄存器再生成加法",
+          "D. 指令选择需要知道目标机可用寻址方式"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "同一 IR 可映射到不同序列。Y 若无立即数加法，需要先把 5 放到合法位置。目标机约束由后端处理。",
+        "keyPointIds": [
+          "ch09-kp01"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-26",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第九章 目标代码生成》及补充《ch11-代码生成》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "一次定义让 x 的新值仅存于 R1，内存里是旧值。哪些描述更新正确？",
+        "options": [
+          "A. R1 的寄存器描述符包含 x",
+          "B. x 的地址描述符包含 R1",
+          "C. x 的旧内存地址仍标记为保存最新值",
+          "D. x 若活跃，覆盖其唯一新值前需先保存"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "寄存器描述符从寄存器指向所含值，地址描述符从变量指向当前有效位置。旧内存副本不能标成有效。",
+        "keyPointIds": [
+          "ch09-kp04"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-27",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第九章 目标代码生成》及补充《ch11-代码生成》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "R1 和内存均持有 x 的最新值，R2 空闲。按课件寄存器优先的 LOCR，`LOCR(x)` 应返回 ____。",
+        "options": [],
+        "images": [],
+        "answer": "R1",
+        "analysis": "LOCR 搜索变量当前可用位置，已有寄存器副本时优先直接用它。",
+        "keyPointIds": [
+          "ch09-kp05"
+        ],
+        "acceptedAnswers": [
+          [
+            "R1",
+            "r1"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-28",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第九章 目标代码生成》及补充《ch11-代码生成》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "跳转指令在地址 100，下一条在 104，目标标号最终落在 132。指令集规定 PC 相对偏移按下一条指令地址、以字节计算。应返填偏移 ____。",
+        "options": [],
+        "images": [],
+        "answer": "28",
+        "analysis": "基准是 104，目标减基准为 `132−104=28`。若指令集改用指令字单位，编码值会不同。",
+        "keyPointIds": [
+          "ch09-kp06"
+        ],
+        "acceptedAnswers": [
+          [
+            "28",
+            "+28"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_advanced-29",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第九章 目标代码生成》及补充《ch11-代码生成》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "目标机的无条件跳转 `JMP L1`，且 L1 标签上的第一条指令为 `JMP L2`。假设不计时序且 L2 可直接到达。哪些窥孔处理合理？",
+        "options": [
+          "A. 把第一条改为 JMP L2",
+          "B. 无条件删除 L1 的跳转，即使还有其他前驱",
+          "C. 检查 L2 是否满足跳转范围",
+          "D. 这种改写属于小范围目标代码优化"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "可以把首条跳转直接指向 L2。仍有其他来源跳转到 L1 时，需要保留 L1 的行为。",
+        "keyPointIds": [
+          "ch09-kp07"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-01",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 第 1 章课件配套知识点《T 型图、交叉编译与自举》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "已有编译器在 x86 上运行，可把 L 编为 x86 代码。用它编译某个以 L 编写、输出 ARM 代码的编译器源码。所得编译器的宿主机是 ____，目标机是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "x86 / ARM",
+        "analysis": "已有编译器决定新编译器的可执行文件运行于 x86。新编译器的翻译规则决定其输出 ARM 代码。",
+        "keyPointIds": [
+          "ch01-kp04"
+        ],
+        "acceptedAnswers": [
+          [
+            "x86",
+            "X86"
+          ],
+          [
+            "ARM",
+            "arm"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-02",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 第 1 章课件配套知识点《理论基础与相关语言处理程序》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "一个记号由字母开头、后接任意字母或数字。另一个结构允许任意深度括号嵌套。哪些模型选择正确？",
+        "options": [
+          "A. 标识符模式可用正规式描述",
+          "B. 有限状态足以识别任意深度的平衡括号",
+          "C. 平衡括号可以用下推自动机识别",
+          "D. 文法和自动机分别可用于描述和识别语言"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "标识符模式是正规语言，可用 DFA 识别。任意深度的成对括号需要记住尚未闭合的数量，可用上下文无关文法或下推自动机描述。",
+        "keyPointIds": [
+          "ch01-kp07"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-03",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 第 1 章课件配套知识点《T 型图、交叉编译与自举》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "在 A 上运行的 L→B 编译器，把同一份 L→B 编译器源码编为 B 机器代码。下面哪些判断成立？",
+        "options": [
+          "A. 产物的宿主机是 B",
+          "B. 产物输出 B 机器代码",
+          "C. 产物仍必须在 A 上运行",
+          "D. 这是把编译器移植到 B 的一种步骤"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "编译产物在 B 上运行，仍把 L 翻译为 B 代码，因为这一翻译规则由被编译源码决定。若产物可用，就能在 B 上再次编译自身。",
+        "keyPointIds": [
+          "ch01-kp04"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-04",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 4–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "已有机器指令，需要恢复成对应的汇编文本。应使用 ____。",
+        "options": [],
+        "images": [],
+        "answer": "反汇编程序",
+        "analysis": "反汇编以机器指令为输入，输出助记符及操作数。编译优化可能使多种源程序产生同一份机器指令。",
+        "keyPointIds": [
+          "ch01-kp07"
+        ],
+        "acceptedAnswers": [
+          [
+            "反汇编程序",
+            "反汇编器",
+            "disassembler"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-05",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 4–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "语言规定内层声明遮蔽外层。同一程序先在外层声明 `int n`，又在内层声明 `bool n`。哪些判断成立？",
+        "options": [
+          "A. 两处 n 都可产生 ID 类型 Token",
+          "B. 内层 n 会永久删除外层绑定",
+          "C. 内层使用 n 时应先查当前作用域",
+          "D. 退出内层后可再次解析到外层 n"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "词法类别可相同，但进入作用域后应先命中内层绑定，再对内层 `n` 检查类型。退出内层时外层绑定重新可见。",
+        "keyPointIds": [
+          "ch01-kp06"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-06",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 4–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "针对同一源语言新增一种目标体系结构。若该源语言已有的前端能生成目标无关 IR，主要新增的是目标相关 ____。",
+        "options": [],
+        "images": [],
+        "answer": "后端",
+        "analysis": "前端负责识别源程序和建立 IR，目标相关的指令选择和机器约束由对应后端实现。",
+        "keyPointIds": [
+          "ch01-kp03"
+        ],
+        "acceptedAnswers": [
+          [
+            "后端",
+            "编译后端",
+            "后端代码生成器"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-07",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》文法分类与文法变换",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "对于正规文法和上下文无关文法，哪些判断成立？",
+        "options": [
+          "A. 常规定义下每个右线性文法都是上下文无关文法",
+          "B. 每个上下文无关语言都可用 DFA 识别",
+          "C. 存在上下文无关但非正规的语言",
+          "D. 同一个正规语言也可以用上下文无关文法描述"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "右线性文法可视为上下文无关文法的特例。上下文无关语言真包含正规语言，例如 aⁿbⁿ。",
+        "keyPointIds": [
+          "ch02-kp07"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-08",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》文法分类与文法变换",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "设 `S→ABc`、`A→a|ε`、`B→b|ε`。消除 ε 产生式后，保留 `ABc` 的同时需要选入哪些替代右部？",
+        "options": [
+          "A. Bc",
+          "B. AB",
+          "C. Ac",
+          "D. c"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "A、B 可独立省略。只省 A 得 Bc，只省 B 得 Ac，全省得 c。终结符 c 保证 S 不可空。",
+        "keyPointIds": [
+          "ch02-kp08"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-09",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》文法分类与文法变换",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "文法 `A→Aab|c|d`。消除直接左递归，引入 R，令 `A→cR|dR`。R 的非空候选式是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "abR",
+        "analysis": "每次原左递归在末尾增加 ab，因此 R 重复生成 ab，允许 ε 结束。",
+        "keyPointIds": [
+          "ch02-kp09"
+        ],
+        "acceptedAnswers": [
+          [
+            "abR"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-10",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》文法分类与文法变换",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "在 `E→E−E|id` 中，把 `10−4−3` 按左结合求值为 ____，按右结合求值为 ____。",
+        "options": [],
+        "images": [],
+        "answer": "3 / 9",
+        "analysis": "两种结构分别是 `(10−4)−3` 与 `10−(4−3)`，结果不同，展示二义性的语义后果。",
+        "keyPointIds": [
+          "ch02-kp06"
+        ],
+        "acceptedAnswers": [
+          [
+            "3"
+          ],
+          [
+            "9"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-11",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第三章 自动机基础(1)(2)》正规式与有限自动机",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "某语言已由 DFA 识别。关于该语言的其他表示，哪些说法成立？",
+        "options": [
+          "A. 可以用正规式表示",
+          "B. 必然需要下推栈才能识别",
+          "C. 可以构造右线性文法生成它",
+          "D. 可以用 NFA 识别"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "DFA、NFA、正规式和右线性文法可描述同一类语言。转换会改变表示结构，语言保持一致。",
+        "keyPointIds": [
+          "ch03-kp01"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-12",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第三章 自动机基础(1)(2)》正规式与有限自动机",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "正规式 `(a|b)*abb`。哪些串属于其语言？",
+        "options": [
+          "A. abb",
+          "B. ababa",
+          "C. babb",
+          "D. abba"
+        ],
+        "images": [],
+        "answer": "AC",
+        "analysis": "星号覆盖任意前缀，最后三个符号必须依次为 `a、b、b`。",
+        "keyPointIds": [
+          "ch03-kp02"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-13",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第三章 自动机基础(1)(2)》正规式与有限自动机",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "DFA 从偶态 E 开始，读 `1` 在 E、O 间切换，读 `0` 保持，只有 E 接受。读完 `101101` 后停在 ____。",
+        "options": [],
+        "images": [],
+        "answer": "E",
+        "analysis": "输入含四个 1，状态翻转四次后回到 E。0 不改变奇偶。",
+        "keyPointIds": [
+          "ch03-kp03"
+        ],
+        "acceptedAnswers": [
+          [
+            "E",
+            "偶态",
+            "偶数态"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-14",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第三章 自动机基础(1)(2)》正规式与有限自动机",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "NFA 在读完 `ab` 后有三条路径，分别停在非终态 P、终态 F 和非终态 Q。它接受该串。此接受规则依赖哪些条件？",
+        "options": [
+          "A. 所有路径必须结束于终态",
+          "B. 至少一条路径消费了完整输入",
+          "C. 至少一条完整路径结束于终态",
+          "D. 必须恰好存在一条路径"
+        ],
+        "images": [],
+        "answer": "BC",
+        "analysis": "NFA 的接受是存在性条件，需要至少一条路径消费完整输入后到达终态。",
+        "keyPointIds": [
+          "ch03-kp04"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-15",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第三章 自动机基础(1)(2)》正规式与有限自动机",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "右线性文法 `S→aS|bA`、`A→cA|ε`。按一非终结符一状态构造自动机，若初态为 S，因空产生式而成为终态的是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "A",
+        "analysis": "A 可在完全不消耗字符时完成推导，因此 A 标为终态。其余产生式对应带标号的边。",
+        "keyPointIds": [
+          "ch03-kp07"
+        ],
+        "acceptedAnswers": [
+          [
+            "A",
+            "{A}"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-16",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第三章 自动机基础(1)(2)》正规式与有限自动机",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "转移表中 `T[0,a]=1`、`T[1,b]=2`、`T[2,b]=0`。初态为 0、终态为 2。扫描 `abb`，按表读完整个输入后状态为 ____。",
+        "options": [],
+        "images": [],
+        "answer": "0",
+        "analysis": "按输入顺序查三次表得到 `0→1→2→0`。是否接受由末状态决定。",
+        "keyPointIds": [
+          "ch03-kp08"
+        ],
+        "acceptedAnswers": [
+          [
+            "0",
+            "状态0",
+            "q0"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-17",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第四章 词法分析》状态图与识别方法",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "词法分析器以 `nextToken()` 被语法分析器调用。哪些职责分配合理？",
+        "options": [
+          "A. 扫描器可把空白跳过",
+          "B. Token 可包含源码位置",
+          "C. 扫描器必须先构造完整语法树",
+          "D. 分析器可以按需调用扫描器"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "扫描器把字符分组成记号，可过滤分隔空白并携带位置。分析器在记号层判断文法结构。",
+        "keyPointIds": [
+          "ch04-kp01"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-18",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第四章 词法分析》状态图与识别方法",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "识别 `<` 与 `<=` 的状态图，在读到 `<` 后又试读 `x`，此时 `x` 无匹配转移。应返回哪个 Token ____，并把 `x` 留给下一次扫描。",
+        "options": [],
+        "images": [],
+        "answer": "<",
+        "analysis": "最近的接受位置位于 `<` 后。试读的 `x` 不是 Token 的一部分，因此需回退或保留为向前看字符。",
+        "keyPointIds": [
+          "ch04-kp04"
+        ],
+        "acceptedAnswers": [
+          [
+            "<",
+            "小于号"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-19",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第四章 词法分析》状态图与识别方法",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "按课件算术常数处理机记号，处理 `3.14e-2` 时尾数累计值 n 为 ____，公式中十的实际指数 `e×p−m` 为 ____。",
+        "options": [],
+        "images": [],
+        "answer": "314 / -4",
+        "analysis": "去掉小数点累计得到 314，小数位 m=2，显式指数为 −2。两部分相加得到 −4，对应 0.0314。",
+        "keyPointIds": [
+          "ch04-kp05"
+        ],
+        "acceptedAnswers": [
+          [
+            "314"
+          ],
+          [
+            "-4",
+            "−4"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-20",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 第 4 章课件配套知识点《Lex 原理与词法分析器的自动生成》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "Lex 规则依次是 `if → IF` 与 `[a-z][a-z0-9]* → ID`。哪些行为符合课件匹配约定？",
+        "options": [
+          "A. if 返回 IF",
+          "B. if0 首先返回 IF",
+          "C. if0 整体返回 ID",
+          "D. 两条规则同长时先写的规则优先"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "先比较长度，再用规则顺序打破同长度平局。`if` 两条规则长度相同，`if0` 的 ID 匹配更长。",
+        "keyPointIds": [
+          "ch04-kp07"
+        ]
+      },
+      {
+        "id": "q-ai-coverage_foundations-21",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 第 4 章课件配套知识点《词法错误的检测与恢复》",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "语言不允许 `@`，且 `x`、`y` 均可单独成 ID。规定检测非法字符后采用跳过一个字符恢复。扫 `x@y` 时应如何处理？",
+        "options": [
+          "A. 报告 @ 的位置",
+          "B. 跳过 @ 后继续识别 y",
+          "C. 把 @ 合并进标识符 x",
+          "D. 最早发现该错误的阶段是词法分析"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "扫描器可先返回 `x`，遇 `@` 记录位置并跳过，再返回 `y`，保证报错后继续前进。",
+        "keyPointIds": [
+          "ch04-kp08"
+        ]
+      },
+      {
         "id": "q-ch02-021",
         "chapterId": "ch02",
         "chapterTitle": "第2章 形式语言基础",
@@ -14404,23 +15719,23 @@ window.COMPILER_REVIEW_DATA = {
       "ch08": 9,
       "ch09": 7
     },
-    "questionCount": 456,
+    "questionCount": 506,
     "questionsByChapter": {
-      "ch01": 46,
-      "ch02": 94,
-      "ch03": 63,
-      "ch04": 16,
-      "ch05": 84,
-      "ch06": 48,
-      "ch07": 46,
-      "ch08": 43,
-      "ch09": 16
+      "ch01": 52,
+      "ch02": 98,
+      "ch03": 69,
+      "ch04": 21,
+      "ch05": 91,
+      "ch06": 54,
+      "ch07": 51,
+      "ch08": 49,
+      "ch09": 21
     },
     "questionsByType": {
       "单选题": 175,
-      "多选题": 53,
+      "多选题": 78,
       "判断题": 43,
-      "填空题": 63,
+      "填空题": 88,
       "简答题": 22,
       "计算与构造题": 100
     },
@@ -14457,5 +15772,5 @@ window.COMPILER_REVIEW_DATA = {
     ],
     "imageCount": 168
   },
-  "builtAt": "2026-12-01T09:41:53Z"
+  "builtAt": "2026-12-01T09:50:18Z"
 };
