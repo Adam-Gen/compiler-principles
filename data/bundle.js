@@ -2731,6 +2731,1880 @@ window.COMPILER_REVIEW_DATA = {
     "version": "1.0",
     "questions": [
       {
+        "id": "q-ai-ch01-01",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 4–7",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "某系统含 A：把汇编文本译成机器指令；B：翻译 C 源程序并输出目标文件；C：读取源码并直接执行。哪些判断正确？",
+        "options": [
+          "A. A 属于翻译程序",
+          "B. B 属于编译程序",
+          "C. C 必须输出独立目标文件",
+          "D. A 的输出层次低于输入"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "A 是汇编程序；B 输出独立目标文件；C 符合课件的解释执行模型。",
+        "keyPointIds": [
+          "ch01-kp01"
+        ]
+      },
+      {
+        "id": "q-ai-ch01-02",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 6–7",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "同一算法分别以预先编译和直接解释两种方式运行，哪些推断成立？",
+        "options": [
+          "A. 预先编译所得目标程序可重复执行",
+          "B. 解释器完全无需语法分析",
+          "C. 相同输入下应符合相同语言语义",
+          "D. 每次运行所花的时间必然相同"
+        ],
+        "images": [],
+        "answer": "AC",
+        "analysis": "是否生成可独立运行的目标程序是课件对比的核心。运行性能还受实现、输入和环境影响。",
+        "keyPointIds": [
+          "ch01-kp01"
+        ]
+      },
+      {
+        "id": "q-ai-ch01-03",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 8–9",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "下面哪些配对符合典型编译阶段的职责？",
+        "options": [
+          "A. 词法分析—字符流分组成 Token",
+          "B. 语法分析—分配物理寄存器",
+          "C. 语义分析—检查赋值类型是否兼容",
+          "D. 目标代码生成—选择目标机指令"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "字符组成记号是词法分析，语法负责结构，语义检查处理类型和约束，代码生成选择目标指令。",
+        "keyPointIds": [
+          "ch01-kp02"
+        ]
+      },
+      {
+        "id": "q-ai-ch01-04",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 8–9、11–13",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "对语句 `x = y + 2 * 3` 已有合法 Token。哪些后续操作的归属正确？",
+        "options": [
+          "A. 发现乘法子树属于词法阶段",
+          "B. 检查 y 的声明与类型属于语义分析",
+          "C. 构造加法与乘法的嵌套结构属于语法分析",
+          "D. 将常量乘积 2 * 3 合为 6 属于常量折叠"
+        ],
+        "images": [],
+        "answer": "BCD",
+        "analysis": "识别乘法子树属于语法；检查 y 的类型属于语义；计算常量乘积可发生在优化中间代码时。",
+        "keyPointIds": [
+          "ch01-kp02"
+        ]
+      },
+      {
+        "id": "q-ai-ch01-05",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 9–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "扫描器按需给分析器提供 Token，分析器边识别边触发语义动作。哪些判断成立？",
+        "options": [
+          "A. 词法、语法与语义阶段可以在同一遍交错进行",
+          "B. 功能阶段数必等于遍数",
+          "C. 每扫描一个 Token 就算新的一遍",
+          "D. 同一遍可以包含多个逻辑阶段"
+        ],
+        "images": [],
+        "answer": "AD",
+        "analysis": "阶段按功能划分，遍按对源程序或等价形式的扫描划分。一遍可穿插多个阶段。",
+        "keyPointIds": [
+          "ch01-kp03"
+        ]
+      },
+      {
+        "id": "q-ai-ch01-06",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 9–10、14–16",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "一个编译器支持两种源语言和两种目标机器，前后端以同一 IR 约定连接。哪些设计结论成立？",
+        "options": [
+          "A. 更换目标 ISA 必须重写两套语法分析器",
+          "B. 每种源语言可以有自己的前端",
+          "C. 在 IR 契约足够时，同一后端可服务多个前端",
+          "D. 同一前端的 IR 可以交给多个兼容后端"
+        ],
+        "images": [],
+        "answer": "BCD",
+        "analysis": "统一 IR 允许前后端复用，但各端仍需覆盖相应语义和机器约束。",
+        "keyPointIds": [
+          "ch01-kp03"
+        ]
+      },
+      {
+        "id": "q-ai-ch01-07",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 11–15",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "将 `a = b + 2 * 5` 翻译为中间代码。假定普通整数运算且语句合法。哪些说法正确？",
+        "options": [
+          "A. 乘法子表达式的值可在编译时计算为 10",
+          "B. 生成 `a=b+10` 可以保持语义",
+          "C. 语法树的根必须是乘法节点",
+          "D. 未掌握 b 的值时不能把整个右部折叠成常量"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "优先级在语法结构中表达，常量计算可简化 IR，而只知道 b 是标识符无法确定其运行时值。",
+        "keyPointIds": [
+          "ch01-kp05"
+        ]
+      },
+      {
+        "id": "q-ai-ch01-08",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 9、11–13",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "函数内声明 `int x`，外层也有 `x`。编译 `x=1` 时哪些判断正确？",
+        "options": [
+          "A. 两个 x 的 Token 类别可以相同",
+          "B. 同名必然表示同一个声明",
+          "C. 查找命中的声明与作用域规则有关",
+          "D. 符号表可以记录类型与存储位置"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "词法先识别标识符拼写，声明绑定与类型检查结合符号表和作用域规则完成。",
+        "keyPointIds": [
+          "ch01-kp06"
+        ]
+      },
+      {
+        "id": "q-ai-ch01-09",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 8–9、11–12",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "语言规定 `@` 不属于任何 Token。哪些错误的最早检测层次正确？",
+        "options": [
+          "A. 字符串出现非法字符 @ 应等到目标代码生成才报告",
+          "B. 不配对的括号可由语法分析发现",
+          "C. 类型不兼容可由语义分析发现",
+          "D. 任一未声明标识符都应被词法分析判为非法 Token"
+        ],
+        "images": [],
+        "answer": "BC",
+        "analysis": "非法字符在词法检测；缺少右括号在语法检测；声明及类型约束需结合语义。",
+        "keyPointIds": [
+          "ch01-kp02"
+        ]
+      },
+      {
+        "id": "q-ai-ch01-10",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 8–9、13–15",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "关于中间代码与优化，哪些说法成立？",
+        "options": [
+          "A. 中间代码可承载源程序的运算顺序与数据关系",
+          "B. 优化以改变程序结果为目标",
+          "C. 同一语义可有不同合法 IR 表示",
+          "D. 任何 IR 都必须是目标机汇编指令"
+        ],
+        "images": [],
+        "answer": "AC",
+        "analysis": "IR 处于前后端之间。优化可以修改表示，但必须保留语言定义的可观察行为。",
+        "keyPointIds": [
+          "ch01-kp02"
+        ]
+      },
+      {
+        "id": "q-ai-ch01-11",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 4–5",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "将汇编语言转换为机器语言的程序称为 ____。",
+        "options": [],
+        "images": [],
+        "answer": "汇编程序",
+        "analysis": "汇编器的输入是汇编语言，输出是机器码或相应目标模块。",
+        "keyPointIds": [
+          "ch01-kp01"
+        ],
+        "acceptedAnswers": [
+          [
+            "汇编程序",
+            "汇编器"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch01-12",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 6–7",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "按课件的基本执行模型，直接执行源程序且不输出可独立运行目标程序的是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "解释程序",
+        "analysis": "解释程序在解释过程中执行源程序语义，编译的典型产物则是可供后续执行的目标程序。",
+        "keyPointIds": [
+          "ch01-kp01"
+        ],
+        "acceptedAnswers": [
+          [
+            "解释程序",
+            "解释器"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch01-13",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 8–9",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "源文本先由 ____ 组织为 Token，再由 ____ 判断 Token 序列是否符合文法。",
+        "options": [],
+        "images": [],
+        "answer": "词法分析 / 语法分析",
+        "analysis": "词法处理字符到记号，语法处理记号排列和结构。",
+        "keyPointIds": [
+          "ch01-kp02"
+        ],
+        "acceptedAnswers": [
+          [
+            "词法分析",
+            "扫描器",
+            "词法分析器"
+          ],
+          [
+            "语法分析",
+            "语法分析器"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch01-14",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "编译程序对源程序或等价形式从头到尾扫描一次，称为一 ____。",
+        "options": [],
+        "images": [],
+        "answer": "遍",
+        "analysis": "一遍可以调度多个不同的逻辑阶段。",
+        "keyPointIds": [
+          "ch01-kp03"
+        ],
+        "acceptedAnswers": [
+          [
+            "遍",
+            "pass",
+            "Pass"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch01-15",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 9、11–13",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "保存标识符的类型、作用域与存储位置，供多个阶段查找的结构是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "符号表",
+        "analysis": "词法可交付拼写，语义阶段使用符号表确定绑定和类型。",
+        "keyPointIds": [
+          "ch01-kp06"
+        ],
+        "acceptedAnswers": [
+          [
+            "符号表",
+            "symbol table",
+            "Symbol Table"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch01-16",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 13–15",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "假定整数求值，优化 `t=3*4; a=b+t` 时，先计算常量乘积得到 ____；省去仅用于该表达式的 t 后，写出 `a=` 右侧的算式 ____。",
+        "options": [],
+        "images": [],
+        "answer": "12 / b+12",
+        "analysis": "常量乘积在编译期求出，继续传播到 a 的右侧。",
+        "keyPointIds": [
+          "ch01-kp05"
+        ],
+        "acceptedAnswers": [
+          [
+            "12"
+          ],
+          [
+            "b+12",
+            "12+b"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch01-17",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 8–9",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "`x = 2 + ;` 中所有字符都能组成合法 Token，但表达式缺少操作数。最先报告结构错误的是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "语法分析",
+        "analysis": "单个记号合法不保证整个记号流合法，此处违反表达式文法。",
+        "keyPointIds": [
+          "ch01-kp02"
+        ],
+        "acceptedAnswers": [
+          [
+            "语法分析",
+            "语法分析器"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch01-18",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 8–9",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "记号流符合文法，但将布尔结果送给禁止接收布尔值的整数变量。典型 Type Checking 属于 ____ 阶段。",
+        "options": [],
+        "images": [],
+        "answer": "语义分析",
+        "analysis": "类型兼容性是静态语义约束。",
+        "keyPointIds": [
+          "ch01-kp02"
+        ],
+        "acceptedAnswers": [
+          [
+            "语义分析",
+            "静态语义分析"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch01-19",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 8–9",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "同一个源码能成功生成 AST，但无从确定标识符 u 绑定的声明。应优先检查哪个阶段？",
+        "options": [
+          "A. 目标代码生成",
+          "B. 词法分析",
+          "C. 语义分析",
+          "D. 目标代码优化"
+        ],
+        "images": [],
+        "answer": "C",
+        "analysis": "构造 AST 后仍需进行名字解析。此处首先检查语义分析的符号表和作用域。",
+        "keyPointIds": [
+          "ch01-kp02"
+        ]
+      },
+      {
+        "id": "q-ai-ch01-20",
+        "chapterId": "ch01",
+        "chapterTitle": "第1章 编译程序基本概念",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第一章 编译程序基本概念》幻灯片 10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "一次扫描源码完成词法、语法和语义，写出 IR。另一次只扫描 IR 并输出目标代码。按题中扫描次数计为几遍？",
+        "options": [
+          "A. 一遍",
+          "B. 两遍",
+          "C. 三遍",
+          "D. 需要按阶段数重新计算"
+        ],
+        "images": [],
+        "answer": "B",
+        "analysis": "完整扫描源码一次、完整扫描 IR 一次，总共两遍。",
+        "keyPointIds": [
+          "ch01-kp03"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-01",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(1)》幻灯片 5–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "设字母表 `Σ={a,b}`。以下说法哪些成立？",
+        "options": [
+          "A. ε 属于 Σ*",
+          "B. Σ* 只有有限多个串",
+          "C. Σ+ 由 Σ* 去掉 ε 得到",
+          "D. 空集是 Σ 上的一个语言"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "ε 长度为 0，但仍属于 Σ*。有限字母表可以生成无穷多个串，空语言也是 Σ* 的子集。",
+        "keyPointIds": [
+          "ch02-kp01"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-02",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(1)》幻灯片 5–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "设 `L={a,ab}`，`M={ε,b}`。下列哪个结论成立？",
+        "options": [
+          "A. a 属于 LM",
+          "B. LM 有 3 个不同的串",
+          "C. ε 属于 LM",
+          "D. ba 属于 LM"
+        ],
+        "images": [],
+        "answer": "AB",
+        "analysis": "拼接得 a、ab、ab、abb，集合消除重复。ε 属于 M，不属于 LM。M 本身不创造 ba。",
+        "keyPointIds": [
+          "ch02-kp01"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-03",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(1)》幻灯片 11–18",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "对文法 `S → aSb | ε`，下列说法哪些正确？",
+        "options": [
+          "A. 可以生成 abab",
+          "B. 可以生成 ε",
+          "C. 可以生成 aaabbb",
+          "D. 生成的每个串中 a、b 数量相同"
+        ],
+        "images": [],
+        "answer": "BCD",
+        "analysis": "每使用一次递归式就在串两端各增一个字符，a 全部在 b 左侧。",
+        "keyPointIds": [
+          "ch02-kp02"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-04",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(1)》幻灯片 19–23",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "文法 `S → AB`，`A → aA | a`，`B → b`。关于产生 `aab` 的推导，选择正确结论。",
+        "options": [
+          "A. 最左推导从 AB 出发应先展开 A",
+          "B. AB⇒Ab 是最左推导的一步",
+          "C. AB⇒Ab 可以是最右推导的一步",
+          "D. 两种推导都能产生 aab"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "最左路线为 S⇒AB⇒aAB⇒aaB⇒aab；最右路线为 S⇒AB⇒Ab⇒aAb⇒aab。",
+        "keyPointIds": [
+          "ch02-kp03"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-05",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(1)》幻灯片 22–28",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "给定 `S → AB`，`A → a`，`B → b`。关于 `aB` 与 `ab`，选择正确说法。",
+        "options": [
+          "A. aB 是句型",
+          "B. ab 是句子",
+          "C. aB 是句子",
+          "D. ab 也是句型"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "两者均能由 S 推出，因此都是句型。只有 ab 完全由终结符组成。",
+        "keyPointIds": [
+          "ch02-kp04"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-06",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》幻灯片 3–4",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "固定语法树 `S` 的两个子结点为 `A、B`，`A` 的叶子为 `a、b`，`B` 的叶子为 `c`，考虑句子 `abc`。哪些判断正确？",
+        "options": [
+          "A. ab 是简单短语",
+          "B. bc 是短语",
+          "C. c 是简单短语",
+          "D. ab 是该树对应的句柄"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "ab 与 c 都是简单子树的产出，最左简单短语是 ab。bc 不属于任何完整子树的产出。",
+        "keyPointIds": [
+          "ch02-kp05"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-07",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》幻灯片 5–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "文法 `E → E + E | E * E | id`。对 `id+id*id`，以下哪些判断正确？",
+        "options": [
+          "A. 存在以加法为根运算的语法树",
+          "B. 存在以乘法为根运算的语法树",
+          "C. 只要固定最左展开顺序，文法便必然无二义性",
+          "D. 一串有两种不同最左推导足以证明文法有二义性"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "同一串可得到外层加法和外层乘法两棵树，文法自身没有优先级约束。",
+        "keyPointIds": [
+          "ch02-kp06"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-08",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》幻灯片 6–12",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "考察文法 `S → aSb | ε`。以下哪些结论成立？",
+        "options": [
+          "A. 文法是上下文无关的",
+          "B. 语言包含 ε",
+          "C. 这组产生式已经是右线性文法",
+          "D. 语言能由有限自动机识别"
+        ],
+        "images": [],
+        "answer": "AB",
+        "analysis": "每条规则左部是单个非终结符，所以是上下文无关文法。右部 aSb 有处在中间的非终结符，且语言 aⁿbⁿ 不正规。",
+        "keyPointIds": [
+          "ch02-kp07"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-09",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》幻灯片 13–18",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "消除 `S → AB`，`A → a | ε`，`B → b | ε` 中的 ε 产生式，要求保留原语言。哪些处理正确？",
+        "options": [
+          "A. A 和 B 均是可空符号",
+          "B. 删除 A 和 B 原有的非空生成分支",
+          "C. 给原 S 的 AB 分支补充只留 A 和只留 B 的分支",
+          "D. 新增开始符号 S′，用 S′→S|ε 保留空串"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "两者可空，AB 也可空。保留 AB、A、B 的衍生分支，并通过新增开始符号保留 ε。",
+        "keyPointIds": [
+          "ch02-kp08"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-10",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础习题》幻灯片 5",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "对 `A → A x | b | c` 消除直接左递归，哪些判断正确？",
+        "options": [
+          "A. 可写为 A→bR|cR，R→xR|ε",
+          "B. 原语言可写为 {b,c} 后接 x*",
+          "C. 删除 A→Ax 并保留 A→b|c 即等价",
+          "D. b 与 c 都要保留为起始分支"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "非递归分支以 b 或 c 开始，后面接零次或多次 x。",
+        "keyPointIds": [
+          "ch02-kp09"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-11",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》幻灯片 13–18",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "给定 `S → abA | abB | c`，提取公共左因子。下列哪些结论成立？",
+        "options": [
+          "A. 公共前缀为 ab",
+          "B. 可改成 S→abR|c，R→A|B",
+          "C. c 分支可原样保留",
+          "D. 改写后一定是 LL(1)"
+        ],
+        "images": [],
+        "answer": "ABC",
+        "analysis": "把公共前缀 ab 提到 S 层，选择 A 或 B 的时机延后。不代表子分支的 FIRST 已无冲突。",
+        "keyPointIds": [
+          "ch02-kp09"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-12",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》幻灯片 5–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "文法 `S → a A | b`，`A → S c | a`。哪些关于递归的判断成立？",
+        "options": [
+          "A. S 有直接左递归",
+          "B. A 有间接左递归",
+          "C. S 存在间接递归",
+          "D. A 与 S 可以互相展开"
+        ],
+        "images": [],
+        "answer": "CD",
+        "analysis": "S⇒aA⇒aSc，S 的出现位于前置 a 之后。A⇒Sc⇒aAc，故符号间互递归，但循环首符号始终被终结符阻断。",
+        "keyPointIds": [
+          "ch02-kp06"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-13",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(1)》幻灯片 5–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "计算串 `aab` 与 `ba` 的连接，结果为 ____。",
+        "options": [],
+        "images": [],
+        "answer": "aabba",
+        "analysis": "连接保留两个操作数的内部顺序，先写 aab 再接 ba。",
+        "keyPointIds": [
+          "ch02-kp01"
+        ],
+        "acceptedAnswers": [
+          [
+            "aabba"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch02-14",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(1)》幻灯片 5–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "串 `abba` 的长度为 ____，将它与 ε 连接的结果是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "4 / abba",
+        "analysis": "ε 是串连接的单位元，连接不会增添字符。",
+        "keyPointIds": [
+          "ch02-kp01"
+        ],
+        "acceptedAnswers": [
+          [
+            "4",
+            "四"
+          ],
+          [
+            "abba"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch02-15",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(1)》幻灯片 11–18",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "文法 `S → a S b | ε` 递归展开三次后选空产生式，所得终结符串是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "aaabbb",
+        "analysis": "每步同时在左侧增 a、右侧增 b，三级嵌套结束后去掉中间的 S。",
+        "keyPointIds": [
+          "ch02-kp02"
+        ],
+        "acceptedAnswers": [
+          [
+            "aaabbb"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch02-16",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(1)》幻灯片 19–23",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "文法 `S → AB`，`A → a`，`B → b`。从句型 `AB` 走一步最左推导得到 ____，走一步最右推导得到 ____。",
+        "options": [],
+        "images": [],
+        "answer": "aB / Ab",
+        "analysis": "展开位置由未消去非终结符的左右顺序决定。",
+        "keyPointIds": [
+          "ch02-kp03"
+        ],
+        "acceptedAnswers": [
+          [
+            "aB"
+          ],
+          [
+            "Ab"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch02-17",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(1)》幻灯片 22–28",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "文法 `S → a A`，`A → b`。`aA` 是一个尚含非终结符的 ____；`ab` 是其中完全由终结符构成的 ____。",
+        "options": [],
+        "images": [],
+        "answer": "句型 / 句子",
+        "analysis": "只要能从开始符号推出，就是句型；完全由终结符组成时称为句子。",
+        "keyPointIds": [
+          "ch02-kp04"
+        ],
+        "acceptedAnswers": [
+          [
+            "句型"
+          ],
+          [
+            "句子"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch02-18",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》幻灯片 3–4",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "固定语法树 `S→AB`，`A→ab`，`B→c`。在句子 `abc` 中，第一次规范归约要归约的句柄是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "ab",
+        "analysis": "逆转最右推导 S⇒AB⇒Ac⇒abc，最先逆向处理 A→ab。",
+        "keyPointIds": [
+          "ch02-kp05"
+        ],
+        "acceptedAnswers": [
+          [
+            "ab"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch02-19",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》幻灯片 5–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "按文法 `E→E−E|id` 解释 `8−3−2`。若最外层右子树是 `3−2`，结果是 ____；若最外层左子树是 `8−3`，结果是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "7 / 3",
+        "analysis": "两棵树分别求 8−1 和 5−2，体现未约束结合性带来的二义性。",
+        "keyPointIds": [
+          "ch02-kp06"
+        ],
+        "acceptedAnswers": [
+          [
+            "7"
+          ],
+          [
+            "3"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch02-20",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》幻灯片 6–12",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "一个产生式的左部恰为单个非终结符，右部可为任意终结符与非终结符的串。按该形式描述的是 ____ 文法。",
+        "options": [],
+        "images": [],
+        "answer": "上下文无关",
+        "analysis": "Chomsky 2 型要求单非终结符左部，不另限制右部为线性格式。",
+        "keyPointIds": [
+          "ch02-kp07"
+        ],
+        "acceptedAnswers": [
+          [
+            "上下文无关",
+            "上下文无关文法",
+            "2 型",
+            "二型",
+            "2型文法",
+            "CFG"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch02-21",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》幻灯片 13–18",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "`S → A b`，`A → a | ε`。只消除 ε 产生式时，为 S 补上的右部是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "b",
+        "analysis": "原 A 可以为空，因此 S 可直接生成 b，原 A b 分支仍可保留。",
+        "keyPointIds": [
+          "ch02-kp08"
+        ],
+        "acceptedAnswers": [
+          [
+            "b"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch02-22",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础习题》幻灯片 5",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "对 `A→A x | b` 消除直接左递归。若新规则写作 `A→bR`，则 `R→ ____ | ____`。先填非空候选。",
+        "options": [],
+        "images": [],
+        "answer": "xR / ε",
+        "analysis": "R 表示后缀 x 的任意次重复，递归分支每次产生一个 x。",
+        "keyPointIds": [
+          "ch02-kp09"
+        ],
+        "acceptedAnswers": [
+          [
+            "xR"
+          ],
+          [
+            "ε",
+            "epsilon",
+            "eps",
+            "空串"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch02-23",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(1)》幻灯片 5–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "哪一个语言恰含一个串，而且该串长度为零？",
+        "options": [
+          "A. ∅",
+          "B. {ε}",
+          "C. {a}",
+          "D. Σ*（Σ={a}）"
+        ],
+        "images": [],
+        "answer": "B",
+        "analysis": "{ε} 的一个元素是空串；∅ 甚至不含这个元素。",
+        "keyPointIds": [
+          "ch02-kp01"
+        ]
+      },
+      {
+        "id": "q-ai-ch02-24",
+        "chapterId": "ch02",
+        "chapterTitle": "第2章 形式语言基础",
+        "type": "单选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第二章 形式语言基础(2)》幻灯片 5–10",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "下列哪一项能直接证明文法二义？",
+        "options": [
+          "A. 文法有左递归",
+          "B. 存在一个非终结符有多个分支",
+          "C. 同一终结符串有两棵不同语法树",
+          "D. 同一串有一条最左和一条最右推导"
+        ],
+        "images": [],
+        "answer": "C",
+        "analysis": "不同推导顺序可描述同一棵树。给定同一终结符串的两棵不同语法树才足以证明。",
+        "keyPointIds": [
+          "ch02-kp06"
+        ]
+      },
+      {
+        "id": "q-ai-ch03-01",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第三章 自动机基础(2)》幻灯片 4–7、20",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "DFA 的 `P、Q` 都非终态，读 `0` 分别到 `P、Q`，读 `1` 都到同一终态 `F`。最小化时哪些结论成立？",
+        "options": [
+          "A. P 与 Q 等价",
+          "B. 读 0 能区分 P 与 Q",
+          "C. 空串能区分 P 与 F",
+          "D. 只能合并终态"
+        ],
+        "images": [],
+        "answer": "AC",
+        "analysis": "两状态只读 0 时都拒绝，一旦读 1 就抵达同一状态，后续行为一致。空串可区分非终态与终态。",
+        "keyPointIds": [
+          "ch03-kp06"
+        ]
+      },
+      {
+        "id": "q-ai-ch03-02",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第三章 自动机基础(2)》幻灯片 4–7、20",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "ε-NFA 中 `0 —ε→ 1`，`1 —a→ 2`，`2 —ε→ 3`。初态是 `0`，唯一终态是 `3`。确定化后哪些说法成立？",
+        "options": [
+          "A. 初始状态集合是 {0,1}",
+          "B. 读 a 后只保留 {2}",
+          "C. 读 a 后的状态集合含 3",
+          "D. 串 a 被接受"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "初态先求 ε 闭包。读 a 后先到 2，再对 2 求 ε 闭包。",
+        "keyPointIds": [
+          "ch03-kp05"
+        ]
+      },
+      {
+        "id": "q-ai-ch03-03",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第三章 自动机基础(2)》幻灯片 4–7、20",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "若 `0 —ε→ 1 —ε→ 2`，并且只有 `2 —a→ 2`，确定化初态读一个 `a` 后的唯一状态编号是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "2",
+        "analysis": "初始闭包含 0、1、2，字母 a 只能从 2 到 2，之后无新的 ε 后继。",
+        "keyPointIds": [
+          "ch03-kp05"
+        ],
+        "acceptedAnswers": [
+          [
+            "2",
+            "{2}"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch03-04",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第三章 自动机基础(2)》幻灯片 4–7、20",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "DFA 两状态 `P、Q` 均非终态，但读 `0` 后分别到终态和非终态。一条最短区分串是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "0",
+        "analysis": "空串无法区分两个非终态，长度为一的 0 已经区分。",
+        "keyPointIds": [
+          "ch03-kp06"
+        ],
+        "acceptedAnswers": [
+          [
+            "0"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch04-01",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第四章 词法分析》幻灯片 3–5、8–11",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "输入 `int total=007`，约定 `int` 是保留字，数字串统一识别为整数。哪些说法成立？",
+        "options": [
+          "A. total 是标识符词素",
+          "B. 007 必须拆成三个整数 Token",
+          "C. int 与 total 可先用同一标识符形状扫描再查保留字表",
+          "D. 整数 Token 可携带解释后的值"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "Token 可以包含类码和属性。007 是源码中的词素，它的数值由整数规则解释。",
+        "keyPointIds": [
+          "ch04-kp02"
+        ]
+      },
+      {
+        "id": "q-ai-ch04-02",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第四章 词法分析》幻灯片 3–5、8–11",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "运算符只有 `=`、`==` 和 `=>`，其余规则允许标识符。对输入 `x==>y` 采用最长匹配。哪些说法正确？",
+        "options": [
+          "A. x 先被识别为标识符",
+          "B. 第一个运算符是 ==",
+          "C. 第一个运算符是 =>",
+          "D. 剩下的 > 会触发词法错误"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "在第一个 = 处可以吃进 ==，但没有 ==>。下一个 > 无独立匹配，成为出错位置。",
+        "keyPointIds": [
+          "ch04-kp06"
+        ]
+      },
+      {
+        "id": "q-ai-ch04-03",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第四章 词法分析》幻灯片 3–5、8–11",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "词法先扫描出拼写 `while2`，且保留字表只有 `while`。把整个拼写分类得到的 Token 类别是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "标识符",
+        "analysis": "保留字判断作用于完整词素，不能把合法标识符前缀切成关键字。",
+        "keyPointIds": [
+          "ch04-kp03"
+        ],
+        "acceptedAnswers": [
+          [
+            "标识符",
+            "ID",
+            "id"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch04-04",
+        "chapterId": "ch04",
+        "chapterTitle": "第4章 词法分析",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第四章 词法分析》幻灯片 3–5、8–11",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "若运算符集合为 `<`、`<=`、`=`，最长匹配扫描 `<==` 时的第一个 Token 拼写是 ____，第二个是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "<= / =",
+        "analysis": "扫描时先取最长合法前缀 <=，剩下单独的 =。",
+        "keyPointIds": [
+          "ch04-kp06"
+        ],
+        "acceptedAnswers": [
+          [
+            "<=",
+            "≤"
+          ],
+          [
+            "="
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch05-01",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第五章 语法分析5》幻灯片 18–23",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "文法 `S → A b | c`，`A → a | ε`。哪些关于 SELECT 的说法成立？",
+        "options": [
+          "A. SELECT(S→Ab)={a,b}",
+          "B. SELECT(A→ε)={b}",
+          "C. SELECT(A→a)={a,b}",
+          "D. 这两个 A 分支的 SELECT 不相交"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "因 A 可空，FIRST(Ab) 含 a、b。A 的后继是 b，所以 A 的空分支取 b。",
+        "keyPointIds": [
+          "ch05-kp03"
+        ]
+      },
+      {
+        "id": "q-ai-ch05-02",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第五章 语法分析5》幻灯片 18–23",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "移进–归约分析栈与输入之间存在一条边界。哪些说法正确？",
+        "options": [
+          "A. 移进会推进输入指针",
+          "B. 归约必消耗一个新的输入 Token",
+          "C. 归约替换的是当前应归约的句柄",
+          "D. 栈顶每遇到任意产生式右部就必须归约"
+        ],
+        "images": [],
+        "answer": "AC",
+        "analysis": "移进消耗下一个输入符号。归约用产生式左部替换句柄，通常不消耗输入。",
+        "keyPointIds": [
+          "ch05-kp05"
+        ]
+      },
+      {
+        "id": "q-ai-ch05-03",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第五章 语法分析5》幻灯片 18–23",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "文法 `S → a A d`，`A → b | ε`。`SELECT(A→ε)` 唯一包含的终结符是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "d",
+        "analysis": "产生式 A→ε 的 SELECT 取 FOLLOW(A)，此处只有右邻 d。",
+        "keyPointIds": [
+          "ch05-kp03"
+        ],
+        "acceptedAnswers": [
+          [
+            "d",
+            "{d}"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch05-04",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第五章 语法分析5》幻灯片 18–23",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "SLR 状态里有完成项目 `A → α ·`。在忽略增广开始产生式时，普通归约只应填在 ____ 集中终结符对应的列。",
+        "options": [],
+        "images": [],
+        "answer": "FOLLOW(A)",
+        "analysis": "SLR 用 A 的 FOLLOW 限制归约列，LR(0) 则不作这一限制。",
+        "keyPointIds": [
+          "ch05-kp07"
+        ],
+        "acceptedAnswers": [
+          [
+            "FOLLOW(A)",
+            "FOLLOW",
+            "后继符号集",
+            "后继集"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch06-01",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 补充《ch06-语法制导翻译》幻灯片 24、27–29、60–81",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "产生式 `D → T L` 中，`T.width` 由 `T` 子树给出，`L.width=T.width`，`D.size=L.count×L.width`。哪些说法正确？",
+        "options": [
+          "A. T.width 是综合属性",
+          "B. L.width 是继承属性",
+          "C. L.width 必须在 T.width 前求值",
+          "D. 这些依赖方向符合 L 属性限制"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "信息流从 T 到右侧 L。L.width 为继承属性，D.size 为综合属性。",
+        "keyPointIds": [
+          "ch06-kp06"
+        ]
+      },
+      {
+        "id": "q-ai-ch06-02",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 补充《ch06-语法制导翻译》幻灯片 24、27–29、60–81",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "在仅有综合属性的表达式 SDD 中，`E → E₁ + T` 计算 `E.val=E₁.val+T.val`。哪些说法成立？",
+        "options": [
+          "A. 可在该产生式归约时使用右部值",
+          "B. 必须先知道 E.val 才能算 T.val",
+          "C. 最终 E.val 是综合属性",
+          "D. 若右部值还未获得，不能先计算 E.val"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "S 属性定义的值来自子树和终结符属性，适合在 LR 归约时计算。",
+        "keyPointIds": [
+          "ch06-kp07"
+        ]
+      },
+      {
+        "id": "q-ai-ch06-03",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 补充《ch06-语法制导翻译》幻灯片 24、27–29、60–81",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "语义规则为 `A.in=4`、`B.in=A.in+2`、`B.out=3×B.in`。那么 `B.in` 为 ____，`B.out` 为 ____。",
+        "options": [],
+        "images": [],
+        "answer": "6 / 18",
+        "analysis": "先沿依赖边得到继承值 6，再把它乘以 3。",
+        "keyPointIds": [
+          "ch06-kp05"
+        ],
+        "acceptedAnswers": [
+          [
+            "6"
+          ],
+          [
+            "18"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch06-04",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 补充《ch06-语法制导翻译》幻灯片 24、27–29、60–81",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "若 SDD 的所有属性都是综合属性，课件把这种 SDD 称为 ____ 属性定义。",
+        "options": [],
+        "images": [],
+        "answer": "S",
+        "analysis": "S 属性只含综合属性，也是 L 属性定义的一种。",
+        "keyPointIds": [
+          "ch06-kp06"
+        ],
+        "acceptedAnswers": [
+          [
+            "S",
+            "s",
+            "S-属性",
+            "S属性"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch07-01",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 补充《ch07-中间代码生成》幻灯片 85–88、97–105",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "按短路语义翻译 `A && B`，以下哪些控制流连接成立？",
+        "options": [
+          "A. A 真时进入 B",
+          "B. A 假时仍必须执行 B",
+          "C. 整式假出口可来自 A 假或 B 假",
+          "D. 整式真出口来自 B 真"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "A 真才进入 B；A 假直接走整式假分支。B 为真时整个表达式为真。",
+        "keyPointIds": [
+          "ch07-kp06"
+        ]
+      },
+      {
+        "id": "q-ai-ch07-02",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 补充《ch07-中间代码生成》幻灯片 85–88、97–105",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "为 `A || B` 回填时，`A.true={10}`、`A.false={11}`，B 从 12 开始，`B.true={12}`、`B.false={13}`。哪些说法正确？",
+        "options": [
+          "A. 第 11 条跳转回填到 12",
+          "B. 最终真链为 {10,12}",
+          "C. 最终假链为 {11,13}",
+          "D. 最终假链为 {13}"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "A 为假才开始 B，故回填 11 到 12。真链合并，假链只取 B 假链。",
+        "keyPointIds": [
+          "ch07-kp07"
+        ]
+      },
+      {
+        "id": "q-ai-ch07-03",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 补充《ch07-中间代码生成》幻灯片 85–88、97–105",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "回填前布尔式的真链为 `{2,5}`，假链为 `{3}`。对它取逻辑非后，真链唯一的指令编号为 ____。",
+        "options": [],
+        "images": [],
+        "answer": "3",
+        "analysis": "逻辑取反只交换真假链，无需重发关系判断指令。",
+        "keyPointIds": [
+          "ch07-kp07"
+        ],
+        "acceptedAnswers": [
+          [
+            "3",
+            "{3}"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch07-04",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 补充《ch07-中间代码生成》幻灯片 85–88、97–105",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "`while` 循环体的正常出口在执行完循环体后，应首先转回循环的 ____ 处。",
+        "options": [],
+        "images": [],
+        "answer": "条件测试",
+        "analysis": "正常出口转回循环头重新判断条件，条件失败后才离开。",
+        "keyPointIds": [
+          "ch07-kp06"
+        ],
+        "acceptedAnswers": [
+          [
+            "条件测试",
+            "条件判断",
+            "循环条件",
+            "条件",
+            "循环条件判断",
+            "布尔条件"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch08-01",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第八章 优化》幻灯片 5–7、10–14",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "三地址码依次为 `1:i=0; 2:if i>=n goto 5; 3:i=i+1; 4:goto 2; 5:return i`。哪些说法正确？",
+        "options": [
+          "A. 2 为首指令",
+          "B. 3 为首指令",
+          "C. 4 为首指令",
+          "D. 5 为首指令"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "首指令为 1、2、3、5，其中 3 是条件跳转后的下一条。4 不另起块，属于 3 开始的块。",
+        "keyPointIds": [
+          "ch08-kp02"
+        ]
+      },
+      {
+        "id": "q-ai-ch08-02",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第八章 优化》幻灯片 5–7、10–14",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "基本块内依次执行 `t=a+b; u=t; t=0; v=a+b`，出口只活跃 `u,v`。运算无副作用且不陷阱。哪些重组结论正确？",
+        "options": [
+          "A. u 保留最初 a+b 的值",
+          "B. 执行 t=0 后 u 的值也变成 0",
+          "C. v 与 u 可共享同一加法结果",
+          "D. t=0 可以删除"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "把名称 t 改挂到常量 0 不会改变 u 指向的旧值。两次加法输入相同，可共用节点。",
+        "keyPointIds": [
+          "ch08-kp04"
+        ]
+      },
+      {
+        "id": "q-ai-ch08-03",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第八章 优化》幻灯片 5–7、10–14",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "三地址码为 `1: if x goto 4; 2: a=1; 3: goto 5; 4: a=2; 5: return a`。划分得到的基本块数量是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "4",
+        "analysis": "首指令为 1、2、4、5，对应 [1]、[2,3]、[4]、[5]。",
+        "keyPointIds": [
+          "ch08-kp02"
+        ],
+        "acceptedAnswers": [
+          [
+            "4",
+            "四"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch08-04",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第八章 优化》幻灯片 5–7、10–14",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "已知 `a` 在块内始终取 4。优化 `t=a*3` 可先把 a 的已知值传播进表达式，再计算常量乘积。后一步叫常量 ____。",
+        "options": [],
+        "images": [],
+        "answer": "折叠",
+        "analysis": "常量传播替换已知名字，常量折叠在编译期计算常量表达式。",
+        "keyPointIds": [
+          "ch08-kp03"
+        ],
+        "acceptedAnswers": [
+          [
+            "折叠",
+            "合并",
+            "合并计算",
+            "节省"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch09-01",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第九章 目标代码生成(2)》幻灯片 3、14–17",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "块出口 `x、z` 活跃，`y` 不活跃。寄存器各自含三个变量的最新值。内存中 `x` 的副本过期，`z` 的副本有效。哪些写回判断成立？",
+        "options": [
+          "A. x 需要写回",
+          "B. y 必须写回",
+          "C. z 无需重复写回",
+          "D. 所有非空寄存器必执行存储"
+        ],
+        "images": [],
+        "answer": "AC",
+        "analysis": "出口要使活跃变量可继续使用。x 的内存过期需要写回；z 已有效；y 无后续引用。",
+        "keyPointIds": [
+          "ch09-kp02"
+        ]
+      },
+      {
+        "id": "q-ai-ch09-02",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "多选题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第九章 目标代码生成(2)》幻灯片 3、14–17",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "需要覆盖某寄存器。以下哪些条件足以允许直接覆盖，无需先保存旧值？",
+        "options": [
+          "A. 值没有后续用途也不在出口活跃",
+          "B. 内存过期，且该寄存器是活跃值唯一位置",
+          "C. 内存已经有同一个最新值",
+          "D. 另一个会保留的寄存器已有同一最新值"
+        ],
+        "images": [],
+        "answer": "ACD",
+        "analysis": "可以覆盖已经无用的值，或仍可从其他有效位置取得的值。唯一的活跃副本必须保留。",
+        "keyPointIds": [
+          "ch09-kp03"
+        ]
+      },
+      {
+        "id": "q-ai-ch09-03",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第九章 目标代码生成(2)》幻灯片 3、14–17",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "最后一条算术指令产生 `x`。`x` 仅在寄存器 `R` 中且块出口仍活跃，若后继从内存读 x，块结束前应把 x ____ 到内存。",
+        "options": [],
+        "images": [],
+        "answer": "写回",
+        "analysis": "仅存于寄存器的最新活跃值要写回，后继才能从内存得到正确结果。",
+        "keyPointIds": [
+          "ch09-kp02"
+        ],
+        "acceptedAnswers": [
+          [
+            "写回",
+            "存回",
+            "存储",
+            "写入",
+            "保存"
+          ]
+        ]
+      },
+      {
+        "id": "q-ai-ch09-04",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "填空题",
+        "difficulty": 2,
+        "source": "课件改编 · 《第九章 目标代码生成(2)》幻灯片 3、14–17",
+        "examSet": "",
+        "tags": [
+          "AI 题库"
+        ],
+        "stem": "执行 `ADD R0,R1` 的定义是用和覆盖 `R0`，并将结果命名为 `t`。指令发出后，描述表中承载 t 的寄存器是 ____。",
+        "options": [],
+        "images": [],
+        "answer": "R0",
+        "analysis": "该指令的目的寄存器是 R0，更新描述符时需移除被覆盖的旧值。",
+        "keyPointIds": [
+          "ch09-kp03"
+        ],
+        "acceptedAnswers": [
+          [
+            "R0",
+            "r0"
+          ]
+        ]
+      },
+      {
         "id": "q-ch02-021",
         "chapterId": "ch02",
         "chapterTitle": "第2章 形式语言基础",
@@ -12530,23 +14404,23 @@ window.COMPILER_REVIEW_DATA = {
       "ch08": 9,
       "ch09": 7
     },
-    "questionCount": 384,
+    "questionCount": 456,
     "questionsByChapter": {
-      "ch01": 26,
-      "ch02": 70,
-      "ch03": 59,
-      "ch04": 12,
-      "ch05": 80,
-      "ch06": 44,
-      "ch07": 42,
-      "ch08": 39,
-      "ch09": 12
+      "ch01": 46,
+      "ch02": 94,
+      "ch03": 63,
+      "ch04": 16,
+      "ch05": 84,
+      "ch06": 48,
+      "ch07": 46,
+      "ch08": 43,
+      "ch09": 16
     },
     "questionsByType": {
-      "单选题": 171,
-      "多选题": 17,
+      "单选题": 175,
+      "多选题": 53,
       "判断题": 43,
-      "填空题": 31,
+      "填空题": 63,
       "简答题": 22,
       "计算与构造题": 100
     },
@@ -12583,5 +14457,5 @@ window.COMPILER_REVIEW_DATA = {
     ],
     "imageCount": 168
   },
-  "builtAt": "2026-12-01T09:35:26Z"
+  "builtAt": "2026-12-01T09:41:53Z"
 };

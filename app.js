@@ -32,6 +32,7 @@
   // Indexes
   const CHAPTERS = DATA.knowledge.chapters || [];
   const QUESTIONS = DATA.questions.questions || [];
+  const AI_QUESTIONS = QUESTIONS.filter((q) => q.id.startsWith('q-ai-'));
   const EXAMS = DATA.exams.exams || [];
   const QUESTION_TYPES = ['单选题', '多选题', '判断题', '填空题', '简答题', '计算与构造题'];
 
@@ -115,6 +116,7 @@
     openNotes: {},        // { [kpId]: boolean }
 
     practice: null,
+    aiBank: { chapter: 'foundations', type: 'all', status: 'all', count: 15 },
     customBuilder: {
       chapters: CHAPTERS.map((c) => c.id),
       types: [...QUESTION_TYPES],
@@ -263,6 +265,10 @@
     if (ui.view === 'home') renderHome();
     else if (ui.view === 'knowledge') renderKnowledge();
     else if (ui.view === 'practice' || ui.view === 'quiz') renderPractice();
+    else if (ui.view === 'ai-bank') {
+      if (ui.practice?.mode === 'ai-bank') renderPracticeRunner();
+      else renderAiBank();
+    }
     else if (ui.view === 'exams') renderExams();
     else if (ui.view === 'notebook') renderNotebook();
   }
@@ -935,7 +941,7 @@
     const position = ui.practice && ui.practice.learningPosition;
     ui.practice = null;
     if (!position) {
-      setView(mode === 'exam-focus' ? 'exams' : 'practice');
+      setView(mode === 'exam-focus' ? 'exams' : mode === 'ai-bank' ? 'ai-bank' : 'practice');
       return;
     }
     ui.knowledgeChapterId = position.chapterId;
@@ -955,7 +961,7 @@
       learningPosition: captureLearningPosition(trigger)
     };
     persistPracticeSession();
-    setView(mode === 'quiz' ? 'quiz' : 'practice');
+    setView(mode === 'quiz' || mode === 'ai-bank' ? mode : 'practice');
   }
 
   function resumeLastPractice(trigger) {
@@ -972,12 +978,77 @@
       studyMode: !!lp.studyMode,
       learningPosition: captureLearningPosition(trigger)
     };
-    setView(ui.practice.mode === 'quiz' ? 'quiz' : 'practice');
+    const mode = ui.practice.mode;
+    setView(mode === 'quiz' || mode === 'ai-bank' ? mode : 'practice');
   }
 
   function renderPractice() {
-    if (!ui.practice) renderPracticeLauncher();
+    if (!ui.practice || ui.practice.mode === 'ai-bank') renderPracticeLauncher();
     else renderPracticeRunner();
+  }
+
+  function renderAiBank() {
+    subNav.classList.add('is-hidden');
+    const filters = ui.aiBank;
+    const types = ['多选题', '填空题', '单选题', '判断题'];
+    const options = (entries, selected) => entries.map(([value, label]) =>
+      `<option value="${MD.escapeHtml(value)}"${String(selected) === value ? ' selected' : ''}>${MD.escapeHtml(label)}</option>`
+    ).join('');
+    const chapters = [['foundations', '第 1–2 章'], ['all', '全部章节'],
+      ...CHAPTERS.map((chapter) => [chapter.id, chapter.title])];
+    const answered = AI_QUESTIONS.filter((q) => store.history[q.id]).length;
+    const hasResume = store.lastPractice?.mode === 'ai-bank' && store.lastPractice.queue?.length;
+
+    appRoot.innerHTML = `
+      <div class="page-wrap view-enter">
+        <section class="card ai-bank" aria-labelledby="aiBankHeading">
+          <div>
+            <h1 id="aiBankHeading">AI 题库</h1>
+            <p>根据课件改编的客观题 · 已练 ${answered} / ${AI_QUESTIONS.length}</p>
+          </div>
+          <form id="aiBankForm">
+            <div class="ai-bank__filters">
+              <label>章节<select name="chapter">${options(chapters, filters.chapter)}</select></label>
+              <label>题型<select name="type">${options([['all', '全部题型'], ...types.map((type) => [type, type])], filters.type)}</select></label>
+              <label>范围<select name="status">${options([['all', '全部题目'], ['unanswered', '未练题目'], ['wrong', '错题重练']], filters.status)}</select></label>
+              <label>每组题数<select name="count">${options([['15', '15 题'], ['25', '25 题'], ['all', '全部']], filters.count)}</select></label>
+            </div>
+            <div class="ai-bank__actions">
+              <button class="btn btn--primary" id="startAiBankBtn" type="submit">随机练习</button>
+              ${hasResume ? '<button class="btn btn--secondary" id="resumeAiBankBtn" type="button">继续上次</button>' : ''}
+              <span class="meta-label" id="aiBankMatches" role="status"></span>
+            </div>
+          </form>
+        </section>
+      </div>
+    `;
+
+    const form = document.getElementById('aiBankForm');
+    let matches = [];
+    const updateMatches = () => {
+      const values = new FormData(form);
+      for (const key of ['chapter', 'type', 'status', 'count']) filters[key] = values.get(key);
+      const chapterIds = filters.chapter === 'foundations' ? ['ch01', 'ch02'] : [filters.chapter];
+      matches = AI_QUESTIONS.filter((q) =>
+        (filters.chapter === 'all' || chapterIds.includes(q.chapterId)) &&
+        (filters.type === 'all' || filters.type === q.type) &&
+        (filters.status !== 'unanswered' || !store.history[q.id]) &&
+        (filters.status !== 'wrong' || store.wrongIds.includes(q.id))
+      );
+      document.getElementById('aiBankMatches').textContent = matches.length ? `符合条件 ${matches.length} 题` : '当前条件下暂无题目';
+      document.getElementById('startAiBankBtn').disabled = matches.length === 0;
+    };
+    form.onchange = updateMatches;
+    form.onsubmit = (event) => {
+      event.preventDefault();
+      if (!matches.length) return;
+      const count = filters.count === 'all' ? matches.length : Number(filters.count);
+      const batch = shuffleArray(matches).slice(0, count);
+      startPracticeSession('AI 题库', 'ai-bank', batch.map((q) => q.id));
+    };
+    const resume = document.getElementById('resumeAiBankBtn');
+    if (resume) resume.onclick = () => resumeLastPractice();
+    updateMatches();
   }
 
   function renderPracticeLauncher() {
@@ -1138,6 +1209,7 @@
     const q = QUESTION_MAP.get(qId);
     if (!q) { exitPractice(); return; }
     const isQuiz = p.mode === 'quiz';
+    const fillAnswers = q.acceptedAnswers;
 
     const ans = p.answers[qId] || { selected: q.type === '多选题' ? [] : '', submitted: false, isCorrect: null, draft: '' };
     const isStarred = store.favorites.includes(qId);
@@ -1201,6 +1273,18 @@
       if (q.type === '多选题' && !showAnalysis) {
         bodyHtml += `<div style="display:flex;justify-content:flex-end;"><button class="btn btn--primary" id="submitMultiBtn" type="button" ${(ans.selected && ans.selected.length) ? '' : 'disabled'}>提交多选</button></div>`;
       }
+    } else if (fillAnswers) {
+      const drafts = Array.isArray(ans.draft) ? ans.draft : [];
+      bodyHtml = `
+        <form class="fill-answer" id="fillAnswerForm">
+          ${fillAnswers.map((_, index) => `
+            <label>第 ${index + 1} 空
+              <input name="blank" type="text" value="${MD.escapeHtml(drafts[index] || '')}" autocomplete="off" spellcheck="false" ${showAnalysis ? 'readonly' : 'required'} />
+            </label>
+          `).join('')}
+          ${showAnalysis ? '' : '<button class="btn btn--primary" type="submit">提交填空</button>'}
+        </form>
+      `;
     } else {
       bodyHtml = `
         <div style="display:flex;flex-direction:column;gap:12px;">
@@ -1313,6 +1397,27 @@
       renderPracticeRunner();
     };
     const draftInput = document.getElementById('subjDraftInput');
+    const fillForm = document.getElementById('fillAnswerForm');
+    if (fillForm && !showAnalysis) {
+      const readBlanks = () => new FormData(fillForm).getAll('blank');
+      fillForm.oninput = () => {
+        p.answers[qId] = { ...ans, draft: readBlanks() };
+        persistPracticeSession();
+      };
+      fillForm.onsubmit = (event) => {
+        event.preventDefault();
+        const draft = readBlanks();
+        if (draft.some((value) => !value.trim())) return;
+        const normalize = (value) => value.normalize('NFKC').replace(/\s+/gu, '').replaceAll('->', '→');
+        const ok = fillAnswers.every((variants, index) =>
+          variants.some((variant) => normalize(variant) === normalize(draft[index]))
+        );
+        p.answers[qId] = { ...ans, draft, submitted: true, isCorrect: ok };
+        recordGlobalAnswer(qId, ok, draft.join(' / '));
+        persistPracticeSession();
+        renderPracticeRunner();
+      };
+    }
     if (draftInput) draftInput.oninput = () => { p.answers[qId] = { ...ans, draft: draftInput.value }; persistPracticeSession(); };
     const revealBtn = document.getElementById('revealSubjBtn');
     if (revealBtn) revealBtn.onclick = () => {
@@ -1869,7 +1974,12 @@
 
   // Global Bindings
   document.getElementById('brandBtn').onclick = () => setView('home');
-  navTabs.forEach((btn) => { btn.onclick = () => setView(btn.dataset.view); });
+  navTabs.forEach((btn) => {
+    btn.onclick = () => {
+      if (btn.dataset.view === 'ai-bank' && ui.practice?.mode === 'ai-bank') ui.practice = null;
+      setView(btn.dataset.view);
+    };
+  });
   document.getElementById('openSearchBtn').onclick = openSearch;
   document.getElementById('themeToggleBtn').onclick = () => {
     store.theme = store.theme === 'dark' ? 'light' : 'dark';
@@ -1904,7 +2014,7 @@
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (!searchModal.hidden || !kpDrawer.hidden || !sheetDrawer.hidden || !lightboxModal.hidden) return;
 
-    if ((ui.view === 'practice' || ui.view === 'quiz') && ui.practice) {
+    if (['practice', 'quiz', 'ai-bank'].includes(ui.view) && ui.practice) {
       const k = e.key.toLowerCase();
       if (k === 'arrowleft') { const b = document.getElementById('prevQBtn'); if (b && !b.disabled) b.click(); }
       else if (k === 'arrowright' || (k === 'enter' && tag !== 'BUTTON')) { const b = document.getElementById('nextQBtn'); if (b) b.click(); }
