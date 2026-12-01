@@ -467,6 +467,7 @@ button { cursor: pointer; }
   align-items: start;
 }
 .study-main .kp-article > .md-content > :is(p, ul, ol, blockquote) { max-inline-size: 54em; }
+.study-main .note-block { overflow-wrap: anywhere; }
 
 .study-sidebar {
   position: sticky;
