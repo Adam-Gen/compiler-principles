@@ -1358,7 +1358,7 @@
       }
     ].map((topic) => ({
       ...topic,
-      questionIds: QUESTIONS.filter((q) => q.id.startsWith('q-exam-focus-') && q.tags.includes(topic.title)).map((q) => q.id)
+      questionIds: QUESTIONS.filter((q) => q.id.startsWith('q-ppt-focus-') && q.tags.includes(topic.title)).map((q) => q.id)
     }));
 
     subNav.classList.remove('is-hidden');
@@ -1370,6 +1370,7 @@
           <div>
             <h2 id="examFocusHeading">考试重点与专项训练</h2>
             <p>课堂复习提示提到两类综合题，每类约 20 分，合计约 40 分。分值和是否拆成小题仍待确认，以正式安排为准。</p>
+            <p>专项题根据课件例题改编，答案与解析下方标有参考幻灯片。</p>
           </div>
           <div class="exam-focus__topics">
             ${focusTopics.map((topic, index) => `

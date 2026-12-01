@@ -11717,6 +11717,164 @@ window.COMPILER_REVIEW_DATA = {
         ]
       },
       {
+        "id": "q-ppt-focus-sdd-01",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译补充《ch06-语法制导翻译》幻灯片 60–81",
+        "examSet": "",
+        "tags": [
+          "语法分析与语义翻译"
+        ],
+        "stem": "有如下 SDD。`S → E { S.val = E.val }`，`E → E₁ − T { E.val = E₁.val − T.val } | T { E.val = T.val }`，`T → T₁ * F { T.val = T₁.val * F.val } | F { T.val = F.val }`，`F → ( E ) { F.val = E.val } | num { F.val = num.lexval }`。\n\n对 `8−(3−1)*2−1` 写出关键归约顺序、每次计算的属性值和最后输出。再判断 `8−(3−)*2` 在哪个符号处被拒绝。",
+        "options": [],
+        "images": [],
+        "answer": "输出 **3**。非法串在右括号 `)` 处被拒绝。",
+        "analysis": "1. 外层首个 `8` 经 `num → F → T → E` 的归约过程成为 `E(8)`，然后移进 `− (`。\n2. 括号内先得到 `E(3)`，读入 `− 1` 后按 `E → E₁ − T` 归约为 `E(2)`，再按 `F → ( E )` 得 `F(2)`。\n3. 括号所得 `F(2)` 先成为 `T(2)`，再与右侧 `F(2)` 按乘法规则归约为 `T(4)`。\n4. 外层先归约 `8−4` 得 `E(4)`，再归约 `4−1` 得 `E(3)`。输入耗尽后归约为 `S(3)`。\n5. 非法串在内层减号后还需要一个 `T`，其起始符号只能是 `num` 或 `(`，遇到 `)` 就报错。",
+        "keyPointIds": [
+          "ch06-kp04",
+          "ch06-kp05",
+          "ch06-kp07"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-sdd-02",
+        "chapterId": "ch06",
+        "chapterTitle": "第6章 符号表与语法制导翻译",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译前端《第五-六章 语法-语义分析综合练习》幻灯片 14–15",
+        "examSet": "",
+        "tags": [
+          "语法分析与语义翻译"
+        ],
+        "stem": "设 `S → a | ∧ | ( T )`，`T → T , S | S`，`∧` 是输入中的普通终结符。设计只用综合属性的 SDD，同时输出最大括号深度和 `a` 的总次数。用你的规则计算 `(a,(∧,(a,a)),∧)`，并解释 `(a,,∧)` 为什么不能接受。",
+        "options": [],
+        "images": [],
+        "answer": "合法串的最大括号深度是 **3**，`a` 出现 **3** 次。非法串在第二个逗号处失败。",
+        "analysis": "设属性二元组为 `(depth,count)`。`S → a` 得 `(0,1)`，`S → ∧` 得 `(0,0)`。`S → ( T )` 得 `(T.depth+1,T.count)`。`T → S` 复制属性。`T → T₁ , S` 取两侧深度最大值、次数相加。\n\n最内层 `(a,a)` 得 `(1,2)`，中间层 `(∧,(a,a))` 得 `(2,2)`，最外层得 `(3,3)`。逗号之后必须开始新的 `S`，而逗号不在 `FIRST(S)` 内。",
+        "keyPointIds": [
+          "ch06-kp04",
+          "ch06-kp05",
+          "ch06-kp07"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-backend-01",
+        "chapterId": "ch07",
+        "chapterTitle": "第7章 中间代码生成",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译补充《ch07-中间代码生成》幻灯片 85–88、120–121、141；编译后端《第八章 优化》幻灯片 5、10；《第九章 目标代码生成(2)》幻灯片 3",
+        "examSet": "",
+        "tags": [
+          "中间代码到目标代码"
+        ],
+        "stem": "把下面程序翻译成三地址码，要求 `&&` 短路求值。写出全部跳转目标、首指令与控制流边。对 then 分支构造 DAG 并重组代码，最后为这个块生成目标指令。\n\n```text\nwhile (a < b && c < d) {\n  if (x < y) { u = p + q; v = p + q; }\n  else { u = q; v = q; }\n  a = a + 1;\n}\n```\n\n假设运算无副作用且不陷阱，then 块出口 `u、v` 都活跃。目标机只有 `R`，支持 `LD R,[x]`、`ADD R,[x]`、`ST [x],R`、`JMP label`。`p、q` 在内存。",
+        "options": [],
+        "images": [],
+        "answer": "前两个条件任一为假即退出。then 块仅计算一次 `p + q`，写回 `u、v` 后跳转到自增块。",
+        "analysis": "以下为一种合法编号。条件为真时跳转，为假时顺序执行。\n\n```text\n1: if a >= b goto 11\n2: if c >= d goto 11\n3: if x >= y goto 7\n4: u = p + q\n5: v = p + q\n6: goto 9\n7: u = q\n8: v = q\n9: a = a + 1\n10: goto 1\n11: halt\n```\n\n首指令是 `1、2、3、4、7、9、11`。顺序给块编号 `B1–B7`，范围分别为 `[1] [2] [3] [4–6] [7–8] [9–10] [11]`。边为 `B1→B7/B2`、`B2→B7/B3`、`B3→B5/B4`、`B4→B6`、`B5→B6`、`B6→B1`。\n\n`B4` 中唯一的 `+(p,q)` 节点挂 `u、v`，重组为 `u=p+q`、`v=u` 和跳转。\n\n```text\nLD R,[p]\nADD R,[q]\nST [u],R\nST [v],R\nJMP L_inc\n```\n\n`L_inc` 是第 9 条指令对应的块入口。",
+        "keyPointIds": [
+          "ch07-kp04",
+          "ch07-kp06",
+          "ch07-kp07"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-backend-02",
+        "chapterId": "ch08",
+        "chapterTitle": "第8章 运行时存储与代码优化",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译后端《第八章 优化》幻灯片 6–7、10–14",
+        "examSet": "",
+        "tags": [
+          "中间代码到目标代码"
+        ],
+        "stem": "对以下基本块画 DAG，写出每个关键节点的变量标记和优化后的代码。出口只活跃 `x、y`，运算无副作用且不陷阱。\n\n```text\nt1 = a + b\nk = 2 * 3\na = a + 1\nt2 = a + b\nx = t1 * k\ny = t2 * k\nt3 = t2 * k\n```\n\n指出两个 `a+b` 能否共用节点，以及为什么修改 `a` 的计算仍可能需要保留。",
+        "options": [],
+        "images": [],
+        "answer": "两个加法使用不同版本的 `a`。常量 `k` 可折叠为 `6`，`y` 与 `t3` 共用乘法节点，出口只需保留 `x、y`。",
+        "analysis": "入口叶子用 `a₀、b₀` 表示。`n1=+(a₀,b₀)` 挂 `t1`。`n2=+(a₀,1)` 挂新版 `a`。`n3=+(n2,b₀)` 挂 `t2`。常量叶 `6` 挂 `k`。`n4=*(n1,6)` 挂 `x`。`n5=*(n3,6)` 挂 `y、t3`。\n\n可用以下重组结果。`a1` 仅代表本块内的新值，出口不需要写回 `a`，但仍需要计算 `a1` 供 `y` 使用。\n\n```text\nt1 = a + b\na1 = a + 1\nt2 = a1 + b\nx = t1 * 6\ny = t2 * 6\n```",
+        "keyPointIds": [
+          "ch08-kp03",
+          "ch08-kp04",
+          "ch08-kp07"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-backend-03",
+        "chapterId": "ch09",
+        "chapterTitle": "第9章 目标代码生成",
+        "type": "计算与构造题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译后端《第九章 目标代码生成(2)》幻灯片 3、14–17",
+        "examSet": "",
+        "tags": [
+          "中间代码到目标代码"
+        ],
+        "stem": "基本块为 `x=a+b`、`y=c+d`、`z=x+y`。按给定顺序生成这三个加法，不重关联。输入在互不重叠的内存位置，出口只有 `z` 活跃。机器只有一个寄存器 `R`，支持 `LD R,[v]`、`ADD R,[v]`、`ST [v],R`。给出目标代码，解释每次 `ST`，并求最少存储指令数。",
+        "options": [],
+        "images": [],
+        "answer": "最少 **2 条** `ST`，一次保存中间结果 `x`，一次写回 `z`。",
+        "analysis": "```text\nLD R,[a]\nADD R,[b]\nST [x],R\nLD R,[c]\nADD R,[d]\nADD R,[x]\nST [z],R\n```\n\n`x` 在生成 `y` 时仍有后续引用，覆盖 `R` 前必须把它存下。`y` 在 `R` 中直接参与最后一次加法，之后不活跃。出口要求 `z` 落入内存。最终加法需要两个独立和，单寄存器加上只接受内存操作数的 `ADD` 至少需要一次中间写回，因此两条已是下界。",
+        "keyPointIds": [
+          "ch09-kp01",
+          "ch09-kp02",
+          "ch09-kp04"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-objective-01",
+        "chapterId": "ch03",
+        "chapterTitle": "第3章 自动机基础",
+        "type": "多选题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译基础《第三章 自动机基础习题》幻灯片 4",
+        "examSet": "",
+        "tags": [
+          "易失分题型"
+        ],
+        "stem": "ε-NFA 状态为 `0、1、2`，初态 `0`，唯一终态 `2`。边为 `0 —ε→ 1`、`1 —a→ 1`、`1 —b→ 2`、`2 —a→ 2`，字母表 `{a,b}`，其余边为空。构造完整 DFA 后，选出正确说法。",
+        "options": [
+          "A. 确定化初态是 `{0,1}`",
+          "B. `{0,1}` 与 `{1}` 可在最小化时合并",
+          "C. 从 `{2}` 读 `b` 后仍处于接受态",
+          "D. 完整的最小 DFA 有 3 个状态"
+        ],
+        "images": [],
+        "answer": "ABD",
+        "analysis": "初态 `X={0,1}`。读 `a` 到 `Y={1}`，读 `b` 到接受态 `Z={2}`。`Y` 对 `a、b` 的转移与 `X` 一致，两者均不接受 ε，可合并。`Z` 对 `a` 自环，对 `b` 进入空集，空集再对两字符自环。最小完整 DFA 剩三态，接受语言为 `a*ba*`。",
+        "keyPointIds": [
+          "ch03-kp05",
+          "ch03-kp06"
+        ]
+      },
+      {
+        "id": "q-ppt-focus-objective-02",
+        "chapterId": "ch05",
+        "chapterTitle": "第5章 语法分析",
+        "type": "填空题",
+        "difficulty": 3,
+        "source": "课件改编 · 编译前端《第五章 语法分析5》幻灯片 23",
+        "examSet": "",
+        "tags": [
+          "易失分题型"
+        ],
+        "stem": "增广文法为 `S′ → S`，`S → a A | b`，`A → a A | ε`，`$` 是输入结束符。从初态沿 `a` 转移得到 `I`。填空并给出理由。`FOLLOW(A) = ____`，`ACTION[I,a] = ____`，`ACTION[I,$] = ____`。同一项目集按 LR(0) 填表时，冲突发生在哪个终结符上？",
+        "options": [],
+        "images": [],
+        "answer": "`{$}`，移进，按 `A → ε` 归约。LR(0) 在 `a` 列有移进–归约冲突。",
+        "analysis": "`I` 的核心是 `S → a · A`，闭包加入 `A → · a A` 和已完成项目 `A → ·`。两个 `A` 都出现在产生式末尾，`FOLLOW(A)` 来自 `FOLLOW(S)`，只有 `$`。SLR 只在 `$` 上为 ε 项目填归约，保留 `a` 上的移进。LR(0) 对完成项目在所有终结符列填归约，因此在 `a` 上与移进重叠。",
+        "keyPointIds": [
+          "ch05-kp03",
+          "ch05-kp06",
+          "ch05-kp07"
+        ]
+      },
+      {
         "id": "q-review-01-04",
         "chapterId": "ch01",
         "chapterTitle": "第1章 编译程序基本概念",
@@ -12121,25 +12279,25 @@ window.COMPILER_REVIEW_DATA = {
       "ch08": 9,
       "ch09": 7
     },
-    "questionCount": 366,
+    "questionCount": 373,
     "questionsByChapter": {
       "ch01": 26,
       "ch02": 70,
-      "ch03": 58,
+      "ch03": 59,
       "ch04": 11,
-      "ch05": 76,
-      "ch06": 40,
-      "ch07": 40,
-      "ch08": 35,
-      "ch09": 10
+      "ch05": 77,
+      "ch06": 42,
+      "ch07": 41,
+      "ch08": 36,
+      "ch09": 11
     },
     "questionsByType": {
       "单选题": 171,
-      "多选题": 14,
+      "多选题": 15,
       "判断题": 43,
-      "填空题": 29,
+      "填空题": 30,
       "简答题": 22,
-      "计算与构造题": 87
+      "计算与构造题": 92
     },
     "examCount": 4,
     "examSummaries": [
@@ -12174,5 +12332,5 @@ window.COMPILER_REVIEW_DATA = {
     ],
     "imageCount": 168
   },
-  "builtAt": "2026-12-01T09:20:42Z"
+  "builtAt": "2026-12-01T09:27:15Z"
 };
