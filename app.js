@@ -1616,7 +1616,7 @@
       const s = getStats();
       const noteCount = Object.keys(store.notes || {}).length;
       appRoot.innerHTML = `
-        <div class="page-wrap view-enter" style="max-width:720px;">
+        <div class="page-wrap view-enter">
           <div class="card" style="display:flex;flex-direction:column;gap:16px;">
             <div>
               <h3 style="font-size:17px;font-weight:600;margin:0 0 6px;">本地学习记录</h3>
