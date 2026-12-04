@@ -1271,3 +1271,7 @@ syntax-lesson .lesson-tree ul:before {content:"";position:absolute;height:8px;bo
 syntax-lesson summary {cursor:pointer;color:var(--primary);margin-top:16px}
 syntax-lesson img {width:100%;height:auto;margin-top:8px}
 @media(prefers-reduced-motion:no-preference){syntax-lesson .hit,syntax-lesson .lesson-tree {animation:trace-appear .3s ease-out}}
+question-trace {display:block;margin-block:12px;border:1px solid var(--border-subtle);border-radius:10px;background:var(--bg-surface)}
+question-trace summary {cursor:pointer;color:var(--primary);font-weight:650;padding:12px 16px}
+.qt-body {padding:0 16px 12px}.qt-body p {margin:8px 0;line-height:1.6}.qt-frame {margin-top:10px;line-height:1.9;overflow-wrap:anywhere}.qt-frame strong {display:block;margin-top:8px}.qt-frame mark {background:var(--primary);color:var(--bg-surface);padding:2px 5px;border-radius:4px}
+@media(prefers-reduced-motion:no-preference){.qt-frame mark{animation:trace-appear .25s ease-out}}

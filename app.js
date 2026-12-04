@@ -1410,6 +1410,7 @@
         <div class="analysis-panel">
           ${verdictHtml}
           ${!isObjective(q.type) ? `<div class="analysis-box"><h4 class="analysis-box__title">标准答案</h4><div class="md-content">${MD.renderMarkdown(q.answer)}</div></div>` : ''}
+          ${window.questionTraceMarkup(q.id)}
           <div class="analysis-box"><h4 class="analysis-box__title">解析</h4><div class="md-content">${MD.renderMarkdown(q.analysis)}</div></div>
           ${kpLinks ? `<div><div class="analysis-box__title">关联知识点</div><div class="chip-group">${kpLinks}</div></div>` : ''}
           <div class="kp-source">来源：${MD.escapeHtml(q.source || '')}</div>
@@ -1789,6 +1790,7 @@
           </div>
           <div class="md-content">${MD.renderMarkdown(q.stem)}</div>
           <div style="font-size:13.5px;color:var(--text-secondary);">你的作答：<strong>${MD.escapeHtml(userDisplay)}</strong> · 标准答案：<strong style="color:var(--emerald);">${MD.renderInline(q.answer)}</strong></div>
+          ${window.questionTraceMarkup(q.id)}
           <div class="analysis-box"><h4 class="analysis-box__title">解析</h4><div class="md-content">${MD.renderMarkdown(q.analysis)}</div></div>
         </article>
       `;
