@@ -183,6 +183,10 @@
     return relPath.startsWith('assets/') ? relPath : 'assets/' + relPath.replace(/^\/+/, '');
   }
 
+  function renderQuestionSource(question) {
+    return `<div class="kp-source question-source">出处：${MD.escapeHtml(question.source || '未注明')}</div>`;
+  }
+
   function isObjective(type) {
     return type === '单选题' || type === '多选题' || type === '判断题';
   }
@@ -1427,7 +1431,6 @@
           ${window.questionTraceMarkup(q.id)}
           <div class="analysis-box"><h4 class="analysis-box__title">解析</h4><div class="md-content">${MD.renderMarkdown(q.analysis)}</div></div>
           ${kpLinks ? `<div><div class="analysis-box__title">关联知识点</div><div class="chip-group">${kpLinks}</div></div>` : ''}
-          <div class="kp-source">来源：${MD.escapeHtml(q.source || '')}</div>
         </div>
       `;
     }
@@ -1448,6 +1451,7 @@
               </button>
             </div>
             <div class="question-stem md-content">${MD.renderMarkdown(q.stem)}</div>
+            ${renderQuestionSource(q)}
             ${qImagesHtml}
             ${bodyHtml}
             ${analysisHtml}
@@ -1740,6 +1744,7 @@
               <button class="btn btn--ghost btn--sm" id="examFlagBtn" type="button">${ICON.flag} ${isFlagged ? '已标记' : '标记存疑'}</button>
             </div>
             <div class="question-stem md-content">${MD.renderMarkdown(q.stem)}</div>
+            ${renderQuestionSource(q)}
             ${qImagesHtml}
             ${interactionHtml}
           </article>
@@ -1803,6 +1808,7 @@
             ` : ''}
           </div>
           <div class="md-content">${MD.renderMarkdown(q.stem)}</div>
+          ${renderQuestionSource(q)}
           <div style="font-size:13.5px;color:var(--text-secondary);">你的作答：<strong>${MD.escapeHtml(userDisplay)}</strong> · 标准答案：<strong style="color:var(--emerald);">${MD.renderInline(q.answer)}</strong></div>
           ${window.questionTraceMarkup(q.id)}
           <div class="analysis-box"><h4 class="analysis-box__title">解析</h4><div class="md-content">${MD.renderMarkdown(q.analysis)}</div></div>
@@ -1938,6 +1944,7 @@
                     </div>
                   </div>
                   <div class="md-content">${MD.renderMarkdown(q.stem)}</div>
+                  ${renderQuestionSource(q)}
                   <div style="font-size:13.5px;color:var(--emerald);">答案：${MD.renderInline(q.answer)}</div>
                 </article>
               `;
@@ -2047,7 +2054,7 @@
     }
     for (const item of qHits) {
       const preview = item.stem.replace(/\s+/g, ' ').slice(0, 84);
-      html += `<button class="search-hit" data-hit-q="${item.id}" type="button"><div class="search-hit__top"><span class="badge">${MD.escapeHtml(item.type)}</span><span>${MD.escapeHtml(item.chapterTitle)}</span></div><div class="search-hit__title">${MD.escapeHtml(preview)}${item.stem.length > 84 ? '…' : ''}</div></button>`;
+      html += `<button class="search-hit" data-hit-q="${item.id}" type="button"><div class="search-hit__top"><span class="badge">${MD.escapeHtml(item.type)}</span><span>${MD.escapeHtml(item.chapterTitle)}</span></div><div class="search-hit__title">${MD.escapeHtml(preview)}${item.stem.length > 84 ? '…' : ''}</div>${renderQuestionSource(item)}</button>`;
     }
     globalSearchResults.innerHTML = html;
     globalSearchResults.querySelectorAll('[data-hit-kp]').forEach((btn) => {
