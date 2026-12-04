@@ -109,7 +109,7 @@
   const ui = {
     view: 'home',
     homeExpr: 'pos = init + rate * 60',
-    homeStage: 'ast', // tokens | ast | ir | asm
+    homeStage: 'trace',
     knowledgeChapterId: store.lastChapterId,
     knowledgeFilter: 'all',
     stepWalkthrough: {},  // { [kpId]: visibleCount | null }
