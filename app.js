@@ -31,13 +31,15 @@
 
   // Indexes
   const CHAPTERS = DATA.knowledge.chapters || [];
-  const QUESTIONS = DATA.questions.questions || [];
-  const AI_QUESTIONS = QUESTIONS.filter((q) => q.id.startsWith('q-ai-'));
+  const allQuestions = DATA.questions.questions || [];
+  const isAiId = (id) => typeof id === 'string' && id.startsWith('q-ai-');
+  const QUESTIONS = allQuestions.filter((q) => !isAiId(q.id));
+  const AI_QUESTIONS = allQuestions.filter((q) => isAiId(q.id));
   const EXAMS = DATA.exams.exams || [];
   const QUESTION_TYPES = ['单选题', '多选题', '判断题', '填空题', '简答题', '计算与构造题'];
 
   const CHAPTER_MAP = new Map(CHAPTERS.map((c) => [c.id, c]));
-  const QUESTION_MAP = new Map(QUESTIONS.map((q) => [q.id, q]));
+  const QUESTION_MAP = new Map(allQuestions.map((q) => [q.id, q]));
   const KP_MAP = new Map();
   const KP_CHAPTER_MAP = new Map();
   const KP_INDEX_MAP = new Map();
@@ -57,6 +59,16 @@
     }
   }
 
+  function restorePractice(session, ai) {
+    if (!Array.isArray(session?.queue) || (session.mode === 'ai-bank') !== ai) return null;
+    const belongs = id => QUESTION_MAP.has(id) && isAiId(id) === ai;
+    const queue = session.queue.filter(belongs);
+    if (!queue.length) return null;
+    const offset = session.queue.slice(0, session.index || 0).filter(belongs).length;
+    return { ...session, queue, index: Math.min(offset, queue.length - 1),
+      answers: Object.fromEntries(Object.entries(session.answers || {}).filter(([id]) => belongs(id))) };
+  }
+
   function loadState() {
     const fallback = {
       history: {},
@@ -65,6 +77,7 @@
       masteredKps: [],
       notes: {},
       lastPractice: null,
+      lastAiPractice: null,
       examRecords: {},
       lastChapterId: CHAPTERS[0] ? CHAPTERS[0].id : 'ch01',
       theme: 'light'
@@ -79,7 +92,8 @@
         favorites: Array.isArray(p.favorites) ? p.favorites : [],
         masteredKps: Array.isArray(p.masteredKps) ? p.masteredKps : [],
         notes: p.notes || {},
-        lastPractice: p.lastPractice || null,
+        lastPractice: restorePractice(p.lastPractice, false),
+        lastAiPractice: restorePractice(p.lastAiPractice || p.lastPractice, true),
         examRecords: p.examRecords || {},
         lastChapterId: CHAPTER_MAP.has(p.lastChapterId) ? p.lastChapterId : fallback.lastChapterId,
         theme: p.theme === 'dark' ? 'dark' : 'light'
@@ -224,7 +238,7 @@
 
   function persistPracticeSession() {
     if (!ui.practice) return;
-    store.lastPractice = {
+    store[ui.practice.mode === 'ai-bank' ? 'lastAiPractice' : 'lastPractice'] = {
       title: ui.practice.title,
       mode: ui.practice.mode,
       queue: ui.practice.queue,
@@ -236,13 +250,13 @@
   }
 
   function getStats() {
-    const answeredIds = Object.keys(store.history).filter((id) => QUESTION_MAP.has(id));
+    const answeredIds = Object.keys(store.history).filter((id) => QUESTION_MAP.has(id) && !isAiId(id));
     const masteredKps = store.masteredKps.filter((id) => KP_MAP.has(id)).length;
     return {
       totalQs: QUESTIONS.length,
       answeredQs: answeredIds.length,
-      wrong: store.wrongIds.filter((id) => QUESTION_MAP.has(id)).length,
-      favorites: store.favorites.filter((id) => QUESTION_MAP.has(id)).length,
+      wrong: store.wrongIds.filter((id) => QUESTION_MAP.has(id) && !isAiId(id)).length,
+      favorites: store.favorites.filter((id) => QUESTION_MAP.has(id) && !isAiId(id)).length,
       masteredKps,
       totalKps: KP_MAP.size,
       kpPct: KP_MAP.size ? Math.round((masteredKps / KP_MAP.size) * 100) : 0
@@ -1038,7 +1052,7 @@
   }
 
   function startPracticeSession(title, mode, questionIds, studyMode, trigger) {
-    const validIds = questionIds.filter((id) => QUESTION_MAP.has(id));
+    const validIds = questionIds.filter((id) => QUESTION_MAP.has(id) && isAiId(id) === (mode === 'ai-bank'));
     if (!validIds.length) { showToast('当前条件下暂无题目'); return; }
     ui.practice = {
       title, mode, queue: validIds, index: 0, answers: {}, studyMode: !!studyMode,
@@ -1048,9 +1062,8 @@
     setView(mode === 'quiz' || mode === 'ai-bank' ? mode : 'practice');
   }
 
-  function resumeLastPractice(trigger) {
-    if (!store.lastPractice || !store.lastPractice.queue || !store.lastPractice.queue.length) return;
-    const lp = store.lastPractice;
+  function resumeLastPractice(trigger, lp = store.lastPractice) {
+    if (!lp?.queue?.length) return;
     const validQueue = lp.queue.filter((id) => QUESTION_MAP.has(id));
     if (!validQueue.length) return;
     ui.practice = {
@@ -1081,7 +1094,7 @@
     const chapters = [['foundations', '第 1–2 章'], ['all', '全部章节'],
       ...CHAPTERS.map((chapter) => [chapter.id, chapter.title])];
     const answered = AI_QUESTIONS.filter((q) => store.history[q.id]).length;
-    const hasResume = store.lastPractice?.mode === 'ai-bank' && store.lastPractice.queue?.length;
+    const hasResume = store.lastAiPractice?.queue.length;
 
     appRoot.innerHTML = `
       <div class="page-wrap view-enter">
@@ -1094,7 +1107,7 @@
             <div class="ai-bank__filters">
               <label>章节<select name="chapter">${options(chapters, filters.chapter)}</select></label>
               <label>题型<select name="type">${options([['all', '全部题型'], ...types.map((type) => [type, type])], filters.type)}</select></label>
-              <label>范围<select name="status">${options([['all', '全部题目'], ['unanswered', '未练题目'], ['wrong', '错题重练']], filters.status)}</select></label>
+              <label>范围<select name="status">${options([['all', '全部题目'], ['unanswered', '未练题目'], ['wrong', '错题重练'], ['favorites', '我的收藏']], filters.status)}</select></label>
               <label>每组题数<select name="count">${options([['15', '15 题'], ['25', '25 题'], ['all', '全部']], filters.count)}</select></label>
             </div>
             <div class="ai-bank__actions">
@@ -1117,7 +1130,8 @@
         (filters.chapter === 'all' || chapterIds.includes(q.chapterId)) &&
         (filters.type === 'all' || filters.type === q.type) &&
         (filters.status !== 'unanswered' || !store.history[q.id]) &&
-        (filters.status !== 'wrong' || store.wrongIds.includes(q.id))
+        (filters.status !== 'wrong' || store.wrongIds.includes(q.id)) &&
+        (filters.status !== 'favorites' || store.favorites.includes(q.id))
       );
       document.getElementById('aiBankMatches').textContent = matches.length ? `符合条件 ${matches.length} 题` : '当前条件下暂无题目';
       document.getElementById('startAiBankBtn').disabled = matches.length === 0;
@@ -1131,7 +1145,7 @@
       startPracticeSession('AI 题库', 'ai-bank', batch.map((q) => q.id));
     };
     const resume = document.getElementById('resumeAiBankBtn');
-    if (resume) resume.onclick = () => resumeLastPractice();
+    if (resume) resume.onclick = () => resumeLastPractice(null, store.lastAiPractice);
     updateMatches();
   }
 
@@ -1185,7 +1199,7 @@
           <button class="mode-card" id="modeBigBtn" type="button">
             <h3 class="mode-card__title">计算与构造题</h3>
             <p class="mode-card__desc">自动机转换、LL(1)、LR 分析表与中间代码推导</p>
-            <span class="mode-card__count">${DATA.stats.questionsByType['计算与构造题'] || 0} 题</span>
+            <span class="mode-card__count">${QUESTIONS.filter((q) => q.type === '计算与构造题').length} 题</span>
           </button>
           <button class="mode-card" id="modeStudyBtn" type="button">
             <h3 class="mode-card__title">解析浏览</h3>
@@ -1220,7 +1234,7 @@
             <div class="chip-group">
               ${QUESTION_TYPES.map((t) => `
                 <button class="chip ${cb.types.includes(t) ? 'is-selected' : ''}" data-cb-type="${t}" type="button">
-                  ${t} <span class="mono">${DATA.stats.questionsByType[t] || 0}</span>
+                  ${t} <span class="mono">${QUESTIONS.filter((q) => q.type === t).length}</span>
                 </button>
               `).join('')}
             </div>
@@ -1256,7 +1270,7 @@
     };
     document.getElementById('modeRandBtn').onclick = () => startPracticeSession('随机 25 题', 'random', shuffleArray(QUESTIONS.map((q) => q.id)).slice(0, 25));
     document.getElementById('modeUnansBtn').onclick = () => startPracticeSession('未做题目', 'unanswered', unansweredIds);
-    document.getElementById('modeWrongBtn').onclick = () => startPracticeSession('错题重练', 'wrong', store.wrongIds.filter((id) => QUESTION_MAP.has(id)));
+    document.getElementById('modeWrongBtn').onclick = () => startPracticeSession('错题重练', 'wrong', store.wrongIds.filter((id) => QUESTION_MAP.has(id) && !isAiId(id)));
     document.getElementById('modeBigBtn').onclick = () => startPracticeSession('计算与构造题', 'type', QUESTIONS.filter((q) => q.type === '计算与构造题').map((q) => q.id));
     document.getElementById('modeStudyBtn').onclick = () => startPracticeSession('解析浏览', 'study', QUESTIONS.map((q) => q.id), true);
 
@@ -1828,8 +1842,8 @@
   // ========================================================================
 
   function renderNotebook() {
-    const wrongList = store.wrongIds.filter((id) => QUESTION_MAP.has(id));
-    const favList = store.favorites.filter((id) => QUESTION_MAP.has(id));
+    const wrongList = store.wrongIds.filter((id) => QUESTION_MAP.has(id) && !isAiId(id));
+    const favList = store.favorites.filter((id) => QUESTION_MAP.has(id) && !isAiId(id));
 
     subNav.classList.remove('is-hidden');
     subNavInner.innerHTML = `
@@ -1875,7 +1889,8 @@
             const parsed = JSON.parse(reader.result);
             Object.assign(store, {
               history: parsed.history || {}, wrongIds: parsed.wrongIds || [], favorites: parsed.favorites || [],
-              masteredKps: parsed.masteredKps || [], notes: parsed.notes || {}, lastPractice: parsed.lastPractice || null, examRecords: parsed.examRecords || {}
+              masteredKps: parsed.masteredKps || [], notes: parsed.notes || {}, lastPractice: restorePractice(parsed.lastPractice, false),
+              lastAiPractice: restorePractice(parsed.lastAiPractice || parsed.lastPractice, true), examRecords: parsed.examRecords || {}
             });
             saveState(); showToast('已导入进度'); renderNotebook();
           } catch (_) { showToast('文件格式无效'); }
@@ -1884,7 +1899,7 @@
       };
       document.getElementById('resetDataBtn').onclick = () => {
         if (confirm('确定清空所有学习记录与个人速记吗？')) {
-          store.history = {}; store.wrongIds = []; store.favorites = []; store.masteredKps = []; store.notes = {}; store.lastPractice = null; store.examRecords = {};
+          store.history = {}; store.wrongIds = []; store.favorites = []; store.masteredKps = []; store.notes = {}; store.lastPractice = null; store.lastAiPractice = null; store.examRecords = {};
           saveState(); showToast('已清空记录'); renderNotebook();
         }
       };
