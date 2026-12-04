@@ -1251,3 +1251,23 @@ button { cursor: pointer; }
   .trace-tree svg, .trace-tokens .cursor { animation: trace-appear .25s ease-out; }
   @keyframes trace-appear { from { opacity: .35; transform: translateY(4px); } }
 }
+syntax-lesson {display:block;min-width:0;scroll-margin-top:90px;background:var(--bg-surface);border:1px solid var(--border-subtle);border-radius:var(--r-lg);padding:clamp(16px,3vw,32px);margin-bottom:24px;color:var(--text-primary)}
+syntax-lesson h2, syntax-lesson h3 {margin:0 0 8px}
+syntax-lesson p {line-height:1.7;margin:8px 0 12px}
+syntax-lesson select {font:inherit;background:var(--bg-surface);color:inherit;border:1px solid var(--border-strong);border-radius:5px;padding:5px}
+syntax-lesson .trace-controls {margin:12px 0 20px}
+syntax-lesson .lesson-grammar, syntax-lesson .lesson-form {background:var(--bg-subtle);border-radius:6px;padding:10px;font-family:monospace}
+syntax-lesson .lesson-scroll {overflow-x:auto;margin:12px 0}
+syntax-lesson table {border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+syntax-lesson th, syntax-lesson td {white-space:nowrap;border:1px solid var(--border-subtle);padding:5px 8px;text-align:center}
+syntax-lesson th {background:var(--bg-subtle)}
+syntax-lesson .hit {background:var(--primary);color:var(--bg-surface);font-weight:bold}
+syntax-lesson .lesson-tape {display:flex;gap:4px}
+syntax-lesson .lesson-tape span,syntax-lesson .lesson-tree span {display:inline-block;text-align:center;border:1px solid var(--border-strong);padding:4px 10px;border-radius:4px}
+syntax-lesson .lesson-tree, syntax-lesson .lesson-tree ul {display:flex;justify-content:center;list-style:none;padding:0}
+syntax-lesson .lesson-tree li {text-align:center;padding:0 5px}
+syntax-lesson .lesson-tree ul {position:relative;padding-top:12px;border-top:1px solid var(--border-strong);margin-top:8px}
+syntax-lesson .lesson-tree ul:before {content:"";position:absolute;height:8px;border-left:1px solid var(--border-strong);top:-9px;left:50%}
+syntax-lesson summary {cursor:pointer;color:var(--primary);margin-top:16px}
+syntax-lesson img {width:100%;height:auto;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){syntax-lesson .hit,syntax-lesson .lesson-tree {animation:trace-appear .3s ease-out}}

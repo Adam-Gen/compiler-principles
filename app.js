@@ -539,6 +539,7 @@
             <p class="home-intro">从形式语言到目标代码，按章节梳理考点，用练习和真题检验掌握程度。</p>
             <div class="home-hero__actions">
               <button class="btn btn--primary" id="homeEnterStudyBtn" type="button">${stats.masteredKps || store.lastChapterId !== CHAPTERS[0].id ? '继续学习' : '开始学习'} ${ICON.arrowRight}</button>
+              <button class="btn btn--secondary" id="homeSyntaxLesson" type="button">语法分析全过程</button>
               <button class="btn btn--secondary" id="homeEnterPracticeBtn" type="button">巩固练习</button>
             </div>
             <dl class="home-facts">
@@ -633,6 +634,7 @@
 
     updatePlayground();
 
+    document.getElementById('homeSyntaxLesson').onclick = openSyntaxLesson;
     document.getElementById('homeEnterStudyBtn').onclick = () => setView('knowledge');
     document.getElementById('homeEnterPracticeBtn').onclick = () => setView('practice');
 
@@ -763,7 +765,6 @@
                 <div>
                   <h1 class="chapter-header__title">${MD.escapeHtml(ch.title)}</h1>
                   <p class="chapter-header__summary">${MD.escapeHtml(ch.summary || '')}</p>
-                  ${ch.title.includes('语法分析') ? '<button class="btn btn--secondary btn--sm" id="openParseTrace">推演表达式语法分析</button>' : ''}
                 </div>
                 <div class="ch-ring-box">
                   <div class="mini-ring" title="本章掌握度">
@@ -786,6 +787,7 @@
               </div>
             </section>
 
+            ${ch.id === 'ch05' ? '<syntax-lesson id="syntax-lesson"></syntax-lesson>' : ''}
             ${filteredKps.length
               ? filteredKps.map((kp) => renderKeyPointArticle(kp, false)).join('')
               : '<div class="empty-state"><h3>当前筛选下暂无知识点</h3><p>切换上方筛选条件查看本章全部内容</p></div>'}
@@ -805,12 +807,6 @@
     const resumeBtn = document.getElementById('sidebarResumeBtn');
     if (resumeBtn) resumeBtn.onclick = () => resumeLastPractice(resumeBtn);
 
-    const traceLink = document.getElementById('openParseTrace');
-    if (traceLink) traceLink.onclick = () => {
-      ui.homeStage = 'trace';
-      setView('home');
-      document.getElementById('homeExprInput').focus();
-    };
     const drillChapterBtn = document.getElementById('drillChapterBtn');
     drillChapterBtn.onclick = () => {
       startPracticeSession(ch.title + ' 巩固练习', 'chapter', chQs.map((q) => q.id), false, drillChapterBtn);
@@ -2115,5 +2111,11 @@
     }
   });
 
-  render();
+  function openSyntaxLesson() {
+    ui.knowledgeChapterId = 'ch05';
+    setView('knowledge');
+    document.getElementById('syntax-lesson').scrollIntoView({ block: 'start' });
+  }
+  if (location.hash === '#syntax-lesson') openSyntaxLesson();
+  else render();
 })();
