@@ -1237,3 +1237,17 @@ button { cursor: pointer; }
 }
 
 [data-theme="dark"] .ast-node:hover text { fill: var(--bg-page); }
+.parse-trace { width: 100%; min-width: 0; }
+.trace-controls, .trace-tokens { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.trace-controls output { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
+.trace-controls button:disabled { opacity: .45; }
+.trace-tokens { margin-top: 16px; }
+.trace-tokens span { font-family: monospace; padding: 3px 7px; overflow-wrap: anywhere; background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: 4px; }
+.trace-tokens .cursor { border-color: var(--primary); box-shadow: inset 0 -3px var(--primary); font-weight: bold; }
+.trace-tokens .consumed { color: var(--text-muted); }
+.parse-trace p { margin: 12px 0; }
+.trace-tree { overflow: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .trace-tree svg, .trace-tokens .cursor { animation: trace-appear .25s ease-out; }
+  @keyframes trace-appear { from { opacity: .35; transform: translateY(4px); } }
+}

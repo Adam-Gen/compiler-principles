@@ -262,6 +262,7 @@
   }
 
   function render() {
+    clearInterval(traceTimer);
     if (ui.view === 'home') renderHome();
     else if (ui.view === 'knowledge') renderKnowledge();
     else if (ui.view === 'practice' || ui.view === 'quiz') renderPractice();
@@ -306,15 +307,19 @@
     return tokens;
   }
 
-  function parseExpression(tokens) {
+  function parseExpression(tokens, onStep) {
     let pos = 0;
     const peek = () => tokens[pos];
     const next = () => tokens[pos++];
+
+    const record = (message, tree) => onStep?.({ pos, message, tree });
+    record('先向前看，判断输入是否以标识符和等号开头。');
 
     function parseStmt() {
       if (peek() && peek().type === 'ID' && tokens[pos + 1] && tokens[pos + 1].val === '=') {
         const left = { label: next().val, leaf: true };
         next();
+        record('识别赋值目标，开始分析等号右侧。', left);
         const right = parseAdd();
         return { label: '=', left, right };
       }
@@ -324,7 +329,9 @@
       let node = parseMul();
       while (peek() && (peek().val === '+' || peek().val === '-')) {
         const op = next().val;
+        record(`已读入 ${op}，接下来分析右侧乘除项。`, node);
         node = { label: op, left: node, right: parseMul() };
+        record(`两个操作数都已就绪，构造 ${op} 节点。`, node);
       }
       return node;
     }
@@ -332,7 +339,9 @@
       let node = parseAtom();
       while (peek() && (peek().val === '*' || peek().val === '/')) {
         const op = next().val;
+        record(`已读入 ${op}，接下来分析右侧因子。`, node);
         node = { label: op, left: node, right: parseAtom() };
+        record(`两个操作数都已就绪，构造 ${op} 节点。`, node);
       }
       return node;
     }
@@ -341,14 +350,18 @@
       if (!t) throw new Error('表达式尚未输入完整');
       if (t.val === '(') {
         next();
+        record('遇到左括号，递归分析括号内部。');
         const inner = parseAdd();
         if (!peek() || peek().val !== ')') throw new Error('缺少右括号 )');
         next();
+        record('匹配右括号，将子树作为一个因子返回。', inner);
         return inner;
       }
       if (t.type === 'ID' || t.type === 'NUM') {
         next();
-        return { label: t.val, leaf: true, isNum: t.type === 'NUM' };
+        const node = { label: t.val, leaf: true, isNum: t.type === 'NUM' };
+        record(`读取${node.isNum ? '常量' : '标识符'} ${t.val}，构造叶节点。`, node);
+        return node;
       }
       throw new Error('意外符号：' + t.val);
     }
@@ -356,6 +369,7 @@
     if (!tokens.length) throw new Error('输入一条赋值或算术表达式试试');
     const root = parseStmt();
     if (pos < tokens.length) throw new Error('多余符号：' + tokens[pos].val);
+    record('所有符号匹配成功，抽象语法树构造完成。', root);
     return root;
   }
 
@@ -433,6 +447,66 @@
     return { ir, asm };
   }
 
+  let traceTimer;
+  function showParseTrace(canvas, tokens) {
+    if (tokens.length > 100) {
+      canvas.textContent = '逐步推演最多支持 100 个词法单元，请缩短表达式。';
+      return;
+    }
+    const frames = [];
+    try {
+      parseExpression(tokens, frame => frames.push(frame));
+    } catch (err) {
+      frames.push({ pos: frames[frames.length - 1].pos, message: err.message, error: true });
+    }
+    canvas.innerHTML = `<section class="parse-trace">
+      <div class="trace-controls">
+        <button class="btn btn--secondary btn--sm" data-prev>上一步</button>
+        <button class="btn btn--primary btn--sm" data-play>自动播放</button>
+        <button class="btn btn--secondary btn--sm" data-next>下一步</button>
+        <output></output>
+      </div>
+      <div class="trace-tokens" aria-label="输入序列"></div>
+      <p aria-live="polite"></p><div class="trace-tree"></div>
+    </section>`;
+    const panel = canvas.firstElementChild;
+    const prev = panel.querySelector('[data-prev]');
+    const next = panel.querySelector('[data-next]');
+    const play = panel.querySelector('[data-play]');
+    let index = 0;
+    let playing = false;
+    function pause() {
+      clearInterval(traceTimer);
+      playing = false;
+    }
+    function draw() {
+      const frame = frames[index];
+      const last = index === frames.length - 1;
+      if (last) pause();
+      prev.disabled = index === 0;
+      next.disabled = last;
+      play.textContent = playing ? '暂停' : last ? '重新播放' : '自动播放';
+      panel.querySelector('output').textContent = `${index + 1} / ${frames.length}`;
+      panel.querySelector('.trace-tokens').innerHTML = [...tokens.map(t => t.val), 'EOF'].map((value, i) =>
+        `<span class="${i === frame.pos ? 'cursor' : i < frame.pos ? 'consumed' : ''}">${MD.escapeHtml(value)}</span>`).join('');
+      const lookahead = tokens[frame.pos]?.val || 'EOF';
+      panel.querySelector('p').textContent = `${frame.error ? '分析停止' : '向前看'}（${lookahead}） · ${frame.message}`;
+      panel.querySelector('.trace-tree').innerHTML = frame.tree ? renderAstSvg(frame.tree) : '';
+    }
+    prev.onclick = () => { pause(); index--; draw(); };
+    next.onclick = () => { pause(); index++; draw(); };
+    play.onclick = () => {
+      if (playing) pause();
+      else {
+        if (index === frames.length - 1) index = 0;
+        playing = true;
+        traceTimer = setInterval(() => { index++; draw(); }, 1400);
+      }
+      draw();
+    };
+    draw();
+  }
+
   function renderHome() {
     subNav.classList.add('is-hidden');
     subNavInner.innerHTML = '';
@@ -491,6 +565,7 @@
           <div class="playground-tabs">
             <div class="segmented" role="tablist">
               <button class="segmented__item ${ui.homeStage === 'tokens' ? 'is-active' : ''}" data-hstage="tokens" type="button">词法流</button>
+              <button class="segmented__item ${ui.homeStage === 'trace' ? 'is-active' : ''}" data-hstage="trace" type="button">语法推演</button>
               <button class="segmented__item ${ui.homeStage === 'ast' ? 'is-active' : ''}" data-hstage="ast" type="button">抽象语法树</button>
               <button class="segmented__item ${ui.homeStage === 'ir' ? 'is-active' : ''}" data-hstage="ir" type="button">三地址码</button>
               <button class="segmented__item ${ui.homeStage === 'asm' ? 'is-active' : ''}" data-hstage="asm" type="button">目标指令</button>
@@ -514,6 +589,12 @@
       if (!canvas) return;
       const tokens = lexExpression(ui.homeExpr);
 
+      clearInterval(traceTimer);
+      if (ui.homeStage === 'trace') {
+        meta.textContent = '递归下降分析';
+        showParseTrace(canvas, tokens);
+        return;
+      }
       if (ui.homeStage === 'tokens') {
         meta.textContent = `${tokens.length} 个词法单元`;
         canvas.innerHTML = tokens.length
@@ -682,6 +763,7 @@
                 <div>
                   <h1 class="chapter-header__title">${MD.escapeHtml(ch.title)}</h1>
                   <p class="chapter-header__summary">${MD.escapeHtml(ch.summary || '')}</p>
+                  ${ch.title.includes('语法分析') ? '<button class="btn btn--secondary btn--sm" id="openParseTrace">推演表达式语法分析</button>' : ''}
                 </div>
                 <div class="ch-ring-box">
                   <div class="mini-ring" title="本章掌握度">
@@ -723,6 +805,12 @@
     const resumeBtn = document.getElementById('sidebarResumeBtn');
     if (resumeBtn) resumeBtn.onclick = () => resumeLastPractice(resumeBtn);
 
+    const traceLink = document.getElementById('openParseTrace');
+    if (traceLink) traceLink.onclick = () => {
+      ui.homeStage = 'trace';
+      setView('home');
+      document.getElementById('homeExprInput').focus();
+    };
     const drillChapterBtn = document.getElementById('drillChapterBtn');
     drillChapterBtn.onclick = () => {
       startPracticeSession(ch.title + ' 巩固练习', 'chapter', chQs.map((q) => q.id), false, drillChapterBtn);
