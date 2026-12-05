@@ -2011,15 +2011,114 @@
     sheetDrawer.hidden = false;
   }
 
+  const imageStage = document.getElementById('lightboxStage');
+  const zoomOutput = document.getElementById('lightboxZoom');
+  let imageScale = 1;
+  let imageX = 0;
+  let imageY = 0;
+  let imageDrag = null;
+  let imageTrigger;
+  let bodyOverflow = '';
+
+  function drawImageZoom() {
+    const maxX = Math.max(0, (lightboxImg.clientWidth * imageScale - imageStage.clientWidth) / 2);
+    const maxY = Math.max(0, (lightboxImg.clientHeight * imageScale - imageStage.clientHeight) / 2);
+    imageX = Math.max(-maxX, Math.min(maxX, imageX));
+    imageY = Math.max(-maxY, Math.min(maxY, imageY));
+    lightboxImg.style.transform = `translate(${imageX}px, ${imageY}px) scale(${imageScale})`;
+    lightboxImg.style.cursor = imageScale > 1 ? (imageDrag ? 'grabbing' : 'grab') : 'zoom-in';
+    zoomOutput.textContent = Math.round(imageScale * 100) + '%';
+    document.getElementById('zoomOutBtn').disabled = imageScale === 1;
+    document.getElementById('zoomInBtn').disabled = imageScale === 8;
+  }
+
+  function resetImageZoom() {
+    imageScale = 1;
+    imageX = imageY = 0;
+    imageDrag = null;
+    drawImageZoom();
+  }
+
+  function zoomImage(factor, clientX, clientY) {
+    const rect = lightboxImg.getBoundingClientRect();
+    const newScale = Math.max(1, Math.min(8, imageScale * factor));
+    const ratio = newScale / imageScale;
+    const x = clientX == null ? 0 : clientX - (rect.left + rect.width / 2 - imageX);
+    const y = clientY == null ? 0 : clientY - (rect.top + rect.height / 2 - imageY);
+    imageX = x - (x - imageX) * ratio;
+    imageY = y - (y - imageY) * ratio;
+    imageScale = newScale;
+    drawImageZoom();
+  }
+
+  function openImage(src, caption, trigger) {
+    imageTrigger = trigger;
+    bodyOverflow = document.body.style.overflow;
+    lightboxImg.src = src;
+    lightboxImg.alt = caption || '图片预览';
+    lightboxCaption.textContent = caption;
+    lightboxModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    resetImageZoom();
+    document.getElementById('closeLightboxBtn').focus();
+  }
+
+  function closeImage() {
+    lightboxModal.hidden = true;
+    document.body.style.overflow = bodyOverflow;
+    imageDrag = null;
+    imageTrigger?.focus({ preventScroll: true });
+  }
+
   function bindLightboxes(container) {
     container.querySelectorAll('[data-lightbox]').forEach((el) => {
-      el.onclick = () => {
-        lightboxImg.src = el.dataset.lightbox;
-        lightboxCaption.textContent = el.dataset.caption || '';
-        lightboxModal.hidden = false;
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.setAttribute('aria-label', '放大查看 ' + (el.dataset.caption || '图片'));
+      el.onclick = () => openImage(el.dataset.lightbox, el.dataset.caption || '', el);
+      el.onkeydown = (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          el.click();
+        }
       };
     });
   }
+
+  // Course slides and images rendered in Markdown use the same viewer.
+  document.addEventListener('click', (event) => {
+    const img = event.target.closest('#appRoot img, #kpDrawerBody img');
+    if (img && !img.closest('[data-lightbox]')) openImage(img.currentSrc || img.src, img.alt || '课件图片', img);
+  });
+  lightboxImg.onload = resetImageZoom;
+  lightboxImg.draggable = false;
+  imageStage.addEventListener('wheel', (event) => {
+    event.preventDefault();
+    const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? imageStage.clientHeight : 1);
+    zoomImage(Math.exp(-Math.max(-200, Math.min(200, delta)) * .002), event.clientX, event.clientY);
+  }, { passive: false });
+  lightboxImg.onpointerdown = (event) => {
+    if (imageScale === 1 || event.button !== 0) return;
+    event.preventDefault();
+    imageDrag = { id: event.pointerId, x: event.clientX - imageX, y: event.clientY - imageY };
+    lightboxImg.setPointerCapture(event.pointerId);
+    drawImageZoom();
+  };
+  lightboxImg.onpointermove = (event) => {
+    if (!imageDrag || event.pointerId !== imageDrag.id) return;
+    imageX = event.clientX - imageDrag.x;
+    imageY = event.clientY - imageDrag.y;
+    drawImageZoom();
+  };
+  lightboxImg.onlostpointercapture = () => { imageDrag = null; drawImageZoom(); };
+  lightboxImg.onpointerup = (event) => {
+    if (lightboxImg.hasPointerCapture(event.pointerId)) lightboxImg.releasePointerCapture(event.pointerId);
+  };
+  lightboxImg.ondblclick = resetImageZoom;
+  document.getElementById('zoomInBtn').onclick = () => zoomImage(1.25);
+  document.getElementById('zoomOutBtn').onclick = () => zoomImage(.8);
+  document.getElementById('resetZoomBtn').onclick = resetImageZoom;
+  window.addEventListener('resize', () => { if (!lightboxModal.hidden) drawImageZoom(); });
 
   function openSearch() {
     searchModal.hidden = false;
@@ -2103,8 +2202,8 @@
   kpDrawer.onclick = (e) => { if (e.target === kpDrawer) kpDrawer.hidden = true; };
   document.getElementById('closeSheetDrawerBtn').onclick = () => { sheetDrawer.hidden = true; };
   sheetDrawer.onclick = (e) => { if (e.target === sheetDrawer) sheetDrawer.hidden = true; };
-  document.getElementById('closeLightboxBtn').onclick = () => { lightboxModal.hidden = true; };
-  lightboxModal.onclick = (e) => { if (e.target === lightboxModal) lightboxModal.hidden = true; };
+  document.getElementById('closeLightboxBtn').onclick = closeImage;
+  lightboxModal.onclick = (e) => { if (e.target === lightboxModal || e.target === imageStage) closeImage(); };
 
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -2113,7 +2212,7 @@
       return;
     }
     if (e.key === 'Escape') {
-      if (!lightboxModal.hidden) { lightboxModal.hidden = true; return; }
+      if (!lightboxModal.hidden) { closeImage(); return; }
       if (!searchModal.hidden) { searchModal.hidden = true; return; }
       if (!kpDrawer.hidden) { kpDrawer.hidden = true; return; }
       if (!sheetDrawer.hidden) { sheetDrawer.hidden = true; return; }
