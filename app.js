@@ -13,7 +13,7 @@
 
   if (!DATA || !DATA.knowledge || !DATA.questions || !DATA.exams) {
     document.getElementById('appRoot').innerHTML =
-      '<div class="page-wrap"><div class="empty-state"><h3>数据未加载</h3><p>请确认 web/data/bundle.js 存在且完整</p></div></div>';
+      '<div class="page-wrap"><div class="empty-state"><h3>数据未加载</h3><p>请确认 data/bundle.js 存在且完整</p></div></div>';
     return;
   }
 
@@ -78,6 +78,7 @@
       notes: {},
       lastPractice: null,
       lastAiPractice: null,
+      quizSessions: {},
       examRecords: {},
       lastChapterId: CHAPTERS[0] ? CHAPTERS[0].id : 'ch01',
       theme: 'light'
@@ -94,6 +95,7 @@
         notes: p.notes || {},
         lastPractice: restorePractice(p.lastPractice, false),
         lastAiPractice: restorePractice(p.lastAiPractice || p.lastPractice, true),
+        quizSessions: p.quizSessions && typeof p.quizSessions === 'object' ? p.quizSessions : {},
         examRecords: p.examRecords || {},
         lastChapterId: CHAPTER_MAP.has(p.lastChapterId) ? p.lastChapterId : fallback.lastChapterId,
         theme: p.theme === 'dark' ? 'dark' : 'light'
@@ -245,11 +247,18 @@
     store[ui.practice.mode === 'ai-bank' ? 'lastAiPractice' : 'lastPractice'] = {
       title: ui.practice.title,
       mode: ui.practice.mode,
+      quizKey: ui.practice.quizKey || '',
       queue: ui.practice.queue,
       index: ui.practice.index,
       answers: ui.practice.answers,
       studyMode: ui.practice.studyMode
     };
+    if (ui.practice.mode === 'quiz' && ui.practice.quizKey) {
+      store.quizSessions[ui.practice.quizKey] = {
+        index: ui.practice.index,
+        answers: ui.practice.answers
+      };
+    }
     saveState();
   }
 
@@ -1003,7 +1012,7 @@
     container.querySelectorAll('[data-start-quiz]').forEach((btn) => {
       btn.onclick = () => {
         const kp = KP_MAP.get(btn.dataset.startQuiz);
-        startPracticeSession(kp.title, 'quiz', KP_QUESTION_IDS.get(kp.id), false, btn);
+        startPracticeSession(kp.title, 'quiz', KP_QUESTION_IDS.get(kp.id), false, btn, kp.id);
       };
     });
     container.querySelectorAll('[data-toggle-note]').forEach((btn) => {
@@ -1055,11 +1064,22 @@
     appRoot.querySelector(position.selector)?.focus({ preventScroll: true });
   }
 
-  function startPracticeSession(title, mode, questionIds, studyMode, trigger) {
+  function startPracticeSession(title, mode, questionIds, studyMode, trigger, quizKey) {
     const validIds = questionIds.filter((id) => QUESTION_MAP.has(id) && isAiId(id) === (mode === 'ai-bank'));
     if (!validIds.length) { showToast('当前条件下暂无题目'); return; }
+    let initialAnswers = {};
+    let initialIndex = 0;
+    if (mode === 'quiz' && quizKey) {
+      const saved = store.quizSessions[quizKey]
+        || (store.lastPractice && store.lastPractice.mode === 'quiz' && store.lastPractice.title === title ? store.lastPractice : null);
+      if (saved && saved.answers && typeof saved.answers === 'object') {
+        initialAnswers = { ...saved.answers };
+        const allDone = validIds.every((id) => initialAnswers[id] && initialAnswers[id].submitted);
+        initialIndex = allDone ? 0 : Math.min(saved.index || 0, validIds.length - 1);
+      }
+    }
     ui.practice = {
-      title, mode, queue: validIds, index: 0, answers: {}, studyMode: !!studyMode,
+      title, mode, quizKey: quizKey || '', queue: validIds, index: initialIndex, answers: initialAnswers, studyMode: !!studyMode,
       learningPosition: captureLearningPosition(trigger)
     };
     persistPracticeSession();
@@ -1073,6 +1093,7 @@
     ui.practice = {
       title: lp.title || '继续练习',
       mode: lp.mode || 'resume',
+      quizKey: lp.quizKey || '',
       queue: validQueue,
       index: Math.min(lp.index || 0, validQueue.length - 1),
       answers: lp.answers || {},
@@ -1325,7 +1346,7 @@
         <span class="meta-label mono">${p.index + 1} / ${p.queue.length}</span>
       </div>
       <div class="sub-bar__controls">
-        ${isQuiz ? `<button class="btn btn--primary btn--sm" id="openFullPracticeBtn" type="button">进入全屏专练</button>` : `
+        ${isQuiz ? `${Object.keys(p.answers || {}).length ? '<button class="btn btn--secondary btn--sm" id="resetQuizBtn" type="button">重做本组</button>' : ''}<button class="btn btn--primary btn--sm" id="openFullPracticeBtn" type="button">进入全屏专练</button>` : `
         <div class="segmented">
           <button class="segmented__item ${!p.studyMode ? 'is-active' : ''}" id="modePracticeSeg" type="button">作答</button>
           <button class="segmented__item ${p.studyMode ? 'is-active' : ''}" id="modeStudySeg" type="button">解析</button>
@@ -1336,6 +1357,14 @@
 
     document.getElementById('exitPracticeBtn').onclick = exitPractice;
     if (isQuiz) {
+      const resetQuizBtn = document.getElementById('resetQuizBtn');
+      if (resetQuizBtn) resetQuizBtn.onclick = () => {
+        if (!confirm('确定清空本组随堂测的作答记录并重新作答吗？')) return;
+        p.answers = {};
+        p.index = 0;
+        persistPracticeSession();
+        renderPracticeRunner();
+      };
       document.getElementById('openFullPracticeBtn').onclick = () => {
         p.mode = 'kp';
         p.title += ' 全屏专练';
@@ -1404,8 +1433,13 @@
     if (showAnalysis) {
       let verdictHtml = '';
       if (!p.studyMode && ans.submitted) {
+        const userChoice = isObjective(q.type)
+          ? (q.type === '多选题'
+            ? (Array.isArray(ans.selected) ? ans.selected.slice().sort().join('') : String(ans.selected || ''))
+            : String(ans.selected || ''))
+          : '';
         if (ans.isCorrect === true) verdictHtml = `<div class="verdict-row verdict-row--correct"><span>回答正确</span><span>标准答案：${MD.renderInline(q.answer)}</span></div>`;
-        else if (ans.isCorrect === false) verdictHtml = `<div class="verdict-row verdict-row--wrong"><span>回答有误，已加入错题本</span><span>标准答案：${MD.renderInline(q.answer)}</span></div>`;
+        else if (ans.isCorrect === false) verdictHtml = `<div class="verdict-row verdict-row--wrong"><span>回答有误，已加入错题本</span><span>${userChoice ? `你的选择：${MD.escapeHtml(userChoice)} · ` : ''}标准答案：${MD.renderInline(q.answer)}</span></div>`;
         else {
           verdictHtml = `
             <div class="verdict-row verdict-row--neutral">
@@ -1896,7 +1930,8 @@
             Object.assign(store, {
               history: parsed.history || {}, wrongIds: parsed.wrongIds || [], favorites: parsed.favorites || [],
               masteredKps: parsed.masteredKps || [], notes: parsed.notes || {}, lastPractice: restorePractice(parsed.lastPractice, false),
-              lastAiPractice: restorePractice(parsed.lastAiPractice || parsed.lastPractice, true), examRecords: parsed.examRecords || {}
+              lastAiPractice: restorePractice(parsed.lastAiPractice || parsed.lastPractice, true),
+              quizSessions: parsed.quizSessions && typeof parsed.quizSessions === 'object' ? parsed.quizSessions : {}, examRecords: parsed.examRecords || {}
             });
             saveState(); showToast('已导入进度'); renderNotebook();
           } catch (_) { showToast('文件格式无效'); }
@@ -1905,7 +1940,7 @@
       };
       document.getElementById('resetDataBtn').onclick = () => {
         if (confirm('确定清空所有学习记录与个人速记吗？')) {
-          store.history = {}; store.wrongIds = []; store.favorites = []; store.masteredKps = []; store.notes = {}; store.lastPractice = null; store.lastAiPractice = null; store.examRecords = {};
+          store.history = {}; store.wrongIds = []; store.favorites = []; store.masteredKps = []; store.notes = {}; store.lastPractice = null; store.lastAiPractice = null; store.quizSessions = {}; store.examRecords = {};
           saveState(); showToast('已清空记录'); renderNotebook();
         }
       };
@@ -2220,6 +2255,7 @@
     const tag = document.activeElement && document.activeElement.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     if (!searchModal.hidden || !kpDrawer.hidden || !sheetDrawer.hidden || !lightboxModal.hidden) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
 
     if (['practice', 'quiz', 'ai-bank'].includes(ui.view) && ui.practice) {
       const k = e.key.toLowerCase();

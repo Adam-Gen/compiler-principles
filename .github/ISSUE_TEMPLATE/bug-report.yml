@@ -1,0 +1,29 @@
+name: 问题反馈 / Bug Report
+description: 反馈页面渲染、交互、离线打开或脚本运行问题
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 现象描述 / What happened?
+      description: 请简述实际表现与预期表现
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 打开页面（在线 GitHub Pages 或离线 index.html）
+        2. 切换到对应标签页或题目
+        3. 执行操作后出现异常
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境 / Environment
+      placeholder: 例如 Windows 11 / Edge 131 / 离线打开或在线访问
+    validations:
+      required: false

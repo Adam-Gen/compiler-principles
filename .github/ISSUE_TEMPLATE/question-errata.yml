@@ -1,0 +1,40 @@
+name: 题目或考点勘误 / Question Errata
+description: 反馈题干、选项、答案、解析、公式或知识点中的错误
+title: "[勘误] "
+labels: ["errata"]
+body:
+  - type: input
+    id: item_id
+    attributes:
+      label: 题目或考点编号 / Item ID
+      description: 可在页面来源信息或 data/questions.json、data/knowledge.json 中查看
+      placeholder: 例如 q-ch02-004 或 ch05-kp03
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: 问题类型 / Category
+      options:
+        - 答案有误 / Wrong answer
+        - 解析推导错误 / Incorrect analysis
+        - 题干或选项缺漏 / Missing or wrong stem/option
+        - 公式或图片显示异常 / Math or image error
+        - 知识点内容勘误 / Knowledge point errata
+        - 考点关联不准确 / Wrong keyPoint link
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: 问题描述与修正建议 / Details & Suggested Fix
+      description: 请说明当前内容与建议修改后的正确内容
+    validations:
+      required: true
+  - type: input
+    id: source_ref
+    attributes:
+      label: 参考依据 / Reference
+      placeholder: 例如教材页码、课件章节或真题参考答案
+    validations:
+      required: false

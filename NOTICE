@@ -1,0 +1,25 @@
+THIRD-PARTY NOTICES AND CONTENT LICENSE BOUNDARY
+
+1. Original Source Code (MIT License)
+The web application code (`index.html`, `styles.css`, `app.js`, `markdown.js`,
+`assets/favicon.svg`, `assets/lesson/lesson.js`, `assets/lesson/question-trace.js`)
+and maintenance scripts (`scripts/*.py`) are licensed under the MIT License.
+See `LICENSE` for the full text.
+
+2. Course Materials, Diagrams, and Exam Questions (Educational Study Use Only)
+The following assets and structured content excerpts are compiled from university
+Compiler Principles course slides, homework exercises, and past exam papers for
+personal study and review purposes:
+- `assets/images/*.png` (168 extracted diagrams and scanned figures)
+- `assets/lesson/slide-16.png` through `assets/lesson/slide-25.png` (10 worked-example slides)
+- Course-sourced question stems, figures, and exam paper selections inside `data/`
+
+These course materials are NOT covered by the MIT License. Copyright remains with
+their respective original authors, instructors, and publishers. Do not use them
+for commercial redistribution. If you are a rights holder and request removal or
+attribution changes, please open an issue in this repository.
+
+3. Third-Party Bundled Software
+- KaTeX v0.16.11 (`assets/katex/`)
+  Copyright (c) 2013-2020 Khan Academy and other contributors.
+  Licensed under the MIT License. Full license text is included in `assets/katex/LICENSE`.
