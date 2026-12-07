@@ -35,6 +35,33 @@
   const isAiId = (id) => typeof id === 'string' && id.startsWith('q-ai-');
   const QUESTIONS = allQuestions.filter((q) => !isAiId(q.id));
   const AI_QUESTIONS = allQuestions.filter((q) => isAiId(q.id));
+  function indexSources(questions) {
+    const sources = new Map();
+    for (const q of questions) {
+      const citation = q.source?.trim() || '未注明出处';
+      let names = [citation];
+      if (citation.startsWith('课件改编')) {
+        const titles = Array.from(citation.matchAll(/《([^》]+)》/g), match => match[1]);
+        if (titles.length) names = titles;
+      } else if (citation.startsWith('自编补充练习 ·')) {
+        names = ['自编补充练习'];
+      }
+      for (const name of new Set(names)) {
+        if (!sources.has(name)) sources.set(name, new Set());
+        sources.get(name).add(q.id);
+      }
+    }
+    return sources;
+  }
+
+  const practiceSources = indexSources(QUESTIONS);
+  const aiSources = indexSources(AI_QUESTIONS);
+
+  function sourceOptions(sources, selected) {
+    return Array.from(sources, ([name, ids]) =>
+      `<option value="${MD.escapeHtml(name)}"${name === selected ? ' selected' : ''}>${MD.escapeHtml(name)}（${ids.size} 题）</option>`
+    ).join('');
+  }
   const EXAMS = DATA.exams.exams || [];
   const QUESTION_TYPES = ['单选题', '多选题', '判断题', '填空题', '简答题', '计算与构造题'];
 
@@ -132,7 +159,8 @@
     openNotes: {},        // { [kpId]: boolean }
 
     practice: null,
-    aiBank: { chapter: 'foundations', type: 'all', status: 'all', count: 15 },
+    aiBank: { chapter: 'foundations', source: '', type: 'all', status: 'all', count: 15 },
+    practiceSource: '',
     customBuilder: {
       chapters: CHAPTERS.map((c) => c.id),
       types: [...QUESTION_TYPES],
@@ -1131,6 +1159,7 @@
           <form id="aiBankForm">
             <div class="ai-bank__filters">
               <label>章节<select name="chapter">${options(chapters, filters.chapter)}</select></label>
+              <label>出处<select name="source"><option value="">全部出处</option>${sourceOptions(aiSources, filters.source)}</select></label>
               <label>题型<select name="type">${options([['all', '全部题型'], ...types.map((type) => [type, type])], filters.type)}</select></label>
               <label>范围<select name="status">${options([['all', '全部题目'], ['unanswered', '未练题目'], ['wrong', '错题重练'], ['favorites', '我的收藏']], filters.status)}</select></label>
               <label>每组题数<select name="count">${options([['15', '15 题'], ['25', '25 题'], ['all', '全部']], filters.count)}</select></label>
@@ -1149,10 +1178,11 @@
     let matches = [];
     const updateMatches = () => {
       const values = new FormData(form);
-      for (const key of ['chapter', 'type', 'status', 'count']) filters[key] = values.get(key);
+      for (const key of ['chapter', 'source', 'type', 'status', 'count']) filters[key] = values.get(key);
       const chapterIds = filters.chapter === 'foundations' ? ['ch01', 'ch02'] : [filters.chapter];
       matches = AI_QUESTIONS.filter((q) =>
         (filters.chapter === 'all' || chapterIds.includes(q.chapterId)) &&
+        (!filters.source || aiSources.get(filters.source)?.has(q.id)) &&
         (filters.type === 'all' || filters.type === q.type) &&
         (filters.status !== 'unanswered' || !store.history[q.id]) &&
         (filters.status !== 'wrong' || store.wrongIds.includes(q.id)) &&
@@ -1167,7 +1197,7 @@
       if (!matches.length) return;
       const count = filters.count === 'all' ? matches.length : Number(filters.count);
       const batch = shuffleArray(matches).slice(0, count);
-      startPracticeSession('AI 题库', 'ai-bank', batch.map((q) => q.id));
+      startPracticeSession(filters.source || 'AI 题库', 'ai-bank', batch.map((q) => q.id));
     };
     const resume = document.getElementById('resumeAiBankBtn');
     if (resume) resume.onclick = () => resumeLastPractice(null, store.lastAiPractice);
@@ -1200,6 +1230,17 @@
 
     appRoot.innerHTML = `
       <div class="page-wrap view-enter">
+        <form class="card source-practice" id="sourcePracticeForm" aria-labelledby="sourceHeading">
+          <div>
+            <h2 class="mode-card__title" id="sourceHeading">按出处做题</h2>
+            <p class="mode-card__desc">选一份试卷、作业或课件，集中练习其中的题目。</p>
+          </div>
+          <select id="practiceSource" aria-label="选择题目出处" required>
+            <option value="">选择题目出处</option>
+            ${sourceOptions(practiceSources, ui.practiceSource)}
+          </select>
+          <button class="btn btn--primary" id="startSourceBtn" type="submit" ${ui.practiceSource ? '' : 'disabled'}>开始练习</button>
+        </form>
         <div class="mode-grid">
           <button class="mode-card" id="modeSeqBtn" type="button">
             <h3 class="mode-card__title">按章节顺序</h3>
@@ -1289,6 +1330,16 @@
       </div>
     `;
 
+    const sourceSelect = document.getElementById('practiceSource');
+    sourceSelect.onchange = () => {
+      ui.practiceSource = sourceSelect.value;
+      document.getElementById('startSourceBtn').disabled = !practiceSources.has(sourceSelect.value);
+    };
+    document.getElementById('sourcePracticeForm').onsubmit = (event) => {
+      event.preventDefault();
+      const ids = practiceSources.get(sourceSelect.value);
+      if (ids) startPracticeSession(sourceSelect.value, 'source', [...ids]);
+    };
     document.getElementById('modeSeqBtn').onclick = () => {
       const ordered = CHAPTERS.flatMap((ch) => QUESTIONS.filter((q) => q.chapterId === ch.id));
       startPracticeSession('按章节顺序练习', 'sequential', ordered.map((q) => q.id));

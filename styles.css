@@ -711,6 +711,20 @@ button { cursor: pointer; }
 .mode-card__count { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--primary); margin-top: auto; padding-top: 8px; }
 
 .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.source-practice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.source-practice > div { flex: 1 1 280px; }
+.source-practice p { margin-top: 6px; }
+.source-practice select { flex: 1 1 300px; max-width: 100%; }
+@media (max-width: 600px) {
+  .source-practice { flex-direction: column; align-items: stretch; }
+  .source-practice > div, .source-practice select { flex: auto; }
+}
 .ai-bank { display: grid; gap: 22px; }
 .ai-bank h1 { margin: 0; font-size: 26px; }
 .ai-bank p { margin: 6px 0 0; color: var(--text-secondary); }
@@ -718,7 +732,7 @@ button { cursor: pointer; }
 .ai-bank__filters label, .fill-answer label { display: grid; gap: 6px; min-width: 0; font-size: 14px; }
 .ai-bank__filters label { flex: 1 1 160px; }
 .fill-answer label { flex: 0 1 220px; }
-.ai-bank__filters select, .fill-answer input {
+.ai-bank__filters select, .source-practice select, .fill-answer input {
   width: 100%;
   min-width: 0;
   min-height: 44px;
