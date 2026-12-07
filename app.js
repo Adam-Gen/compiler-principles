@@ -161,7 +161,7 @@
     practice: null,
     aiBank: { chapter: 'foundations', source: '', type: 'all', status: 'all', count: 15 },
     practiceSource: '',
-    sourceOnlyUnanswered: false,
+    sourceScope: 'all',
     customBuilder: {
       chapters: CHAPTERS.map((c) => c.id),
       types: [...QUESTION_TYPES],
@@ -1239,8 +1239,12 @@
           <select id="practiceSource" aria-label="选择题目出处" required>
             <option value="">选择题目出处</option>
           </select>
-          <label class="source-practice__filter">
-            <input type="checkbox" id="sourceOnlyUnanswered" ${ui.sourceOnlyUnanswered ? 'checked' : ''}> 只练未做题
+          <label class="source-practice__filter">练习范围
+            <select id="sourceScope">
+              <option value="all">全部题目</option>
+              <option value="unanswered">只练未做题</option>
+              <option value="wrong">只练错题</option>
+            </select>
           </label>
           <button class="btn btn--primary" id="startSourceBtn" type="submit" disabled>开始练习</button>
         </form>
@@ -1334,7 +1338,8 @@
     `;
 
     const sourceSelect = document.getElementById('practiceSource');
-    const sourceFilter = document.getElementById('sourceOnlyUnanswered');
+    const sourceFilter = document.getElementById('sourceScope');
+    sourceFilter.value = ui.sourceScope;
     let availableSources;
     function updateSourceStatus() {
       ui.practiceSource = sourceSelect.value;
@@ -1342,16 +1347,27 @@
       document.getElementById('startSourceBtn').disabled = count === 0;
       let status = '选一份试卷、作业或课件，集中练习其中的题目。';
       if (ui.practiceSource) {
-        status = ui.sourceOnlyUnanswered ? `该出处还有 ${count} 道未做题。` : `该出处共 ${count} 道题。`;
-        if (!count) status = '该出处的题目已全部做过，可取消筛选重新练习。';
+        if (ui.sourceScope === 'wrong') {
+          status = count ? `该出处有 ${count} 道题在错题本中。` : '错题本中暂无该出处的题目。';
+        } else if (ui.sourceScope === 'unanswered') {
+          status = count ? `该出处还有 ${count} 道未做题。` : '该出处的题目已全部做过。';
+        } else {
+          status = `该出处共 ${count} 道题。`;
+        }
       }
       document.getElementById('sourcePracticeStatus').textContent = status;
     }
     function updateSourceOptions() {
-      ui.sourceOnlyUnanswered = sourceFilter.checked;
-      availableSources = ui.sourceOnlyUnanswered
-        ? new Map(Array.from(practiceSources, ([name, ids]) => [name, new Set([...ids].filter(id => !store.history[id]))]))
-        : practiceSources;
+      ui.sourceScope = sourceFilter.value;
+      availableSources = practiceSources;
+      if (ui.sourceScope !== 'all') {
+        const wrongIds = new Set(store.wrongIds);
+        const matches = ui.sourceScope === 'wrong' ? id => wrongIds.has(id) : id => !store.history[id];
+        availableSources = new Map();
+        for (const [name, ids] of practiceSources) {
+          availableSources.set(name, new Set([...ids].filter(matches)));
+        }
+      }
       sourceSelect.innerHTML = '<option value="">选择题目出处</option>' + sourceOptions(availableSources, ui.practiceSource);
       updateSourceStatus();
     }
