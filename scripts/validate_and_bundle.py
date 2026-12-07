@@ -34,7 +34,7 @@ CHAPTERS = {
     "ch09": ("第9章 目标代码生成", "编译后端"),
 }
 QUESTION_TYPES = ("单选题", "多选题", "判断题", "填空题", "简答题", "计算与构造题")
-EXAM_IDS = {f"exam-{letter}" for letter in "ABCD"}
+EXAM_IDS: set[str] = set()
 LESSON_SLIDES = tuple(f"slide-{n}.png" for n in (16, 17, 18, 20, 21, 22, 23, 24, 25))
 JS_FILES = (
     "app.js",
@@ -246,7 +246,7 @@ def validate_questions(
 
 def validate_exams(document: dict[str, object], questions: dict[str, dict[str, object]]):
     exams = index_records(document, "exams")
-    require(exams.keys() == EXAM_IDS, "exams", "expected exam-A to exam-D")
+    require(exams.keys() == EXAM_IDS, "exams", "expected empty exams list")
     for exam_id, exam in exams.items():
         check_fields(exam, exam_id, strings=("title", "description", "source"), lists=("questionIds",))
         for field in ("durationMinutes", "totalScore"):
@@ -416,7 +416,7 @@ def main() -> None:
     mode = "CHECK" if args.check else "BUILD"
     print(
         f"PASS [{mode}]: {len(chapters)} chapters, {len(points)} key points ({len(covered)} linked), "
-        f"{len(questions)} questions ({len(questions) - ai_count} course/exam + {ai_count} AI), "
+        f"{len(questions)} questions ({len(questions) - ai_count} regular + {ai_count} AI), "
         f"{len(exams)} exams, {len(referenced_images)} diagrams, {len(LESSON_SLIDES)} lesson slides."
     )
 

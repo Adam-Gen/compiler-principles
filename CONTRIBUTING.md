@@ -14,7 +14,7 @@
 1. 编辑对应的 JSON 源文件：
    - 知识点：`data/knowledge.json`
    - 题库：`data/questions.json`
-   - 套卷索引：`data/exams.json`
+   - 套卷占位：`data/exams.json`（已移除 4 套模拟卷，保持 `exams: []`）
 2. 重新校验并生成 `data/bundle.js`：
    ```bash
    python scripts/validate_and_bundle.py

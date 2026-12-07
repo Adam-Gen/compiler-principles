@@ -62,7 +62,6 @@
       `<option value="${MD.escapeHtml(name)}"${name === selected ? ' selected' : ''}>${MD.escapeHtml(name)}（${ids.size} 题）</option>`
     ).join('');
   }
-  const EXAMS = DATA.exams.exams || [];
   const QUESTION_TYPES = ['单选题', '多选题', '判断题', '填空题', '简答题', '计算与构造题'];
 
   const CHAPTER_MAP = new Map(CHAPTERS.map((c) => [c.id, c]));
@@ -154,36 +153,6 @@
     };
   }
 
-  function normalizeActiveExam(raw) {
-    if (!isPlainObject(raw) || typeof raw.examId !== 'string') return null;
-    const ex = EXAMS.find((e) => e.id === raw.examId);
-    if (!ex || !Array.isArray(raw.queue)) return null;
-    const queue = raw.queue.filter((id) => QUESTION_MAP.has(id));
-    if (!queue.length) return null;
-    const deadline = Number(raw.deadline);
-    if (!Number.isFinite(deadline)) return null;
-    const rawAnswers = isPlainObject(raw.answers) ? raw.answers : {};
-    const answers = Object.fromEntries(
-      Object.entries(rawAnswers).filter(([id, val]) =>
-        queue.includes(id) && (typeof val === 'string' || (Array.isArray(val) && val.every((x) => typeof x === 'string')))
-      )
-    );
-    const rawGrades = isPlainObject(raw.selfGrades) ? raw.selfGrades : {};
-    const selfGrades = Object.fromEntries(
-      Object.entries(rawGrades).filter(([id, val]) => queue.includes(id) && typeof val === 'boolean')
-    );
-    const index = Number.isInteger(raw.index) ? Math.max(0, Math.min(raw.index, queue.length - 1)) : 0;
-    return {
-      examId: ex.id,
-      queue,
-      index,
-      answers,
-      flagged: uniqueStrings(raw.flagged).filter((id) => queue.includes(id)),
-      deadline,
-      selfGrades
-    };
-  }
-
   function createEmptyState() {
     return {
       history: {},
@@ -193,9 +162,7 @@
       notes: {},
       lastPractice: null,
       lastAiPractice: null,
-      activeExam: null,
       quizSessions: {},
-      examRecords: {},
       lastChapterId: CHAPTERS[0] ? CHAPTERS[0].id : 'ch01',
       theme: 'light'
     };
@@ -213,17 +180,21 @@
         if (typeof v === 'string' && v.trim()) notes[k] = v;
       }
     }
+    const history = {};
+    if (isPlainObject(parsed.history)) {
+      for (const [k, v] of Object.entries(parsed.history)) {
+        if (QUESTION_MAP.has(k)) history[k] = v;
+      }
+    }
     return {
-      history: isPlainObject(parsed.history) ? parsed.history : {},
-      wrongIds: uniqueStrings(parsed.wrongIds),
-      favorites: uniqueStrings(parsed.favorites),
+      history,
+      wrongIds: uniqueStrings(parsed.wrongIds).filter((id) => QUESTION_MAP.has(id)),
+      favorites: uniqueStrings(parsed.favorites).filter((id) => QUESTION_MAP.has(id)),
       masteredKps: uniqueStrings(parsed.masteredKps),
       notes,
       lastPractice: restorePractice(parsed.lastPractice, false),
       lastAiPractice: restorePractice(parsed.lastAiPractice || parsed.lastPractice, true),
-      activeExam: normalizeActiveExam(parsed.activeExam),
       quizSessions: isPlainObject(parsed.quizSessions) ? parsed.quizSessions : {},
-      examRecords: isPlainObject(parsed.examRecords) ? parsed.examRecords : {},
       lastChapterId: CHAPTER_MAP.has(parsed.lastChapterId) ? parsed.lastChapterId : fallback.lastChapterId,
       theme: parsed.theme === 'dark' ? 'dark' : 'light'
     };
@@ -376,7 +347,6 @@
       onlyUnanswered: false
     },
 
-    exam: null,
     notebookTab: 'wrong',
     notebookSource: 'all',
     notebookChapter: 'all'
@@ -577,7 +547,6 @@
       if (ui.practice) renderPracticeRunner();
       else renderPracticeHub();
     }
-    else if (ui.view === 'exams') renderExams();
     else if (ui.view === 'notebook') renderNotebook();
   }
 
@@ -826,7 +795,6 @@
 
     const stats = getStats();
     const hasResume = store.lastPractice?.queue?.length > 0;
-    const hasActiveExam = ui.exam && !ui.exam.submitted;
     const chapterModules = [...new Set(CHAPTERS.map((chapter) => chapter.module))];
     const directory = chapterModules.map((module) => {
       const chapters = CHAPTERS.filter((chapter) => chapter.module === module);
@@ -848,21 +816,20 @@
         <section class="home-spread">
           <div class="home-hero">
             <h1 class="home-hero__title">编译原理</h1>
-            <p class="home-intro">覆盖 9 章考点、课后习题与 4 套期末真题，支持按考纲重点训练与完全离线复习。</p>
+            <p class="home-intro">覆盖 9 章考点、收集试题与习题课练习，支持按考纲重点训练与完全离线复习。</p>
             <div class="home-hero__actions">
               <button class="btn btn--primary btn--lg" id="homeEnterStudyBtn" type="button">${stats.masteredKps || (CHAPTERS[0] && store.lastChapterId !== CHAPTERS[0].id) ? '继续学习' : '开始学习'} ${ICON.arrowRight}</button>
               <button class="btn btn--secondary btn--lg" id="homeEnterFocusBtn" type="button">考前重点</button>
             </div>
-            ${(hasResume || hasActiveExam) ? `
+            ${hasResume ? `
               <div class="home-resume-row">
-                ${hasResume ? `<button class="text-link" id="homeResumeBtn" type="button">继续上次刷题 ${store.lastPractice.index + 1}/${store.lastPractice.queue.length} ${ICON.arrowRight}</button>` : ''}
-                ${hasActiveExam ? `<button class="text-link" id="homeResumeExamBtn" type="button">返回进行中的模拟考 ${ICON.arrowRight}</button>` : ''}
+                <button class="text-link" id="homeResumeBtn" type="button">继续上次刷题 ${store.lastPractice.index + 1}/${store.lastPractice.queue.length} ${ICON.arrowRight}</button>
               </div>
             ` : ''}
             <dl class="home-facts">
               <div><dt>已掌握考点</dt><dd>${stats.masteredKps}/${stats.totalKps}</dd></div>
               <div><dt>总题库</dt><dd>${allQuestions.length}</dd></div>
-              <div><dt>真题套卷</dt><dd>${EXAMS.length}</dd></div>
+              <div><dt>考前重点</dt><dd>${FOCUS_POOL.length}</dd></div>
             </dl>
           </div>
 
@@ -963,8 +930,6 @@
     document.getElementById('homeEnterFocusBtn').onclick = () => { ui.practice = null; setView('focus'); };
     const homeResumeBtn = document.getElementById('homeResumeBtn');
     if (homeResumeBtn) homeResumeBtn.onclick = () => resumeLastPractice();
-    const homeResumeExamBtn = document.getElementById('homeResumeExamBtn');
-    if (homeResumeExamBtn) homeResumeExamBtn.onclick = () => setView('exams');
 
     const input = document.getElementById('homeExprInput');
     input.oninput = () => {
@@ -1406,7 +1371,7 @@
       ? `按期末考纲整理 ${FOCUS_POOL.length} 题，已自动排除 ${FOCUS_EXCLUDED.size} 道不考题`
       : tab === 'ai'
         ? `根据课件改编的客观与填空题，已练 ${s.aiAnsweredQs} / ${AI_QUESTIONS.length}`
-        : `课程习题与历年真题，已练 ${s.answeredQs} / ${s.totalQs}`;
+        : `收集试题、习题课与课件练习，已练 ${s.answeredQs} / ${s.totalQs}`;
 
     appRoot.innerHTML = `
       <div class="page-wrap page-wrap--hub view-enter">
@@ -1632,7 +1597,6 @@
     const position = ui.practice && ui.practice.learningPosition;
     ui.practice = null;
     if (!position) {
-      if (mode === 'exam-focus' || mode === 'exam-practice') { setView('exams'); return; }
       if (mode === 'favorites' || mode === 'single') { setView('notebook'); return; }
       if (mode === 'focus') ui.practiceTab = 'focus';
       else if (mode === 'ai-bank') ui.practiceTab = 'ai';
@@ -1797,7 +1761,7 @@
           <span class="meta-label" id="sourcePracticeStatus" role="status"></span>
         </div>
         <select class="field-select" id="practiceSource" aria-label="选择题目出处" required>
-          <option value="">选择试卷、作业或课件</option>
+          <option value="">选择习题课、作业或课件</option>
         </select>
         <select class="field-select" id="sourceScope" aria-label="练习范围">
           <option value="all">全部题目</option>
@@ -1871,7 +1835,7 @@
       ui.practiceSource = sourceSelect.value;
       const count = availableSources.get(ui.practiceSource)?.size || 0;
       document.getElementById('startSourceBtn').disabled = count === 0;
-      let status = '选一份试卷、作业或课件集中练习';
+      let status = '选一份习题课、作业或课件集中练习';
       if (ui.practiceSource) {
         if (ui.sourceScope === 'wrong') status = count ? `错题 ${count} 道` : '暂无错题';
         else if (ui.sourceScope === 'unanswered') status = count ? `未做 ${count} 道` : '已全部做过';
@@ -1888,7 +1852,7 @@
         availableSources = new Map();
         for (const [name, ids] of practiceSources) availableSources.set(name, new Set([...ids].filter(matches)));
       }
-      sourceSelect.innerHTML = '<option value="">选择试卷、作业或课件</option>' + sourceOptions(availableSources, ui.practiceSource);
+      sourceSelect.innerHTML = '<option value="">选择习题课、作业或课件</option>' + sourceOptions(availableSources, ui.practiceSource);
       updateSourceStatus();
     }
     sourceSelect.onchange = updateSourceStatus;
@@ -1988,7 +1952,7 @@
       document.getElementById('modePracticeSeg').onclick = () => { p.studyMode = false; persistPracticeSession(); renderPracticeRunner(); };
       document.getElementById('modeStudySeg').onclick = () => { p.studyMode = true; persistPracticeSession(); renderPracticeRunner(); };
     }
-    document.getElementById('openSheetBtn').onclick = (e) => openQuestionSheet('practice', e.currentTarget);
+    document.getElementById('openSheetBtn').onclick = (e) => openQuestionSheet(e.currentTarget);
 
     const showAnalysis = p.studyMode || ans.submitted;
     let bodyHtml = '';
@@ -2039,7 +2003,7 @@
     }
 
     const qImagesHtml = renderQuestionImages(q, '配图');
-    const partialNote = (p.mode === 'focus' || p.mode === 'exam-focus') ? FOCUS_PARTIAL_NOTES.get(q.id) : '';
+    const partialNote = p.mode === 'focus' ? FOCUS_PARTIAL_NOTES.get(q.id) : '';
     const objQuestion = isObjective(q.type);
     const inWrongBook = store.wrongIds.includes(qId);
     const removeWrongBtnHtml = inWrongBook ? '<button class="btn btn--ghost btn--sm" id="removeWrongBtn" type="button">移出错题本</button>' : '';
@@ -2104,7 +2068,6 @@
                 <span class="badge badge--accent">${MD.escapeHtml(q.type)}</span>
                 <span class="badge">${MD.escapeHtml(q.chapterTitle)}</span>
                 ${isAiId(q.id) ? '<span class="badge">AI</span>' : ''}
-                ${q.examSet ? `<span class="badge badge--warn">${MD.escapeHtml(q.examSet.toUpperCase())}</span>` : ''}
               </div>
               <button class="btn btn--ghost btn--sm" id="toggleStarBtn" type="button">
                 ${isStarred ? ICON.bookmarkFilled + ' 已收藏' : ICON.bookmark + ' 收藏'}
@@ -2223,387 +2186,7 @@
   }
 
   // ========================================================================
-  // VIEW 3: Real Exam Simulator
-  // ========================================================================
-
-  function renderExams() {
-    if (!ui.exam) renderExamLobby();
-    else if (ui.exam.submitted) renderExamReport();
-    else renderExamRunner();
-  }
-
-  function renderExamLobby() {
-    subNav.classList.add('is-hidden');
-    subNavInner.innerHTML = '';
-
-    appRoot.innerHTML = `
-      <div class="page-wrap page-wrap--hub view-enter">
-        <header class="page-head">
-          <div>
-            <h1 class="page-head__title">模拟考</h1>
-            <p class="page-head__sub">4 套期末真题，每套 26 题、限时 120 分钟，作答进度自动保存</p>
-          </div>
-          <button class="text-link" id="openFullFocusModuleBtn" type="button">按章练考前重点 ${ICON.arrowRight}</button>
-        </header>
-        <div class="exam-grid">
-          ${EXAMS.map((ex) => {
-            const rec = store.examRecords[ex.id];
-            return `
-              <article class="sheet exam-card">
-                <div class="row-between">
-                  <span class="badge badge--accent mono">${MD.escapeHtml(ex.id.toUpperCase())}</span>
-                  <span class="meta-label">${ex.durationMinutes || 120} 分钟 · 满分 ${ex.totalScore || 100}</span>
-                </div>
-                <h2 class="exam-card__title">${MD.escapeHtml(ex.title)}</h2>
-                <p class="exam-card__desc">${MD.escapeHtml(ex.description || '')}</p>
-                <div class="meta-label">${(ex.questionIds || []).length} 题 · ${rec ? `已交卷 ${rec.attempts} 次 · 客观题最高 ${rec.bestObjPct}%` : '未作答'}</div>
-                <div class="exam-card__foot">
-                  <button class="btn btn--primary btn--sm" data-start-exam="${ex.id}" type="button">限时模拟</button>
-                  <button class="btn btn--secondary btn--sm" data-study-exam="${ex.id}" type="button">普通练习</button>
-                </div>
-              </article>
-            `;
-          }).join('')}
-        </div>
-      </div>
-    `;
-
-    document.getElementById('openFullFocusModuleBtn').onclick = () => { ui.practice = null; setView('focus'); };
-    appRoot.querySelectorAll('[data-start-exam]').forEach((btn) => { btn.onclick = () => startExam(btn.dataset.startExam); });
-    appRoot.querySelectorAll('[data-study-exam]').forEach((btn) => {
-      btn.onclick = () => {
-        const ex = EXAMS.find((e) => e.id === btn.dataset.studyExam);
-        if (ex) startPracticeSession(ex.title, 'exam-practice', ex.questionIds || []);
-      };
-    });
-  }
-
-  function countExamAnswered(ex) {
-    return ex.queue.filter((id) => {
-      const v = ex.answers[id];
-      return Array.isArray(v) ? v.length > 0 : Boolean(v && String(v).trim());
-    }).length;
-  }
-
-  function persistActiveExam() {
-    if (ui.exam && !ui.exam.submitted) {
-      store.activeExam = {
-        examId: ui.exam.examObj.id,
-        queue: ui.exam.queue,
-        index: ui.exam.index,
-        answers: ui.exam.answers,
-        flagged: ui.exam.flagged,
-        deadline: ui.exam.deadline,
-        selfGrades: ui.exam.selfGrades
-      };
-    } else {
-      store.activeExam = null;
-    }
-    saveState();
-  }
-
-  function attachExamTimer() {
-    if (!ui.exam || ui.exam.submitted) return;
-    if (ui.exam.timerId) clearInterval(ui.exam.timerId);
-    ui.exam.timerId = setInterval(() => {
-      if (!ui.exam || ui.exam.submitted) return;
-      ui.exam.remainingSec = Math.max(0, Math.ceil((ui.exam.deadline - Date.now()) / 1000));
-      const t = document.getElementById('examTimerDisplay');
-      if (t) { t.textContent = formatClock(ui.exam.remainingSec); t.classList.toggle('is-urgent', ui.exam.remainingSec < 600); }
-      if (ui.exam.remainingSec === 0) submitExam(true);
-    }, 1000);
-  }
-
-  function restoreActiveExam() {
-    if (ui.exam && ui.exam.timerId) clearInterval(ui.exam.timerId);
-    ui.exam = null;
-    const saved = normalizeActiveExam(store.activeExam);
-    if (!saved) {
-      if (store.activeExam) { store.activeExam = null; saveState(); }
-      return;
-    }
-    const ex = EXAMS.find((e) => e.id === saved.examId);
-    if (!ex) return;
-    const remainingSec = Math.max(0, Math.ceil((saved.deadline - Date.now()) / 1000));
-    ui.exam = {
-      examObj: ex,
-      queue: saved.queue,
-      index: saved.index,
-      answers: saved.answers,
-      flagged: saved.flagged,
-      deadline: saved.deadline,
-      remainingSec,
-      submitted: false,
-      selfGrades: saved.selfGrades,
-      timerId: null
-    };
-    if (remainingSec === 0) submitExam(true);
-    else attachExamTimer();
-  }
-
-  function startExam(examId) {
-    const ex = EXAMS.find((e) => e.id === examId);
-    if (!ex) return;
-    if (ui.exam && ui.exam.timerId) clearInterval(ui.exam.timerId);
-    ui.exam = {
-      examObj: ex,
-      queue: (ex.questionIds || []).filter((id) => QUESTION_MAP.has(id)),
-      index: 0,
-      answers: {},
-      flagged: [],
-      deadline: Date.now() + (ex.durationMinutes || 120) * 60000,
-      remainingSec: (ex.durationMinutes || 120) * 60,
-      submitted: false,
-      selfGrades: {},
-      timerId: null
-    };
-    persistActiveExam();
-    attachExamTimer();
-    renderExamRunner();
-  }
-
-  function formatClock(sec) {
-    const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
-    const pad = (n) => String(n).padStart(2, '0');
-    return (h > 0 ? pad(h) + ':' : '') + pad(m) + ':' + pad(s);
-  }
-
-  function submitExam(autoTimeout = false) {
-    if (!ui.exam || ui.exam.submitted) return;
-    if (ui.exam.timerId) { clearInterval(ui.exam.timerId); ui.exam.timerId = null; }
-    ui.exam.submitted = true;
-    store.activeExam = null;
-    let objTotal = 0, objRight = 0;
-    for (const qId of ui.exam.queue) {
-      const q = QUESTION_MAP.get(qId);
-      if (!q || !isObjective(q.type)) continue;
-      objTotal++;
-      const ok = checkObjectiveAnswer(q, ui.exam.answers[qId]);
-      if (ok) objRight++;
-      recordGlobalAnswer(qId, ok, ui.exam.answers[qId] || '');
-    }
-    const pct = objTotal ? Math.round((objRight / objTotal) * 100) : 0;
-    const prev = store.examRecords[ui.exam.examObj.id] || { attempts: 0, bestObjPct: 0 };
-    store.examRecords[ui.exam.examObj.id] = { attempts: prev.attempts + 1, bestObjPct: Math.max(prev.bestObjPct || 0, pct), lastSubmittedAt: Date.now() };
-    saveState();
-    if (ui.view === 'exams') renderExamReport();
-    if (autoTimeout) showToast(`${ui.exam.examObj.title} 时间已到，已自动交卷`);
-  }
-
-  function renderExamRunner() {
-    const ex = ui.exam;
-    const qId = ex.queue[ex.index];
-    const q = QUESTION_MAP.get(qId);
-    const userVal = ex.answers[qId];
-    const isFlagged = ex.flagged.includes(qId);
-    const answeredCount = countExamAnswered(ex);
-
-    subNav.classList.remove('is-hidden');
-    subNavInner.innerHTML = `
-      <div class="sub-bar__left">
-        <button class="btn btn--ghost btn--sm" id="quitExamBtn" type="button">${ICON.arrowLeft} 退出</button>
-        <span class="sub-bar__title">${MD.escapeHtml(ex.examObj.title)}</span>
-        <span class="meta-label mono" id="examAnsweredCount">已答 ${answeredCount}/${ex.queue.length}</span>
-      </div>
-      <div class="sub-bar__controls">
-        <span class="exam-timer ${ex.remainingSec < 600 ? 'is-urgent' : ''}" id="examTimerDisplay">${formatClock(ex.remainingSec)}</span>
-        <button class="btn btn--secondary btn--sm" id="examSheetBtn" type="button">题号</button>
-        <button class="btn btn--primary btn--sm" id="examSubmitBtn" type="button">交卷</button>
-      </div>
-    `;
-
-    document.getElementById('quitExamBtn').onclick = () => {
-      if (confirm('退出后本次模拟作答不会保存，确定退出吗？')) {
-        if (ex.timerId) clearInterval(ex.timerId);
-        ui.exam = null;
-        persistActiveExam();
-        renderExamLobby();
-      }
-    };
-    document.getElementById('examSheetBtn').onclick = (e) => openQuestionSheet('exam', e.currentTarget);
-    document.getElementById('examSubmitBtn').onclick = () => {
-      const currentAnswered = countExamAnswered(ex);
-      if (confirm(`已作答 ${currentAnswered}/${ex.queue.length} 题，确定交卷吗？`)) submitExam();
-    };
-
-    let interactionHtml = '';
-    if (isObjective(q.type)) {
-      const opts = q.type === '判断题' ? ['正确', '错误'] : (q.options || []);
-      interactionHtml = '<div class="option-list">';
-      opts.forEach((opt, idx) => {
-        const key = q.type === '判断题' ? opt : normalizeOptionKey(opt, idx);
-        const labelText = q.type === '判断题' ? opt : stripOptionPrefix(opt);
-        const isSel = q.type === '多选题' ? (Array.isArray(userVal) && userVal.includes(key)) : (userVal === key);
-        interactionHtml += `
-          <button class="option-btn ${isSel ? 'is-selected' : ''}" data-exam-opt="${MD.escapeHtml(key)}" type="button">
-            <span class="option-btn__key">${q.type === '判断题' ? (idx === 0 ? 'T' : 'F') : key}</span>
-            <span class="option-btn__text md-content">${MD.renderInline(labelText)}</span>
-          </button>
-        `;
-      });
-      interactionHtml += '</div>';
-    } else {
-      interactionHtml = `<textarea class="subjective-textarea" id="examSubjInput" placeholder="填写答案或推导要点">${MD.escapeHtml(userVal || '')}</textarea>`;
-    }
-
-    const qImagesHtml = renderQuestionImages(q, '试卷配图');
-
-    appRoot.innerHTML = `
-      <div class="page-wrap page-wrap--runner">
-        <div class="stack-md">
-          <div class="progress-line"><div class="progress-line__fill" style="width:${Math.round(((ex.index + 1) / ex.queue.length) * 100)}%"></div></div>
-          <article class="question-card">
-            <div class="row-between">
-              <div class="chip-group">
-                <span class="badge badge--accent mono">${ex.index + 1} / ${ex.queue.length}</span>
-                <span class="badge">${MD.escapeHtml(q.type)}</span>
-                <span class="badge">${MD.escapeHtml(q.chapterTitle)}</span>
-              </div>
-              <button class="btn btn--ghost btn--sm" id="examFlagBtn" type="button">${ICON.flag} ${isFlagged ? '已标记' : '标记存疑'}</button>
-            </div>
-            <div class="question-stem md-content">${MD.renderMarkdown(q.stem)}</div>
-            ${renderQuestionSource(q)}
-            ${qImagesHtml}
-            ${interactionHtml}
-          </article>
-          <div class="runner-footer">
-            <button class="btn btn--secondary" id="examPrevBtn" type="button" ${ex.index === 0 ? 'disabled' : ''}>${ICON.arrowLeft} 上一题</button>
-            <button class="btn btn--primary" id="examNextBtn" type="button">${ex.index === ex.queue.length - 1 ? '交卷' : '下一题'} ${ICON.arrowRight}</button>
-          </div>
-        </div>
-      </div>
-    `;
-
-    bindLightboxes(appRoot);
-    document.getElementById('examFlagBtn').onclick = () => {
-      const i = ex.flagged.indexOf(qId);
-      if (i === -1) ex.flagged.push(qId); else ex.flagged.splice(i, 1);
-      persistActiveExam();
-      renderExamRunner();
-    };
-    appRoot.querySelectorAll('[data-exam-opt]').forEach((btn) => {
-      btn.onclick = () => {
-        const key = btn.dataset.examOpt;
-        if (q.type === '多选题') {
-          const cur = Array.isArray(ex.answers[qId]) ? ex.answers[qId].slice() : [];
-          const i = cur.indexOf(key);
-          if (i === -1) cur.push(key); else cur.splice(i, 1);
-          ex.answers[qId] = cur;
-        } else ex.answers[qId] = key;
-        persistActiveExam();
-        renderExamRunner();
-      };
-    });
-    const subjInput = document.getElementById('examSubjInput');
-    if (subjInput) subjInput.oninput = () => {
-      ex.answers[qId] = subjInput.value;
-      const cntEl = document.getElementById('examAnsweredCount');
-      if (cntEl) cntEl.textContent = `已答 ${countExamAnswered(ex)}/${ex.queue.length}`;
-      persistActiveExam();
-    };
-    document.getElementById('examPrevBtn').onclick = () => { if (ex.index > 0) { ex.index--; persistActiveExam(); renderExamRunner(); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
-    document.getElementById('examNextBtn').onclick = () => {
-      if (ex.index < ex.queue.length - 1) { ex.index++; persistActiveExam(); renderExamRunner(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-      else if (confirm(`已是最后一题，已作答 ${countExamAnswered(ex)}/${ex.queue.length} 题，确定交卷吗？`)) submitExam();
-    };
-  }
-
-  function renderExamReport() {
-    const ex = ui.exam;
-    let objTotal = 0, objRight = 0;
-    const wrongExamIds = [];
-    const itemsHtml = ex.queue.map((qId, idx) => {
-      const q = QUESTION_MAP.get(qId);
-      const userVal = ex.answers[qId];
-      const obj = isObjective(q.type);
-      let ok = null;
-      if (obj) { objTotal++; ok = checkObjectiveAnswer(q, userVal); if (ok) objRight++; else wrongExamIds.push(qId); }
-      else { ok = ex.selfGrades[qId] === undefined ? null : ex.selfGrades[qId]; if (ok === false) wrongExamIds.push(qId); }
-      const userDisplay = Array.isArray(userVal)
-        ? (userVal.slice().sort().join('') || '未作答')
-        : (userVal && String(userVal).trim() ? String(userVal) : '未作答');
-      const answerSection = obj
-        ? `<div class="review-answer-inline">你的作答：<strong>${MD.escapeHtml(userDisplay)}</strong> · 标准答案：<span class="review-answer-ok">${MD.renderInline(q.answer)}</span></div>`
-        : `<div class="review-draft">你的作答：<strong>${MD.escapeHtml(userDisplay)}</strong></div>
-           <div class="analysis-box"><h4 class="analysis-box__title">标准答案</h4><div class="md-content">${MD.renderMarkdown(q.answer)}</div></div>`;
-      return `
-        <article class="review-item">
-          <div class="row-between">
-            <div class="chip-group">
-              <span class="mono meta-label">${String(idx + 1).padStart(2, '0')}</span>
-              <span class="badge">${MD.escapeHtml(q.type)}</span>
-              <span class="badge">${MD.escapeHtml(q.chapterTitle)}</span>
-              ${ok === true ? '<span class="badge badge--correct">正确</span>' : ok === false ? '<span class="badge badge--wrong">错误</span>' : '<span class="badge badge--warn">待自评</span>'}
-            </div>
-            ${!obj ? `
-              <div class="row-inline">
-                <button class="btn ${ok === true ? 'btn--correct' : 'btn--secondary'} btn--sm" data-exam-self-ok="${qId}" type="button">已掌握</button>
-                <button class="btn ${ok === false ? 'btn--wrong' : 'btn--secondary'} btn--sm" data-exam-self-no="${qId}" type="button">加入错题</button>
-              </div>
-            ` : ''}
-          </div>
-          <div class="md-content">${MD.renderMarkdown(q.stem)}</div>
-          ${renderQuestionSource(q)}
-          ${renderQuestionImages(q, '试卷配图')}
-          ${answerSection}
-          ${window.questionTraceMarkup(q.id)}
-          <div class="analysis-box"><h4 class="analysis-box__title">解析</h4><div class="md-content">${MD.renderMarkdown(q.analysis)}</div></div>
-          ${renderKpLinks(q)}
-        </article>
-      `;
-    }).join('');
-
-    const objPct = objTotal ? Math.round((objRight / objTotal) * 100) : 0;
-    subNav.classList.remove('is-hidden');
-    subNavInner.innerHTML = `
-      <span class="sub-bar__title">${MD.escapeHtml(ex.examObj.title)} · 阅卷报告</span>
-      <div class="sub-bar__controls">
-        ${wrongExamIds.length ? `<button class="btn btn--secondary btn--sm" id="drillExamWrongBtn" type="button">重练错题 (${wrongExamIds.length})</button>` : ''}
-        <button class="btn btn--primary btn--sm" id="backExamLobbyBtn" type="button">返回试卷列表</button>
-      </div>
-    `;
-
-    appRoot.innerHTML = `
-      <div class="page-wrap page-wrap--report view-enter stack-md">
-        <div class="sheet sheet--padded">
-          <div class="row-between">
-            <div>
-              <div class="page-head__title num">客观题正确 ${objRight} / ${objTotal}（${objPct}%）</div>
-              <p class="page-head__sub">客观错题已自动加入错题本，主观题可在下方逐题自评</p>
-            </div>
-          </div>
-        </div>
-        <div class="sheet sheet--flush">${itemsHtml}</div>
-      </div>
-    `;
-
-    bindLightboxes(appRoot);
-    appRoot.querySelectorAll('[data-open-kp]').forEach((btn) => { btn.onclick = () => openKpDrawer(btn.dataset.openKp, btn); });
-    document.getElementById('backExamLobbyBtn').onclick = () => { ui.exam = null; renderExamLobby(); };
-    const drillBtn = document.getElementById('drillExamWrongBtn');
-    if (drillBtn) drillBtn.onclick = () => { ui.exam = null; startPracticeSession(ex.examObj.title + ' 错题重练', 'wrong', wrongExamIds); };
-    appRoot.querySelectorAll('[data-exam-self-ok]').forEach((btn) => {
-      btn.onclick = () => {
-        const id = btn.dataset.examSelfOk;
-        const wasWrong = ex.selfGrades[id] === false;
-        ex.selfGrades[id] = true;
-        if (wasWrong) removeWrongId(id);
-        recordGlobalAnswer(id, true, ex.answers[id] || 'exam-self-ok');
-        renderExamReport();
-      };
-    });
-    appRoot.querySelectorAll('[data-exam-self-no]').forEach((btn) => {
-      btn.onclick = () => {
-        const id = btn.dataset.examSelfNo;
-        ex.selfGrades[id] = false;
-        recordGlobalAnswer(id, false, ex.answers[id] || 'exam-self-no');
-        renderExamReport();
-      };
-    });
-  }
-
-  // ========================================================================
-  // VIEW 4: Notebook
+  // VIEW 3: Notebook
   // ========================================================================
 
   function renderNotebook() {
@@ -2645,7 +2228,7 @@
           ${headHtml}
           <section class="sheet sheet--padded stack-md">
             <div>
-              <h2 class="exam-card__title">本地学习记录</h2>
+              <h2 class="backup-title">本地学习记录</h2>
               <p class="page-head__sub">记录仅保存在当前浏览器 localStorage，更换设备前建议导出 JSON 备份</p>
             </div>
             <div class="backup-stats">
@@ -2686,7 +2269,6 @@
             ui.knowledgeChapterId = store.lastChapterId;
             applyTheme();
             saveState();
-            restoreActiveExam();
             showToast('已导入进度');
             renderNotebook();
           } catch (_) {
@@ -2699,8 +2281,6 @@
       };
       document.getElementById('resetDataBtn').onclick = () => {
         if (confirm('确定清空所有学习记录与个人速记吗？')) {
-          if (ui.exam && ui.exam.timerId) clearInterval(ui.exam.timerId);
-          ui.exam = null;
           ui.practice = null;
           const theme = store.theme;
           Object.assign(store, createEmptyState(), { theme });
@@ -2854,22 +2434,15 @@
     document.getElementById('closeKpDrawerBtn').focus();
   }
 
-  function openQuestionSheet(kind, trigger) {
-    const isExam = kind === 'exam';
-    const session = isExam ? ui.exam : ui.practice;
+  function openQuestionSheet(trigger) {
+    const session = ui.practice;
     if (!session) return;
     sheetDrawerTrigger = trigger || document.activeElement;
-    sheetDrawerTitle.textContent = isExam ? session.examObj.title : session.title;
+    sheetDrawerTitle.textContent = session.title;
     const cells = session.queue.map((qId, idx) => {
       let cls = idx === session.index ? ' is-current' : '';
-      if (isExam) {
-        const v = session.answers[qId];
-        if (Array.isArray(v) ? v.length > 0 : Boolean(v && String(v).trim())) cls += ' is-answered';
-        if (session.flagged.includes(qId)) cls += ' is-flagged';
-      } else {
-        const a = session.answers[qId];
-        if (a && a.submitted) cls += a.isCorrect === true ? ' is-correct' : a.isCorrect === false ? ' is-wrong' : ' is-answered';
-      }
+      const a = session.answers[qId];
+      if (a && a.submitted) cls += a.isCorrect === true ? ' is-correct' : a.isCorrect === false ? ' is-wrong' : ' is-answered';
       return `<button class="sheet-cell${cls}" data-jump-idx="${idx}" type="button">${idx + 1}</button>`;
     }).join('');
     sheetDrawerBody.innerHTML = `<div class="sheet-grid">${cells}</div>`;
@@ -2879,8 +2452,8 @@
         sheetDrawer.hidden = true;
         sheetDrawerTrigger = null;
         syncOverlayLock();
-        if (isExam) { persistActiveExam(); renderExamRunner(); }
-        else { persistPracticeSession(); renderPracticeRunner(); }
+        persistPracticeSession();
+        renderPracticeRunner();
       };
     });
     sheetDrawer.hidden = false;
@@ -3105,14 +2678,6 @@
   document.getElementById('closeLightboxBtn').onclick = closeImage;
   lightboxModal.onclick = (e) => { if (e.target === lightboxModal || e.target === imageStage) closeImage(); };
 
-  window.addEventListener('beforeunload', (e) => {
-    if (ui.exam && !ui.exam.submitted) {
-      persistActiveExam();
-      e.preventDefault();
-      e.returnValue = '';
-    }
-  });
-
   document.addEventListener('keydown', (e) => {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -3155,7 +2720,6 @@
     setView('knowledge');
     document.getElementById('syntax-lesson').scrollIntoView({ block: 'start' });
   }
-  restoreActiveExam();
   if (location.hash === '#syntax-lesson') openSyntaxLesson();
   else render();
 })();

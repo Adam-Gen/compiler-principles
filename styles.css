@@ -1133,34 +1133,16 @@ a { color: var(--primary); text-underline-offset: 0.2em; }
 .shortcut-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); flex-wrap: wrap; }
 
 /* ==========================================================================
-   VIEW 4 & 5: Exams & Notebook
+   VIEW 3: Notebook
    ========================================================================== */
 
-.exam-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.exam-card { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
-.exam-card__title { margin: 0; font-size: 17px; font-weight: 600; }
-.exam-card__desc { margin: 0; font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; }
-.exam-card__foot { display: flex; gap: 8px; margin-top: auto; padding-top: 8px; }
-
-.exam-timer {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  padding: 4px 10px;
-  border-radius: var(--r-sm);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-strong);
-  color: var(--text-primary);
-}
-.exam-timer.is-urgent { background: var(--danger); border-color: var(--danger); color: var(--danger-on); }
+.backup-title { margin: 0; font-size: 17px; font-weight: 600; }
 
 .review-item { padding: 20px 24px; border-bottom: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 12px; }
 .review-item:last-child { border-bottom: 0; }
 .review-answer-inline { font-size: 13.5px; color: var(--text-secondary); }
 .review-answer-inline strong { color: var(--text-primary); font-weight: 600; }
 .review-answer-ok { color: var(--emerald-ink); font-weight: 600; }
-.review-draft { font-size: 13.5px; color: var(--text-secondary); white-space: pre-wrap; }
 
 .nb-answer { padding: 12px 16px; border-radius: var(--r-md); background: var(--bg-page); border: 1px solid var(--border-subtle); font-size: 13.5px; }
 .nb-answer__label { font-size: 12px; font-weight: 600; color: var(--emerald-ink); margin-bottom: 4px; }
@@ -1294,7 +1276,6 @@ a { color: var(--primary); text-underline-offset: 0.2em; }
 .sheet-cell.is-correct { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald-ink); }
 .sheet-cell.is-wrong { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
 .sheet-cell.is-answered { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
-.sheet-cell.is-flagged { border-color: var(--amber); box-shadow: inset 0 0 0 1px var(--amber); }
 
 .lightbox-backdrop { align-items: center; justify-content: center; padding: 16px; background: rgba(12, 13, 15, 0.92); }
 .lightbox__close { position: fixed; z-index: 2; top: 16px; right: 16px; width: 38px; height: 38px; border-radius: var(--r-md); border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; }
@@ -1401,7 +1382,7 @@ question-trace summary { cursor: pointer; color: var(--primary); font-size: 13.5
   .sub-bar { position: static; }
   .page-wrap { padding: 20px var(--gutter) 48px; }
   .kp-article, .question-card, syntax-lesson { padding: 20px 16px; }
-  .mode-grid, .exam-grid, .ai-filters { grid-template-columns: 1fr; }
+  .mode-grid, .ai-filters { grid-template-columns: 1fr; }
   .source-bar { grid-template-columns: 1fr; }
   .option-btn, .runner-footer .btn { min-height: 44px; }
   .playground-tabs .segmented { max-width: 100%; overflow-x: auto; scrollbar-width: none; }

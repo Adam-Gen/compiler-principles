@@ -43,6 +43,9 @@ for (const name of ['knowledge', 'questions', 'exams']) {
   assert.equal(JSON.stringify(DATA[name]), JSON.stringify(disk), `bundle.js out of sync with data/${name}.json`);
 }
 
+assert.equal(DATA.exams.exams.length, 0, 'expected 0 mock exams');
+assert.ok(questions.every((q) => !q.examSet), 'expected no examSet questions');
+
 // 2. Markdown + KaTeX regression checks
 const bqHtml = MD.renderMarkdown('> first line\n> second line');
 assert.equal(bqHtml, '<blockquote>first line<br/>second line</blockquote>');

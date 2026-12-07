@@ -6,13 +6,13 @@ The web application code (`index.html`, `styles.css`, `app.js`, `markdown.js`,
 and maintenance scripts (`scripts/*.py`, `scripts/*.mjs`) are licensed under the MIT License.
 See `LICENSE` for the full text.
 
-2. Course Materials, Diagrams, and Exam Questions (Educational Study Use Only)
+2. Course Materials, Diagrams, and Exercise Questions (Educational Study Use Only)
 The following assets and structured content excerpts are compiled from university
-Compiler Principles course slides, homework exercises, and past exam papers for
+Compiler Principles course slides, homework exercises, and collected review questions for
 personal study and review purposes:
-- `assets/images/*.png` (168 extracted diagrams and scanned figures)
+- `assets/images/*.png` (159 extracted diagrams and scanned figures)
 - `assets/lesson/slide-16.png` through `assets/lesson/slide-25.png` (9 worked-example slides, excluding unreferenced `slide-19.png`)
-- Course-sourced question stems, figures, and exam paper selections inside `data/`
+- Course-sourced question stems and figures inside `data/`
 
 These course materials are NOT covered by the MIT License. Copyright remains with
 their respective original authors, instructors, and publishers. Do not use them
