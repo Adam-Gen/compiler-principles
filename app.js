@@ -161,6 +161,7 @@
     practice: null,
     aiBank: { chapter: 'foundations', source: '', type: 'all', status: 'all', count: 15 },
     practiceSource: '',
+    sourceOnlyUnanswered: false,
     customBuilder: {
       chapters: CHAPTERS.map((c) => c.id),
       types: [...QUESTION_TYPES],
@@ -1233,13 +1234,15 @@
         <form class="card source-practice" id="sourcePracticeForm" aria-labelledby="sourceHeading">
           <div>
             <h2 class="mode-card__title" id="sourceHeading">按出处做题</h2>
-            <p class="mode-card__desc">选一份试卷、作业或课件，集中练习其中的题目。</p>
+            <p class="mode-card__desc" id="sourcePracticeStatus" role="status"></p>
           </div>
           <select id="practiceSource" aria-label="选择题目出处" required>
             <option value="">选择题目出处</option>
-            ${sourceOptions(practiceSources, ui.practiceSource)}
           </select>
-          <button class="btn btn--primary" id="startSourceBtn" type="submit" ${ui.practiceSource ? '' : 'disabled'}>开始练习</button>
+          <label class="source-practice__filter">
+            <input type="checkbox" id="sourceOnlyUnanswered" ${ui.sourceOnlyUnanswered ? 'checked' : ''}> 只练未做题
+          </label>
+          <button class="btn btn--primary" id="startSourceBtn" type="submit" disabled>开始练习</button>
         </form>
         <div class="mode-grid">
           <button class="mode-card" id="modeSeqBtn" type="button">
@@ -1331,14 +1334,34 @@
     `;
 
     const sourceSelect = document.getElementById('practiceSource');
-    sourceSelect.onchange = () => {
+    const sourceFilter = document.getElementById('sourceOnlyUnanswered');
+    let availableSources;
+    function updateSourceStatus() {
       ui.practiceSource = sourceSelect.value;
-      document.getElementById('startSourceBtn').disabled = !practiceSources.has(sourceSelect.value);
-    };
+      const count = availableSources.get(ui.practiceSource)?.size || 0;
+      document.getElementById('startSourceBtn').disabled = count === 0;
+      let status = '选一份试卷、作业或课件，集中练习其中的题目。';
+      if (ui.practiceSource) {
+        status = ui.sourceOnlyUnanswered ? `该出处还有 ${count} 道未做题。` : `该出处共 ${count} 道题。`;
+        if (!count) status = '该出处的题目已全部做过，可取消筛选重新练习。';
+      }
+      document.getElementById('sourcePracticeStatus').textContent = status;
+    }
+    function updateSourceOptions() {
+      ui.sourceOnlyUnanswered = sourceFilter.checked;
+      availableSources = ui.sourceOnlyUnanswered
+        ? new Map(Array.from(practiceSources, ([name, ids]) => [name, new Set([...ids].filter(id => !store.history[id]))]))
+        : practiceSources;
+      sourceSelect.innerHTML = '<option value="">选择题目出处</option>' + sourceOptions(availableSources, ui.practiceSource);
+      updateSourceStatus();
+    }
+    sourceSelect.onchange = updateSourceStatus;
+    sourceFilter.onchange = updateSourceOptions;
+    updateSourceOptions();
     document.getElementById('sourcePracticeForm').onsubmit = (event) => {
       event.preventDefault();
-      const ids = practiceSources.get(sourceSelect.value);
-      if (ids) startPracticeSession(sourceSelect.value, 'source', [...ids]);
+      const ids = availableSources.get(ui.practiceSource);
+      if (ids?.size) startPracticeSession(ui.practiceSource, 'source', [...ids]);
     };
     document.getElementById('modeSeqBtn').onclick = () => {
       const ordered = CHAPTERS.flatMap((ch) => QUESTIONS.filter((q) => q.chapterId === ch.id));

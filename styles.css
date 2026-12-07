@@ -720,6 +720,7 @@ button { cursor: pointer; }
 }
 .source-practice > div { flex: 1 1 280px; }
 .source-practice p { margin-top: 6px; }
+.source-practice__filter { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
 .source-practice select { flex: 1 1 300px; max-width: 100%; }
 @media (max-width: 600px) {
   .source-practice { flex-direction: column; align-items: stretch; }
