@@ -44,7 +44,7 @@ A zero-dependency, 100% offline static study web app for Chinese undergraduate C
 
 ## Dataset Summary
 
-> Note: The homepage hero displays `333` for the combined bank (211 regular + 122 AI objective questions). The Exam-Focus sub-tab defaults to `326` in-scope questions while keeping the 7 excluded items accessible inside the full bank and a collapsible preview. All 333 questions link to 1–3 unique key points within their chapter (100% linkage), and all 74 key points have linked practice questions.
+> Note: The homepage hero displays `333` for the combined bank (211 regular + 122 AI objective questions). The Exam-Focus sub-tab defaults to `326` in-scope questions while keeping the 7 excluded items accessible inside the full bank. All 333 questions link to 1–3 unique key points within their chapter (100% linkage), and all 74 key points have linked practice questions.
 
 ### Chapter Coverage (9 Chapters / 74 Key Points / 333 Questions)
 

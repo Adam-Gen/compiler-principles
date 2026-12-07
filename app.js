@@ -1466,22 +1466,6 @@
       `;
     }).join('');
 
-    const excludedRows = [...FOCUS_EXCLUDED.entries()].map(([id, meta]) => {
-      const q = QUESTION_MAP.get(id);
-      if (!q) return '';
-      const preview = q.stem.replace(/\s+/g, ' ').slice(0, 80);
-      return `
-        <div class="excluded-item">
-          <div>
-            <span class="badge badge--wrong">${MD.escapeHtml(meta.section)}</span>
-            <span class="meta-label"> ${MD.escapeHtml(meta.reason)}</span>
-            <div class="excluded-item__stem">${MD.escapeHtml(preview)}${q.stem.length > 80 ? '…' : ''}</div>
-          </div>
-          <button class="btn btn--ghost btn--sm" data-focus-peek="${id}" type="button">查看</button>
-        </div>
-      `;
-    }).join('');
-
     container.innerHTML = `
       <section class="sheet focus-summary">
         <div class="focus-summary__top">
@@ -1517,19 +1501,6 @@
       </section>
 
       ${groupsHtml}
-
-      <div class="sheet sheet--flush">
-        <details class="disclosure">
-          <summary>
-            <span>已按考纲排除的题目 (${FOCUS_EXCLUDED.size})</span>
-            <span class="meta-label">算符优先 · 6.6 · 6.8，另含 ${FOCUS_PARTIAL_NOTES.size} 题局部提示</span>
-          </summary>
-          <div class="disclosure__body">
-            <p class="focus-summary__desc">排除题目仍保留在完整题库中。q-ch06-012 仅选项 D 涉及 6.8，保留训练并在作答页显示提示。</p>
-            <div>${excludedRows}</div>
-          </div>
-        </details>
-      </div>
     `;
 
     document.getElementById('focusKindSel').onchange = (e) => { ui.focus.kind = e.target.value; renderPracticeHub(); };
@@ -1568,9 +1539,6 @@
         saveState();
         setView('knowledge');
       };
-    });
-    container.querySelectorAll('[data-focus-peek]').forEach((btn) => {
-      btn.onclick = () => startPracticeSession('已排除考点预览', 'focus', [btn.dataset.focusPeek], true);
     });
   }
 

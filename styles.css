@@ -957,7 +957,7 @@ a { color: var(--primary); text-underline-offset: 0.2em; }
 .unit-row__counts { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 .unit-row__actions { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
 
-/* Collapsible sections (excluded items, custom builder) */
+/* Collapsible sections (custom builder) */
 .disclosure summary {
   list-style: none;
   padding: 14px 20px;
@@ -974,17 +974,6 @@ a { color: var(--primary); text-underline-offset: 0.2em; }
 .disclosure summary:hover { background: var(--bg-page); }
 .disclosure[open] summary { border-bottom: 1px solid var(--border-subtle); }
 .disclosure__body { padding: 16px 20px; display: flex; flex-direction: column; gap: 16px; }
-.excluded-item {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border-subtle);
-  font-size: 13px;
-}
-.excluded-item:last-child { border-bottom: 0; padding-bottom: 0; }
-.excluded-item__stem { margin-top: 4px; color: var(--text-secondary); }
 
 /* Bank Mode Grid (clean flat divided cells) */
 .mode-grid {
