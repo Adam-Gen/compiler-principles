@@ -864,7 +864,10 @@
               <h2>章节目录</h2>
               <span class="meta-label">已掌握 ${stats.masteredKps} / ${stats.totalKps}</span>
             </div>
-            <button class="text-link" id="homeSyntaxLesson" type="button">例 5.17 语法分析全过程 ${ICON.arrowRight}</button>
+            <div class="home-directory__links">
+              <button class="text-link" id="homeFirstFollowLab" type="button">FIRST/FOLLOW/SELECT 推导 ${ICON.arrowRight}</button>
+              <button class="text-link" id="homeSyntaxLesson" type="button">例 5.17 语法分析全过程 ${ICON.arrowRight}</button>
+            </div>
           </header>
           <div class="directory-grid">${directory}</div>
         </section>
@@ -921,6 +924,7 @@
 
     updatePlayground();
 
+    document.getElementById('homeFirstFollowLab').onclick = openFirstFollowLab;
     document.getElementById('homeSyntaxLesson').onclick = openSyntaxLesson;
     document.getElementById('homeEnterStudyBtn').onclick = () => setView('knowledge');
     document.getElementById('homeEnterFocusBtn').onclick = () => { ui.practice = null; setView('focus'); };
@@ -1004,6 +1008,18 @@
 
         if (isCurrent && (c.keyPoints || []).length) {
           sidebarGroupsHtml += '<div class="kp-toc">';
+          if (c.id === 'ch05') {
+            sidebarGroupsHtml += `
+              <button class="kp-toc__item kp-toc__item--lab" data-scroll-el="first-follow-lab" type="button">
+                <span class="kp-toc__dot" aria-hidden="true"></span>
+                <span>FIRST/FOLLOW/SELECT 推导</span>
+              </button>
+              <button class="kp-toc__item kp-toc__item--lab" data-scroll-el="syntax-lesson" type="button">
+                <span class="kp-toc__dot" aria-hidden="true"></span>
+                <span>例 5.17 语法分析全过程</span>
+              </button>
+            `;
+          }
           for (const kp of c.keyPoints) {
             const mastered = store.masteredKps.includes(kp.id);
             sidebarGroupsHtml += `
@@ -1068,7 +1084,7 @@
               </div>
             </section>
 
-            ${ch.id === 'ch05' ? '<syntax-lesson id="syntax-lesson"></syntax-lesson>' : ''}
+            ${ch.id === 'ch05' ? '<first-follow-lab id="first-follow-lab"></first-follow-lab><syntax-lesson id="syntax-lesson"></syntax-lesson>' : ''}
             ${filteredKps.length
               ? filteredKps.map((kp) => renderKeyPointArticle(kp, false)).join('')
               : '<div class="empty-state"><h3>当前筛选下暂无知识点</h3><p>切换上方筛选条件查看本章全部内容</p></div>'}
@@ -1100,6 +1116,13 @@
         saveState();
         renderKnowledge();
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    });
+
+    appRoot.querySelectorAll('[data-scroll-el]').forEach((btn) => {
+      btn.onclick = () => {
+        const el = document.getElementById(btn.dataset.scrollEl);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
       };
     });
 
@@ -2679,11 +2702,15 @@
     }
   });
 
-  function openSyntaxLesson() {
+  function openCh05Tool(id) {
     ui.knowledgeChapterId = 'ch05';
     setView('knowledge');
-    document.getElementById('syntax-lesson').scrollIntoView({ block: 'start' });
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ block: 'start' });
   }
-  if (location.hash === '#syntax-lesson') openSyntaxLesson();
+  function openFirstFollowLab() { openCh05Tool('first-follow-lab'); }
+  function openSyntaxLesson() { openCh05Tool('syntax-lesson'); }
+  if (location.hash === '#first-follow-lab') openFirstFollowLab();
+  else if (location.hash === '#syntax-lesson') openSyntaxLesson();
   else render();
 })();

@@ -26,6 +26,7 @@ for (const rel of [
   'assets/katex/katex.min.js',
   'markdown.js',
   'data/bundle.js',
+  'assets/lesson/first-follow-lab.js',
   'assets/lesson/lesson.js',
   'assets/lesson/question-trace.js'
 ]) {
@@ -128,6 +129,40 @@ for (const id of traceIds) {
     assert.match(els.output.textContent, /^1 \/ \d+$/, `bad secondary trace output for ${id}`);
   }
 }
+
+// 6b. first-follow-lab.js derivation engine checks
+const FFL = sandbox.FirstFollowLabEngine;
+assert.ok(FFL && elements['first-follow-lab'], 'first-follow-lab custom element or engine missing');
+const fflExpected = {
+  'ch05-030': { nullable: ['M'], followM: ['b', 'd'], isLL1: true },
+  'ch05-026': { nullable: ["S'", 'T'], followT: ['#', '*'], isLL1: true },
+  'chain': { nullable: ['A', 'B', 'C', 'K'], firstS: ['a', 'b', 'c', 'd'], isLL1: true },
+  'expr': { nullable: ["E'", "T'"], followF: ['#', ')', '*', '+'], isLL1: true },
+  'slide517': { nullable: ['A'], followA: ['b', 'c', 'd'], isLL1: true },
+  'conflict': { nullable: ['A'], followA: ['a'], isLL1: false }
+};
+const sortJson = (arr) => JSON.stringify([...arr].sort());
+for (const preset of FFL.PRESETS) {
+  const g = FFL.parseGrammar(preset.grammar);
+  const d = FFL.buildDerivation(g, '#');
+  const exp = fflExpected[preset.id];
+  assert.ok(exp, `unexpected preset ${preset.id}`);
+  assert.equal(sortJson(d.finalNullable), sortJson(exp.nullable), `${preset.id} nullable mismatch`);
+  assert.equal(d.isLL1, exp.isLL1, `${preset.id} isLL1 mismatch`);
+  assert.ok(d.invariants.epsOk && d.invariants.endOk, `${preset.id} invariant failed`);
+  if (exp.followM) assert.equal(sortJson(d.finalFollow.M), sortJson(exp.followM));
+  if (exp.followT) assert.equal(sortJson(d.finalFollow.T), sortJson(exp.followT));
+  if (exp.followF) assert.equal(sortJson(d.finalFollow.F), sortJson(exp.followF));
+  if (exp.followA) assert.equal(sortJson(d.finalFollow.A), sortJson(exp.followA));
+  if (exp.firstS) assert.equal(sortJson(d.finalFirst.S), sortJson(exp.firstS));
+  g.prods.forEach((_, idx) => {
+    for (const sym of d.finalSelect[idx]) {
+      assert.ok(FFL.traceProvenance(d, { kind: 'select', prodIdx: idx, sym }).length >= 1, `${preset.id} missing select provenance`);
+    }
+  });
+}
+assert.throws(() => FFL.parseGrammar(''), /至少输入/);
+assert.throws(() => FFL.parseGrammar('S a b'), /缺少箭头/);
 
 // 7. Exam-focus exclusions & unit coverage sanity check against app.js
 const appSrc = fs.readFileSync(path.join(WEB, 'app.js'), 'utf8');

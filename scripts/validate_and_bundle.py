@@ -39,6 +39,7 @@ LESSON_SLIDES = tuple(f"slide-{n}.png" for n in (16, 17, 18, 20, 21, 22, 23, 24,
 JS_FILES = (
     "app.js",
     "markdown.js",
+    "assets/lesson/first-follow-lab.js",
     "assets/lesson/lesson.js",
     "assets/lesson/question-trace.js",
     "data/bundle.js",
