@@ -8,10 +8,10 @@ A zero-dependency, 100% offline static study web app for Chinese undergraduate C
 
 [简体中文](README.md) | **English**
 
-[![Live Site](https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-69439a?style=flat-square)](https://adam-gen.github.io/compiler-principles/)
+[![Live Site](https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-1d4e78?style=flat-square)](https://adam-gen.github.io/compiler-principles/)
 [![Validate](https://github.com/Adam-Gen/compiler-principles/actions/workflows/ci.yml/badge.svg)](https://github.com/Adam-Gen/compiler-principles/actions/workflows/ci.yml)
-[![License: MIT (Code)](https://img.shields.io/badge/License-MIT%20(Code)-5856d6?style=flat-square)](LICENSE)
-[![Offline Ready](https://img.shields.io/badge/Offline-100%25%20Local-2e7d32?style=flat-square)](#quick-start)
+[![License: MIT (Code)](https://img.shields.io/badge/License-MIT%20(Code)-355c7d?style=flat-square)](LICENSE)
+[![Offline Ready](https://img.shields.io/badge/Offline-100%25%20Local-1b6b46?style=flat-square)](#quick-start)
 
 [Open Live Site](https://adam-gen.github.io/compiler-principles/) · [Changelog](CHANGELOG.md) · [Report Errata](.github/ISSUE_TEMPLATE/question-errata.yml) · [Contributing](CONTRIBUTING.md)
 
@@ -36,16 +36,16 @@ A zero-dependency, 100% offline static study web app for Chinese undergraduate C
 ## Key Features
 
 - **Interactive Expression Compiler Demo**: Enter arithmetic or assignment expressions (or pick from 3 presets) to inspect all 5 pipeline stages: token stream, step-by-step recursive-descent trace, SVG AST, three-address IR, and target assembly instructions.
-- **Worked Chapter 5 Parsing Walkthrough**: Custom `<syntax-lesson>` component guiding through Example 5.17 (`bac#`) across 5 methods—derivation & parse tree, recursive descent, LL(1) predictive parsing, SLR(1) shift-reduce, and precedence analysis—with auto-play and slide cross-references (slides 16–25).
+- **Worked Chapter 5 Parsing Walkthrough**: Custom `<syntax-lesson>` component guiding through Example 5.17 (`bac#`) across 5 methods—derivation & parse tree, recursive descent, LL(1) predictive parsing, SLR(1) shift-reduce, and precedence analysis—with auto-play and slide cross-references (9 captures across slides 16–25, excluding unreferenced slide 19).
 - **Question-Specific Step-by-Step Traces**: Custom `<question-trace>` component covering 11 classic parsing problems (7 LL(1), 2 SLR(1), 2 LR(1)) with live input tape, symbol/state stacks, and table lookups.
-- **Dual Question Pools & Exam-Focus Units**: 383 course & past-exam questions plus 122 AI-generated objective questions (505 total), plus 11 syllabus-aligned Exam-Focus drill units (498 in-scope questions with 7 excluded out-of-scope items). Both pools track independent resume records; inline per-key-point quizzes persist progress individually and support one-click reset.
-- **Timed Mock Exams**: 4 full 120-minute, 100-point past exam papers (Exam A–D, 26 questions each) with a question navigator drawer, instant objective grading, and post-exam reports.
+- **Streamlined Navigation & Dual Question Pools**: Uses 5 top-level tabs (Home, Study, Practice, Mock Exams, Records). Practice groups 3 sub-tabs: syllabus-aligned Exam-Focus units (default; 11 units, 498 in-scope questions, 7 excluded out-of-scope items, 2 partial skip banners), Regular Bank (383), and AI Bank (122; 505 total). Both pools track independent resume records; inline per-key-point quizzes persist progress individually and support one-click reset.
+- **Timed Mock Exams**: 4 full 120-minute, 100-point past exam papers (Exam A–D, 26 questions each) with automatic `localStorage` persistence for in-progress runs, live answered counts, unload warnings, a question navigator drawer, instant objective grading, and post-exam reports with diagrams and key-point links.
 - **Fully Offline Math & Lightbox**: Bundles KaTeX v0.16.11 with an offline Unicode math fallback and makes zero external CDN calls. Every diagram and course slide supports wheel zoom, drag pan, and double-click reset.
-- **Client-Side Persistence & Shortcuts**: Stores history, wrong-answer notebook, bookmarks, mastered topics, and personal notes in browser `localStorage` with JSON export/import backup, `Ctrl+K` global search, and light/dark themes.
+- **Client-Side Persistence & Shortcuts**: Stores history, wrong-answer notebook, bookmarks, mastered topics, and personal notes in browser `localStorage` under the unified Records (`记录`) tab (mistakes, bookmarks, and JSON backup, with source filters for regular and AI pools). `Ctrl+K` global search covers both pools with title/tag priority ranking, alongside warm-paper/Oxford-blue light and slate-charcoal dark themes.
 
 ## Dataset Summary
 
-> Note: The homepage hero displays `383` for the main course & exam pool. The dedicated AI Bank tab adds `122` objective questions, totaling `505`. All 505 questions link to 1–3 unique key points within their chapter (100% linkage), and all 74 key points have linked practice questions.
+> Note: The homepage hero displays `505` for the combined bank (383 course/exam + 122 AI objective questions). The Exam-Focus sub-tab defaults to `498` in-scope questions while keeping the 7 excluded items accessible inside the full bank and a collapsible preview. All 505 questions link to 1–3 unique key points within their chapter (100% linkage), and all 74 key points have linked practice questions.
 
 ### Chapter Coverage (9 Chapters / 74 Key Points / 505 Questions)
 
@@ -103,7 +103,8 @@ Then visit `http://127.0.0.1:8000/`.
 | Shortcut | Action |
 | :--- | :--- |
 | `Ctrl + K` / `Cmd + K` | Toggle global search modal |
-| `A`–`D` / `1`–`4` | Select option in practice mode |
+| `A`–`H` / `1`–`8` | Select option in practice mode |
+| `T` / `F` | Select True / False for `判断题` |
 | `←` / `→` or `Enter` | Previous / next question |
 | `S` | Toggle bookmark on current question |
 | `Esc` | Close modal, drawer, or image lightbox |
@@ -116,9 +117,10 @@ No `npm` or `pip` dependencies are required. The maintenance scripts use only th
   ```bash
   python scripts/validate_and_bundle.py
   ```
-- Run read-only integrity verification (also executed by GitHub Actions CI):
+- Run read-only integrity verification and the web smoke test (also executed by GitHub Actions CI):
   ```bash
   python scripts/validate_and_bundle.py --check
+  node scripts/test_web.mjs
   ```
 - Build a byte-verified offline ZIP archive at `dist/compiler-principles-offline.zip`:
   ```bash
@@ -139,14 +141,15 @@ compiler-principles/
 │   ├── favicon.svg              # Syntax-tree brand icon
 │   ├── images/                  # 168 referenced diagram PNGs
 │   ├── katex/                   # Vendored KaTeX v0.16.11 bundle + MIT license
-│   └── lesson/                  # Ch. 5 walkthrough, 11 question traces, slides 16–25
+│   └── lesson/                  # Ch. 5 walkthrough, 11 question traces, 9 lesson slides
 ├── data/
 │   ├── knowledge.json           # Editable source: 9 chapters, 74 key points
-│   ├── questions.json           # Editable source: 506 questions
+│   ├── questions.json           # Editable source: 505 questions
 │   ├── exams.json               # Editable source: 4 mock exam indexes
 │   └── bundle.js                # Generated bundle (window.COMPILER_REVIEW_DATA)
 ├── scripts/
 │   ├── validate_and_bundle.py   # Schema/asset validator and bundle builder
+│   ├── test_web.mjs             # Web smoke test for rendering, KaTeX, and syllabus rules
 │   └── package_offline.py       # Offline ZIP packager with byte verification
 ├── docs/screenshots/            # Rendered screenshots used in documentation
 ├── .github/
@@ -160,8 +163,8 @@ compiler-principles/
 
 ## License & Copyright Notice
 
-- **Original Code & Scripts**: Licensed under the [MIT License](LICENSE) (`index.html`, `styles.css`, `app.js`, `markdown.js`, `assets/favicon.svg`, `assets/lesson/*.js`, and `scripts/*.py`).
-- **Course Materials & Exam Assets**: The 168 diagrams in `assets/images/`, the 10 slide captures (`assets/lesson/slide-16.png`–`slide-25.png`), and course-sourced question stems/papers are **excluded from the MIT License**. Rights remain with their respective original authors, instructors, and publishers. These materials are provided solely for personal educational study and non-commercial review.
+- **Original Code & Scripts**: Licensed under the [MIT License](LICENSE) (`index.html`, `styles.css`, `app.js`, `markdown.js`, `assets/favicon.svg`, `assets/lesson/*.js`, `scripts/*.py`, and `scripts/*.mjs`).
+- **Course Materials & Exam Assets**: The 168 diagrams in `assets/images/`, the 9 slide captures (`assets/lesson/slide-16.png`–`slide-25.png`, excluding unreferenced `slide-19.png`), and course-sourced question stems/papers are **excluded from the MIT License**. Rights remain with their respective original authors, instructors, and publishers. These materials are provided solely for personal educational study and non-commercial review.
 - **Third-Party Software**: Bundles KaTeX v0.16.11 under the MIT License (`assets/katex/LICENSE`).
 
 See [NOTICE](NOTICE) for full attribution and takedown instructions.

@@ -39,7 +39,7 @@ def main() -> None:
         "完整解压后，双击 index.html 或 start.cmd 即可在浏览器中使用。\n"
         "全部知识点、题库、配图、语法推演幻灯片与 KaTeX 公式字体均已内置，无需联网。\n"
         "学习记录保存在当前浏览器 localStorage 中；更换设备或移动文件夹前，"
-        "可在「错题与收藏」页面导出 JSON 备份。\n"
+        "可在「记录 → 备份」页面导出 JSON 备份。\n"
     )
     files[Path("start.cmd")] = b'@echo off\r\nstart "" "%~dp0index.html"\r\n'
     files[Path("使用说明.txt")] = instructions.encode("utf-8-sig")

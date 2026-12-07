@@ -19,9 +19,10 @@
    ```bash
    python scripts/validate_and_bundle.py
    ```
-3. 运行只读校验，确认 JSON 结构、图片引用、100% 考点关联、bundle 同步与 JS 语法全部通过：
+3. 运行只读校验与前端冒烟测试，确认 JSON 结构、图片引用、100% 考点关联、bundle 同步、JS 语法、KaTeX 公式与考纲规则全部通过：
    ```bash
    python scripts/validate_and_bundle.py --check
+   node scripts/test_web.mjs
    ```
 4. 在本地浏览器中验证修改效果：
    ```bash

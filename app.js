@@ -362,6 +362,8 @@
     openNotes: {},        // { [kpId]: boolean }
 
     practice: null,
+    practiceTab: 'focus',
+    customOpen: false,
     focus: { scope: 'all', kind: 'all', status: 'all' },
     aiBank: { chapter: 'all', source: '', type: 'all', status: 'all', count: 15 },
     practiceSource: '',
@@ -542,13 +544,23 @@
   }
 
   function setView(viewName) {
-    ui.view = viewName;
+    if (viewName === 'focus') {
+      ui.view = 'practice';
+      ui.practiceTab = 'focus';
+    } else if (viewName === 'ai-bank') {
+      ui.view = 'practice';
+      ui.practiceTab = 'ai';
+    } else {
+      ui.view = viewName;
+    }
+    const navKey = ui.view === 'quiz' ? 'knowledge' : ui.view;
     navTabs.forEach((btn) => {
-      const active = btn.dataset.view === viewName;
+      const active = btn.dataset.view === navKey;
       btn.classList.toggle('is-active', active);
       if (active) btn.setAttribute('aria-current', 'page');
       else btn.removeAttribute('aria-current');
     });
+    if (readProgressBar) readProgressBar.style.width = '0%';
     render();
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -557,14 +569,13 @@
     clearInterval(traceTimer);
     if (ui.view === 'home') renderHome();
     else if (ui.view === 'knowledge') renderKnowledge();
-    else if (ui.view === 'focus') {
-      if (ui.practice?.mode === 'focus') renderPracticeRunner();
-      else renderExamFocus();
+    else if (ui.view === 'quiz') {
+      if (ui.practice) renderPracticeRunner();
+      else renderKnowledge();
     }
-    else if (ui.view === 'practice' || ui.view === 'quiz') renderPractice();
-    else if (ui.view === 'ai-bank') {
-      if (ui.practice?.mode === 'ai-bank') renderPracticeRunner();
-      else renderAiBank();
+    else if (ui.view === 'practice') {
+      if (ui.practice) renderPracticeRunner();
+      else renderPracticeHub();
     }
     else if (ui.view === 'exams') renderExams();
     else if (ui.view === 'notebook') renderNotebook();
@@ -814,34 +825,43 @@
     ];
 
     const stats = getStats();
+    const hasResume = store.lastPractice?.queue?.length > 0;
+    const hasActiveExam = ui.exam && !ui.exam.submitted;
     const chapterModules = [...new Set(CHAPTERS.map((chapter) => chapter.module))];
     const directory = chapterModules.map((module) => {
       const chapters = CHAPTERS.filter((chapter) => chapter.module === module);
-      const rows = chapters.map((chapter) => `
+      const rows = chapters.map((chapter) => {
+        const done = (chapter.keyPoints || []).filter((k) => store.masteredKps.includes(k.id)).length;
+        const total = (chapter.keyPoints || []).length;
+        return `
         <button class="directory-row" data-home-chapter="${chapter.id}" type="button">
           <span class="directory-number">${String(chapter.number).padStart(2, '0')}</span>
           <span>${MD.escapeHtml(chapter.title.replace(/^第\d+章\s*/, ''))}</span>
-          <span class="directory-count">${chapter.keyPoints.length} 考点</span>
-        </button>`).join('');
+          <span class="directory-count">${done}/${total}</span>
+        </button>`;
+      }).join('');
       return `<section class="directory-module"><h3>${MD.escapeHtml(module)}</h3>${rows}</section>`;
     }).join('');
 
     appRoot.innerHTML = `
-      <div class="home-stage view-enter">
+      <div class="page-wrap view-enter">
         <section class="home-spread">
           <div class="home-hero">
-            <p class="home-byline">课程复习手册</p>
             <h1 class="home-hero__title">编译原理</h1>
-            <p class="home-intro">从形式语言到目标代码，按章节梳理考点，用练习和真题检验掌握程度。</p>
+            <p class="home-intro">覆盖 9 章考点、课后习题与 4 套期末真题，支持按考纲重点训练与完全离线复习。</p>
             <div class="home-hero__actions">
-              <button class="btn btn--primary" id="homeEnterStudyBtn" type="button">${stats.masteredKps || (CHAPTERS[0] && store.lastChapterId !== CHAPTERS[0].id) ? '继续学习' : '开始学习'} ${ICON.arrowRight}</button>
-              <button class="btn btn--secondary" id="homeEnterFocusBtn" type="button">重点专练</button>
-              <button class="btn btn--secondary" id="homeSyntaxLesson" type="button">语法分析全过程</button>
-              <button class="btn btn--secondary" id="homeEnterPracticeBtn" type="button">巩固练习</button>
+              <button class="btn btn--primary btn--lg" id="homeEnterStudyBtn" type="button">${stats.masteredKps || (CHAPTERS[0] && store.lastChapterId !== CHAPTERS[0].id) ? '继续学习' : '开始学习'} ${ICON.arrowRight}</button>
+              <button class="btn btn--secondary btn--lg" id="homeEnterFocusBtn" type="button">考前重点</button>
             </div>
+            ${(hasResume || hasActiveExam) ? `
+              <div class="home-resume-row">
+                ${hasResume ? `<button class="text-link" id="homeResumeBtn" type="button">继续上次刷题 ${store.lastPractice.index + 1}/${store.lastPractice.queue.length} ${ICON.arrowRight}</button>` : ''}
+                ${hasActiveExam ? `<button class="text-link" id="homeResumeExamBtn" type="button">返回进行中的模拟考 ${ICON.arrowRight}</button>` : ''}
+              </div>
+            ` : ''}
             <dl class="home-facts">
-              <div><dt>考点</dt><dd>${stats.totalKps}</dd></div>
-              <div><dt>练习题</dt><dd>${stats.totalQs}</dd></div>
+              <div><dt>已掌握考点</dt><dd>${stats.masteredKps}/${stats.totalKps}</dd></div>
+              <div><dt>总题库</dt><dd>${allQuestions.length}</dd></div>
               <div><dt>真题套卷</dt><dd>${EXAMS.length}</dd></div>
             </dl>
           </div>
@@ -849,33 +869,40 @@
           <section class="playground-win" aria-labelledby="demoHeading">
             <div class="playground-bar">
               <h2 id="demoHeading">表达式编译演示</h2>
-              <select id="homePreset" aria-label="选择示例表达式">
-                <option value="">选择示例</option>
+              <select class="field-select" id="homePreset" aria-label="选择示例表达式">
+                <option value="">切换示例</option>
                 ${presets.map((p) => `<option value="${MD.escapeHtml(p)}">${MD.escapeHtml(p)}</option>`).join('')}
               </select>
             </div>
 
-          <div class="playground-input-row">
-            <span class="playground-prompt">&gt;_</span>
-            <input class="playground-input" id="homeExprInput" aria-label="算术表达式或赋值语句" type="text" value="${MD.escapeHtml(ui.homeExpr)}" placeholder="输入赋值或四则运算，例如 pos = init + rate * 60" autocomplete="off" spellcheck="false" />
-          </div>
-
-          <div class="playground-tabs">
-            <div class="segmented" role="tablist">
-              <button class="segmented__item ${ui.homeStage === 'tokens' ? 'is-active' : ''}" data-hstage="tokens" type="button">词法流</button>
-              <button class="segmented__item ${ui.homeStage === 'trace' ? 'is-active' : ''}" data-hstage="trace" type="button">语法推演</button>
-              <button class="segmented__item ${ui.homeStage === 'ast' ? 'is-active' : ''}" data-hstage="ast" type="button">抽象语法树</button>
-              <button class="segmented__item ${ui.homeStage === 'ir' ? 'is-active' : ''}" data-hstage="ir" type="button">三地址码</button>
-              <button class="segmented__item ${ui.homeStage === 'asm' ? 'is-active' : ''}" data-hstage="asm" type="button">目标指令</button>
+            <div class="playground-input-row">
+              <span class="playground-prompt">&gt;</span>
+              <input class="playground-input" id="homeExprInput" aria-label="算术表达式或赋值语句" type="text" value="${MD.escapeHtml(ui.homeExpr)}" placeholder="pos = init + rate * 60" autocomplete="off" spellcheck="false" />
             </div>
-            <span class="meta-label" id="playgroundMeta">实时编译可视化</span>
-          </div>
 
-          <div class="playground-canvas" id="playgroundCanvas"></div>
+            <div class="playground-tabs">
+              <div class="segmented" role="tablist">
+                <button class="segmented__item ${ui.homeStage === 'tokens' ? 'is-active' : ''}" data-hstage="tokens" type="button">词法流</button>
+                <button class="segmented__item ${ui.homeStage === 'trace' ? 'is-active' : ''}" data-hstage="trace" type="button">推演</button>
+                <button class="segmented__item ${ui.homeStage === 'ast' ? 'is-active' : ''}" data-hstage="ast" type="button">语法树</button>
+                <button class="segmented__item ${ui.homeStage === 'ir' ? 'is-active' : ''}" data-hstage="ir" type="button">三地址码</button>
+                <button class="segmented__item ${ui.homeStage === 'asm' ? 'is-active' : ''}" data-hstage="asm" type="button">目标指令</button>
+              </div>
+              <span class="meta-label" id="playgroundMeta">实时可视化</span>
+            </div>
+
+            <div class="playground-canvas" id="playgroundCanvas"></div>
           </section>
         </section>
+
         <section class="home-directory">
-          <header><h2>章节目录</h2><span>已掌握 ${stats.masteredKps} / ${stats.totalKps} 个考点</span></header>
+          <header class="home-directory__head">
+            <div class="row-inline">
+              <h2>章节目录</h2>
+              <span class="meta-label">已掌握 ${stats.masteredKps} / ${stats.totalKps}</span>
+            </div>
+            <button class="text-link" id="homeSyntaxLesson" type="button">例 5.17 语法分析全过程 ${ICON.arrowRight}</button>
+          </header>
           <div class="directory-grid">${directory}</div>
         </section>
       </div>
@@ -933,8 +960,11 @@
 
     document.getElementById('homeSyntaxLesson').onclick = openSyntaxLesson;
     document.getElementById('homeEnterStudyBtn').onclick = () => setView('knowledge');
-    document.getElementById('homeEnterFocusBtn').onclick = () => setView('focus');
-    document.getElementById('homeEnterPracticeBtn').onclick = () => setView('practice');
+    document.getElementById('homeEnterFocusBtn').onclick = () => { ui.practice = null; setView('focus'); };
+    const homeResumeBtn = document.getElementById('homeResumeBtn');
+    if (homeResumeBtn) homeResumeBtn.onclick = () => resumeLastPractice();
+    const homeResumeExamBtn = document.getElementById('homeResumeExamBtn');
+    if (homeResumeExamBtn) homeResumeExamBtn.onclick = () => setView('exams');
 
     const input = document.getElementById('homeExprInput');
     input.oninput = () => {
@@ -1028,25 +1058,22 @@
       sidebarGroupsHtml += '</div>';
     }
 
-    const r = 21;
-    const circ = 2 * Math.PI * r;
-    const offset = circ - (chPct / 100) * circ;
     const prevCh = chIndex > 0 ? CHAPTERS[chIndex - 1] : null;
     const nextCh = chIndex < CHAPTERS.length - 1 ? CHAPTERS[chIndex + 1] : null;
 
     appRoot.innerHTML = `
       <div class="page-wrap view-enter">
-        <label class="mobile-directory">课程目录
-          <select id="mobileChapter">${CHAPTERS.map((c) => `<option value="${c.id}" ${c.id === ch.id ? 'selected' : ''}>${MD.escapeHtml(c.title)}</option>`).join('')}</select>
+        <label class="mobile-directory">章节
+          <select class="field-select" id="mobileChapter">${CHAPTERS.map((c) => `<option value="${c.id}" ${c.id === ch.id ? 'selected' : ''}>${MD.escapeHtml(c.title)}</option>`).join('')}</select>
         </label>
         <div class="study-layout">
           <aside class="study-sidebar" aria-label="课程目录">
             <div class="sidebar-summary">
               <div class="sidebar-summary__row">
-                <span class="sidebar-summary__label">知识点掌握</span>
+                <span>考点掌握</span>
                 <span class="sidebar-summary__val">${s.masteredKps} / ${s.totalKps}</span>
               </div>
-              <div class="progress-line"><div class="progress-line__fill" style="width:${s.kpPct}%"></div></div>
+              <div class="progress-line"><div class="progress-line__fill progress-line__fill--ok" style="width:${s.kpPct}%"></div></div>
               ${hasResume ? `
                 <button class="sidebar-resume" id="sidebarResumeBtn" type="button">
                   <span>继续上次练习</span>
@@ -1058,22 +1085,13 @@
           </aside>
 
           <div class="study-main">
-            <section class="chapter-header" data-module="${MD.escapeHtml(ch.module || '')}">
+            <section class="chapter-header">
               <div class="chapter-header__top">
                 <div>
                   <h1 class="chapter-header__title">${MD.escapeHtml(ch.title)}</h1>
                   <p class="chapter-header__summary">${MD.escapeHtml(ch.summary || '')}</p>
                 </div>
-                <div class="ch-ring-box">
-                  <div class="mini-ring" title="本章掌握度">
-                    <svg viewBox="0 0 52 52">
-                      <circle class="mini-ring__bg" cx="26" cy="26" r="${r}" />
-                      <circle class="mini-ring__fg" cx="26" cy="26" r="${r}" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" />
-                    </svg>
-                    <div class="mini-ring__txt">${chPct}%</div>
-                  </div>
-                  <button class="btn btn--primary btn--sm" id="drillChapterBtn" type="button">练本章 (${chQs.length})</button>
-                </div>
+                <button class="btn btn--primary btn--sm" id="drillChapterBtn" type="button">练本章 (${chQs.length})</button>
               </div>
               <div class="chapter-header__bar">
                 <div class="segmented" role="tablist">
@@ -1081,7 +1099,11 @@
                   <button class="segmented__item ${ui.knowledgeFilter === 'core' ? 'is-active' : ''}" data-kp-filter="core" type="button">核心必考</button>
                   <button class="segmented__item ${ui.knowledgeFilter === 'unmastered' ? 'is-active' : ''}" data-kp-filter="unmastered" type="button">未掌握</button>
                 </div>
-                <span class="meta-label">考频：${MD.escapeHtml(ch.examWeight || '高')} · ${MD.escapeHtml(ch.module || '')}</span>
+                <div class="chapter-header__meter">
+                  <span class="meta-label">考频 ${MD.escapeHtml(ch.examWeight || '高')}</span>
+                  <div class="progress-line"><div class="progress-line__fill progress-line__fill--ok" id="chMasteryFill" style="width:${chPct}%"></div></div>
+                  <span class="meta-label mono" id="chMasteryTxt">${chMastered}/${allKps.length}</span>
+                </div>
               </div>
             </section>
 
@@ -1272,13 +1294,10 @@
     const pct = allKps.length ? Math.round((done / allKps.length) * 100) : 0;
     const statEl = appRoot.querySelector(`[data-select-ch="${chapterId}"] .chapter-nav-btn__stat`);
     if (statEl) statEl.textContent = `${done}/${allKps.length}`;
-    const ringTxt = appRoot.querySelector('.mini-ring__txt');
-    if (ringTxt) ringTxt.textContent = `${pct}%`;
-    const ringFg = appRoot.querySelector('.mini-ring__fg');
-    if (ringFg) {
-      const circ = 2 * Math.PI * 21;
-      ringFg.setAttribute('stroke-dashoffset', (circ - (pct / 100) * circ).toFixed(1));
-    }
+    const chTxt = document.getElementById('chMasteryTxt');
+    if (chTxt) chTxt.textContent = `${done}/${allKps.length}`;
+    const chFill = document.getElementById('chMasteryFill');
+    if (chFill) chFill.style.width = `${pct}%`;
     for (const kp of allKps) {
       const toc = appRoot.querySelector(`[data-scroll-kp="${kp.id}"]`);
       if (toc) toc.classList.toggle('is-mastered', store.masteredKps.includes(kp.id));
@@ -1374,7 +1393,54 @@
     );
   }
 
-  function renderExamFocus() {
+  function renderPracticeHub() {
+    subNav.classList.add('is-hidden');
+    subNavInner.innerHTML = '';
+
+    const tab = ui.practiceTab || 'focus';
+    const isAi = tab === 'ai';
+    const resumeSession = isAi ? store.lastAiPractice : store.lastPractice;
+    const hasResume = Boolean(resumeSession?.queue?.length);
+    const s = getStats();
+    const subText = tab === 'focus'
+      ? `按期末考纲整理 ${FOCUS_POOL.length} 题，已自动排除 ${FOCUS_EXCLUDED.size} 道不考题`
+      : tab === 'ai'
+        ? `根据课件改编的客观与填空题，已练 ${s.aiAnsweredQs} / ${AI_QUESTIONS.length}`
+        : `课程习题与历年真题，已练 ${s.answeredQs} / ${s.totalQs}`;
+
+    appRoot.innerHTML = `
+      <div class="page-wrap page-wrap--hub view-enter">
+        <header class="page-head">
+          <div>
+            <h1 class="page-head__title">刷题</h1>
+            <p class="page-head__sub">${subText}</p>
+          </div>
+          <div class="page-head__actions">
+            ${hasResume ? `<button class="btn btn--secondary btn--sm" id="hubResumeBtn" type="button">继续上次 (${resumeSession.index + 1}/${resumeSession.queue.length})</button>` : ''}
+            <div class="segmented" role="tablist" aria-label="刷题模块">
+              <button class="segmented__item ${tab === 'focus' ? 'is-active' : ''}" data-ptab="focus" type="button">考前重点</button>
+              <button class="segmented__item ${tab === 'bank' ? 'is-active' : ''}" data-ptab="bank" type="button">常规题库</button>
+              <button class="segmented__item ${tab === 'ai' ? 'is-active' : ''}" data-ptab="ai" type="button">AI 题库</button>
+            </div>
+          </div>
+        </header>
+        <div id="practiceTabBody" class="stack-lg"></div>
+      </div>
+    `;
+
+    const hubResume = document.getElementById('hubResumeBtn');
+    if (hubResume) hubResume.onclick = () => resumeLastPractice(null, resumeSession);
+    appRoot.querySelectorAll('[data-ptab]').forEach((btn) => {
+      btn.onclick = () => { ui.practiceTab = btn.dataset.ptab; renderPracticeHub(); };
+    });
+
+    const body = document.getElementById('practiceTabBody');
+    if (tab === 'focus') renderExamFocusBody(body);
+    else if (tab === 'ai') renderAiBankBody(body);
+    else renderPracticeBankBody(body);
+  }
+
+  function renderExamFocusBody(container) {
     const f = ui.focus;
     const pool = FOCUS_POOL;
     const answeredCount = pool.filter((q) => store.history[q.id]).length;
@@ -1388,21 +1454,12 @@
       .filter((q) => ['ch07', 'ch08', 'ch09'].includes(q.chapterId) && isBigQuestion(q))
       .map((q) => q.id);
     const ch19PdfIds = pool.filter((q) => (q.source || '').includes('ch01-ch9习题课')).map((q) => q.id);
-    const allExClassIds = pool.filter((q) => isExerciseClassQuestion(q)).map((q) => q.id);
     const filteredPoolIds = filterFocusQuestions(pool).map((q) => q.id);
 
-    subNav.classList.remove('is-hidden');
-    subNavInner.innerHTML = `
-      <h2 class="sub-bar__title">重点专练</h2>
-      <div class="sub-bar__controls">
-        <span class="meta-label">考纲范围 ${pool.length} 题 · 已练 ${answeredCount} 题 · 已排除 ${FOCUS_EXCLUDED.size} 题</span>
-      </div>
-    `;
-
     const groups = [...new Set(FOCUS_UNITS.map((u) => u.group))];
-    const sectionsHtml = groups.map((groupName) => {
+    const groupsHtml = groups.map((groupName) => {
       const units = FOCUS_UNITS.filter((u) => u.group === groupName);
-      const cards = units.map((u) => {
+      const rows = units.map((u) => {
         const allIds = pool.filter(u.match);
         const matched = filterFocusQuestions(allIds);
         const bigList = allIds.filter((q) =>
@@ -1410,133 +1467,128 @@
           (f.scope === 'all' || (f.scope === 'ai' ? isAiId(q.id) : !isAiId(q.id)))
         );
         const done = allIds.filter((q) => store.history[q.id]).length;
-        const wrong = allIds.filter((q) => store.wrongIds.includes(q.id)).length;
         const pct = allIds.length ? Math.round((done / allIds.length) * 100) : 0;
-        const tagsHtml = u.tags.map((t) =>
-          `<span class="focus-unit__tag ${t.hot ? 'focus-unit__tag--hot' : t.skip ? 'focus-unit__tag--skip' : ''}">${MD.escapeHtml(t.text)}</span>`
-        ).join('');
+        const idxNum = u.num.replace(/^UNIT\s*/i, '');
+        const outlineHtml = u.tags.map((t) => {
+          const text = MD.escapeHtml(t.text);
+          if (t.hot) return `<span class="unit-row__hot">${text}</span>`;
+          if (t.skip) return `<span class="unit-row__skip">${text}</span>`;
+          return text;
+        }).join(' · ');
         return `
-          <article class="card focus-unit ${u.core ? 'focus-unit--core' : ''}">
-            <div class="focus-unit__head">
-              <div>
-                <div class="focus-unit__num">${u.num}</div>
-                <h3 class="focus-unit__title">${MD.escapeHtml(u.title)}</h3>
+          <div class="unit-row ${u.core ? 'unit-row--core' : ''}">
+            <span class="unit-row__idx">${idxNum}</span>
+            <div class="unit-row__main">
+              <div class="unit-row__title-line">
+                <h3 class="unit-row__title">${MD.escapeHtml(u.title)}</h3>
+                ${u.core ? `<span class="badge badge--accent">${MD.escapeHtml(u.badge)}</span>` : ''}
               </div>
-              <span class="badge ${u.core ? 'badge--accent' : ''}">${MD.escapeHtml(u.badge)}</span>
+              <p class="unit-row__outline">${outlineHtml}</p>
             </div>
-            <p class="focus-unit__note">${MD.escapeHtml(u.note)}</p>
-            <div class="focus-unit__tags">${tagsHtml}</div>
-            <div class="progress-line"><div class="progress-line__fill" style="width:${pct}%"></div></div>
-            <div class="focus-unit__meta">
-              <span>已练 ${done} / ${allIds.length}（${pct}%）</span>
-              <span>大题 ${allIds.filter(isBigQuestion).length} · 错题 ${wrong}</span>
+            <div class="unit-row__progress">
+              <div class="progress-line"><div class="progress-line__fill progress-line__fill--ok" style="width:${pct}%"></div></div>
+              <div class="unit-row__counts"><span>${done}/${allIds.length} 已练</span><span>${allIds.filter(isBigQuestion).length} 大题</span></div>
             </div>
-            <div class="focus-unit__foot">
-              <button class="btn btn--primary btn--sm" data-focus-unit="${u.id}" type="button" ${matched.length ? '' : 'disabled'}>开始训练（${matched.length}）</button>
-              ${bigList.length ? `<button class="btn btn--secondary btn--sm" data-focus-big="${u.id}" type="button">只练大题（${bigList.length}）</button>` : ''}
-              <button class="btn btn--ghost btn--sm" data-focus-ch="${u.chapterId}" type="button">${ICON.book} 看考点</button>
+            <div class="unit-row__actions">
+              <button class="btn ${u.core ? 'btn--primary' : 'btn--secondary'} btn--sm" data-focus-unit="${u.id}" type="button" ${matched.length ? '' : 'disabled'}>练 ${matched.length} 题</button>
+              ${bigList.length ? `<button class="btn btn--ghost btn--sm" data-focus-big="${u.id}" type="button">大题</button>` : ''}
+              <button class="btn btn--ghost btn--sm" data-focus-ch="${u.chapterId}" type="button" title="查看对应章节知识点">考点</button>
             </div>
-          </article>
+          </div>
         `;
       }).join('');
-      return `<div class="focus-group-title">${MD.escapeHtml(groupName)}</div><div class="focus-grid">${cards}</div>`;
+      return `
+        <section class="unit-group">
+          <h2 class="section-label">${MD.escapeHtml(groupName)}</h2>
+          <div class="sheet sheet--flush">${rows}</div>
+        </section>
+      `;
     }).join('');
 
     const excludedRows = [...FOCUS_EXCLUDED.entries()].map(([id, meta]) => {
       const q = QUESTION_MAP.get(id);
       if (!q) return '';
-      const preview = q.stem.replace(/\s+/g, ' ').slice(0, 72);
+      const preview = q.stem.replace(/\s+/g, ' ').slice(0, 80);
       return `
-        <div class="focus-excluded__item">
+        <div class="excluded-item">
           <div>
             <span class="badge badge--wrong">${MD.escapeHtml(meta.section)}</span>
             <span class="meta-label"> ${MD.escapeHtml(meta.reason)}</span>
-            <div style="margin-top:4px;">${MD.escapeHtml(preview)}${q.stem.length > 72 ? '…' : ''}</div>
+            <div class="excluded-item__stem">${MD.escapeHtml(preview)}${q.stem.length > 80 ? '…' : ''}</div>
           </div>
-          <button class="btn btn--ghost btn--sm" data-focus-peek="${id}" type="button">仍要查看</button>
+          <button class="btn btn--ghost btn--sm" data-focus-peek="${id}" type="button">查看</button>
         </div>
       `;
     }).join('');
 
-    appRoot.innerHTML = `
-      <div class="page-wrap view-enter focus-stack">
-        <section class="card focus-hero" aria-labelledby="focusHeading">
-          <div class="focus-hero__top">
-            <div>
-              <h1 class="focus-hero__title" id="focusHeading">期末重点习题单元</h1>
-              <p class="focus-hero__desc">按群聊划定考纲整理：大题集中在文法自动机、LL(1)、SLR、LR(0)、LR(1)、LALR，以及第 7 章及之后的中间代码生成、存储分配、代码优化与目标代码生成综合题。已自动排除课上未讲的算符优先级与大纲划掉的 6.6、6.8 两节。</p>
-            </div>
-            <div class="focus-hero__stats">
-              <div><strong>${answeredCount}/${pool.length}</strong><span>已练（${poolPct}%）</span></div>
-              <div><strong>${coreBigIds.length}</strong><span>核心大题</span></div>
-              <div><strong>${wrongCount}</strong><span>待攻错题</span></div>
-            </div>
+    container.innerHTML = `
+      <section class="sheet focus-summary">
+        <div class="focus-summary__top">
+          <p class="focus-summary__desc">大题集中在文法自动机、LL(1)、SLR、LR(0)、LR(1)、LALR，以及第 7 章及之后的中间代码生成、存储分配、代码优化与目标代码生成综合题。</p>
+          <span class="focus-summary__stat">已练 ${answeredCount}/${pool.length} · ${poolPct}% · 错题 ${wrongCount}</span>
+        </div>
+        <div class="progress-line"><div class="progress-line__fill progress-line__fill--ok" style="width:${poolPct}%"></div></div>
+        <div class="focus-summary__bar">
+          <div class="row-inline">
+            <button class="btn btn--primary btn--sm" id="focusCoreBigBtn" type="button">核心大题 (${coreBigIds.length})</button>
+            <button class="btn btn--secondary btn--sm" id="focusCh7BigBtn" type="button">第 7–10 章大题 (${ch7PlusBigIds.length})</button>
+            <button class="btn btn--secondary btn--sm" id="focusFilteredBtn" type="button" ${filteredPoolIds.length ? '' : 'disabled'}>随机 20 题</button>
+            ${ch19PdfIds.length ? `<button class="text-link" id="focusCh19Btn" type="button">ch01-ch9习题课 (${ch19PdfIds.length})</button>` : ''}
           </div>
-          <div class="progress-line"><div class="progress-line__fill" style="width:${poolPct}%"></div></div>
-          <div class="focus-presets">
-            <button class="btn btn--primary btn--sm" id="focusCoreBigBtn" type="button">核心大题全练（${coreBigIds.length} 题）</button>
-            <button class="btn btn--secondary btn--sm" id="focusCh7BigBtn" type="button">第 7–10 章综合大题（${ch7PlusBigIds.length} 题）</button>
-            <button class="btn btn--secondary btn--sm" id="focusExClassBtn" type="button">习题课与专项（${allExClassIds.length} 题）</button>
-            ${ch19PdfIds.length ? `<button class="btn btn--ghost btn--sm" id="focusCh19Btn" type="button">ch01-ch9习题课原题（${ch19PdfIds.length} 题）</button>` : ''}
-            <button class="btn btn--ghost btn--sm" id="focusFilteredBtn" type="button" ${filteredPoolIds.length ? '' : 'disabled'}>随机抽 20 题（当前命中 ${filteredPoolIds.length}）</button>
+          <div class="row-inline">
+            <select class="field-select" id="focusKindSel" aria-label="按题型筛选">
+              <option value="all" ${f.kind === 'all' ? 'selected' : ''}>全部题型</option>
+              <option value="big" ${f.kind === 'big' ? 'selected' : ''}>仅大题</option>
+              <option value="obj" ${f.kind === 'obj' ? 'selected' : ''}>仅客观与填空</option>
+            </select>
+            <select class="field-select" id="focusScopeSel" aria-label="按题库来源筛选">
+              <option value="all" ${f.scope === 'all' ? 'selected' : ''}>全部来源</option>
+              <option value="core" ${f.scope === 'core' ? 'selected' : ''}>仅原题库</option>
+              <option value="ai" ${f.scope === 'ai' ? 'selected' : ''}>仅 AI 题</option>
+            </select>
+            <select class="field-select" id="focusStatusSel" aria-label="按作答状态筛选">
+              <option value="all" ${f.status === 'all' ? 'selected' : ''}>全部状态</option>
+              <option value="unanswered" ${f.status === 'unanswered' ? 'selected' : ''}>仅未做</option>
+              <option value="wrong" ${f.status === 'wrong' ? 'selected' : ''}>仅错题</option>
+            </select>
           </div>
-          <div class="focus-filters">
-            <label>题型
-              <select id="focusKindSel">
-                <option value="all" ${f.kind === 'all' ? 'selected' : ''}>全部题型</option>
-                <option value="big" ${f.kind === 'big' ? 'selected' : ''}>仅大题（计算/简答）</option>
-                <option value="obj" ${f.kind === 'obj' ? 'selected' : ''}>仅客观与填空</option>
-              </select>
-            </label>
-            <label>题库来源
-              <select id="focusScopeSel">
-                <option value="all" ${f.scope === 'all' ? 'selected' : ''}>全部（原题库 + AI）</option>
-                <option value="core" ${f.scope === 'core' ? 'selected' : ''}>仅原题库（含真题/习题课）</option>
-                <option value="ai" ${f.scope === 'ai' ? 'selected' : ''}>仅 AI 补充题</option>
-              </select>
-            </label>
-            <label>状态
-              <select id="focusStatusSel">
-                <option value="all" ${f.status === 'all' ? 'selected' : ''}>全部题目</option>
-                <option value="unanswered" ${f.status === 'unanswered' ? 'selected' : ''}>仅未做</option>
-                <option value="wrong" ${f.status === 'wrong' ? 'selected' : ''}>仅错题</option>
-              </select>
-            </label>
-          </div>
-        </section>
+        </div>
+      </section>
 
-        ${sectionsHtml}
+      ${groupsHtml}
 
-        <section class="card focus-excluded">
-          <details>
-            <summary>已按老师说明自动排除的题目（${FOCUS_EXCLUDED.size} 题，保留在完整题库中）· 另有 ${FOCUS_PARTIAL_NOTES.size} 题含局部跳过提示</summary>
-            <p class="focus-unit__note" style="margin-top:10px;">排除范围：算符优先级 1 题、6.6 非递归预测分析过程翻译 3 题、6.8 L-属性定义的自底向上翻译 3 题。综合题 q-ch05-041（仅第 5 问算符优先可跳过）与 q-ch06-012（仅选项 D 涉及 6.8）保留在对应单元中并附顶部提示。</p>
-            <div class="focus-excluded__list">${excludedRows}</div>
-          </details>
-        </section>
+      <div class="sheet sheet--flush">
+        <details class="disclosure">
+          <summary>
+            <span>已按考纲排除的题目 (${FOCUS_EXCLUDED.size})</span>
+            <span class="meta-label">算符优先 · 6.6 · 6.8，另含 ${FOCUS_PARTIAL_NOTES.size} 题局部提示</span>
+          </summary>
+          <div class="disclosure__body">
+            <p class="focus-summary__desc">排除题目仍保留在完整题库中。综合题 q-ch05-041 仅第 5 问算符优先可跳过，q-ch06-012 仅选项 D 涉及 6.8，两题保留训练并在作答页显示提示。</p>
+            <div>${excludedRows}</div>
+          </div>
+        </details>
       </div>
     `;
 
-    document.getElementById('focusKindSel').onchange = (e) => { ui.focus.kind = e.target.value; renderExamFocus(); };
-    document.getElementById('focusScopeSel').onchange = (e) => { ui.focus.scope = e.target.value; renderExamFocus(); };
-    document.getElementById('focusStatusSel').onchange = (e) => { ui.focus.status = e.target.value; renderExamFocus(); };
+    document.getElementById('focusKindSel').onchange = (e) => { ui.focus.kind = e.target.value; renderPracticeHub(); };
+    document.getElementById('focusScopeSel').onchange = (e) => { ui.focus.scope = e.target.value; renderPracticeHub(); };
+    document.getElementById('focusStatusSel').onchange = (e) => { ui.focus.status = e.target.value; renderPracticeHub(); };
 
     document.getElementById('focusCoreBigBtn').onclick = () => startPracticeSession('核心大题全练', 'focus', coreBigIds);
     document.getElementById('focusCh7BigBtn').onclick = () => startPracticeSession('第 7–10 章综合大题', 'focus', ch7PlusBigIds);
-    document.getElementById('focusExClassBtn').onclick = () => startPracticeSession('习题课与重点专项', 'focus', allExClassIds);
     const ch19Btn = document.getElementById('focusCh19Btn');
     if (ch19Btn) ch19Btn.onclick = () => startPracticeSession('ch01-ch9习题课原题', 'focus', ch19PdfIds);
     document.getElementById('focusFilteredBtn').onclick = () => startPracticeSession('考前重点随机 20 题', 'focus', shuffleArray(filteredPoolIds).slice(0, 20));
 
-    appRoot.querySelectorAll('[data-focus-unit]').forEach((btn) => {
+    container.querySelectorAll('[data-focus-unit]').forEach((btn) => {
       btn.onclick = () => {
         const unit = FOCUS_UNITS.find((u) => u.id === btn.dataset.focusUnit);
         if (!unit) return;
-        const ids = filterFocusQuestions(pool.filter(unit.match)).map((q) => q.id);
-        startPracticeSession(unit.title, 'focus', ids);
+        startPracticeSession(unit.title, 'focus', filterFocusQuestions(pool.filter(unit.match)).map((q) => q.id));
       };
     });
-    appRoot.querySelectorAll('[data-focus-big]').forEach((btn) => {
+    container.querySelectorAll('[data-focus-big]').forEach((btn) => {
       btn.onclick = () => {
         const unit = FOCUS_UNITS.find((u) => u.id === btn.dataset.focusBig);
         if (!unit) return;
@@ -1548,7 +1600,7 @@
         startPracticeSession(unit.title + ' · 大题', 'focus', ids);
       };
     });
-    appRoot.querySelectorAll('[data-focus-ch]').forEach((btn) => {
+    container.querySelectorAll('[data-focus-ch]').forEach((btn) => {
       btn.onclick = () => {
         ui.knowledgeChapterId = store.lastChapterId = btn.dataset.focusCh;
         ui.knowledgeFilter = 'all';
@@ -1556,7 +1608,7 @@
         setView('knowledge');
       };
     });
-    appRoot.querySelectorAll('[data-focus-peek]').forEach((btn) => {
+    container.querySelectorAll('[data-focus-peek]').forEach((btn) => {
       btn.onclick = () => startPracticeSession('已排除考点预览', 'focus', [btn.dataset.focusPeek], true);
     });
   }
@@ -1580,12 +1632,12 @@
     const position = ui.practice && ui.practice.learningPosition;
     ui.practice = null;
     if (!position) {
-      const target = mode === 'focus' ? 'focus'
-        : mode === 'exam-focus' ? 'exams'
-        : mode === 'ai-bank' ? 'ai-bank'
-        : (mode === 'favorites' || mode === 'single') ? 'notebook'
-        : 'practice';
-      setView(target);
+      if (mode === 'exam-focus' || mode === 'exam-practice') { setView('exams'); return; }
+      if (mode === 'favorites' || mode === 'single') { setView('notebook'); return; }
+      if (mode === 'focus') ui.practiceTab = 'focus';
+      else if (mode === 'ai-bank') ui.practiceTab = 'ai';
+      else ui.practiceTab = 'bank';
+      setView('practice');
       return;
     }
     ui.knowledgeChapterId = position.chapterId;
@@ -1618,7 +1670,7 @@
       learningPosition: captureLearningPosition(trigger)
     };
     persistPracticeSession();
-    setView(mode === 'quiz' || mode === 'ai-bank' || mode === 'focus' ? mode : 'practice');
+    setView(mode === 'quiz' ? 'quiz' : mode === 'ai-bank' ? 'ai-bank' : mode === 'focus' ? 'focus' : 'practice');
   }
 
   function resumeLastPractice(trigger, lp = store.lastPractice) {
@@ -1637,50 +1689,37 @@
       learningPosition: captureLearningPosition(trigger)
     };
     const mode = ui.practice.mode;
-    setView(mode === 'quiz' || mode === 'ai-bank' || mode === 'focus' ? mode : 'practice');
+    setView(mode === 'quiz' ? 'quiz' : mode === 'ai-bank' ? 'ai-bank' : mode === 'focus' ? 'focus' : 'practice');
   }
 
-  function renderPractice() {
-    if (!ui.practice || ui.practice.mode === 'ai-bank' || ui.practice.mode === 'focus') renderPracticeLauncher();
-    else renderPracticeRunner();
-  }
-
-  function renderAiBank() {
-    subNav.classList.add('is-hidden');
+  function renderAiBankBody(container) {
     const filters = ui.aiBank;
     const types = QUESTION_TYPES.filter((t) => AI_QUESTIONS.some((q) => q.type === t));
     if (filters.type !== 'all' && !types.includes(filters.type)) filters.type = 'all';
     const options = (entries, selected) => entries.map(([value, label]) =>
       `<option value="${MD.escapeHtml(value)}"${String(selected) === value ? ' selected' : ''}>${MD.escapeHtml(label)}</option>`
     ).join('');
-    const chapters = [['foundations', '第 1–2 章'], ['all', '全部章节'],
+    const chapters = [['all', '全部章节'], ['foundations', '第 1–2 章'],
       ...CHAPTERS.map((chapter) => [chapter.id, chapter.title])];
-    const answered = AI_QUESTIONS.filter((q) => store.history[q.id]).length;
-    const hasResume = store.lastAiPractice?.queue.length;
+    const hasResume = Boolean(store.lastAiPractice?.queue?.length);
 
-    appRoot.innerHTML = `
-      <div class="page-wrap view-enter">
-        <section class="card ai-bank" aria-labelledby="aiBankHeading">
-          <div>
-            <h1 id="aiBankHeading">AI 题库</h1>
-            <p>根据课件改编的客观题 · 已练 ${answered} / ${AI_QUESTIONS.length}</p>
+    container.innerHTML = `
+      <form class="sheet sheet--padded stack-md" id="aiBankForm">
+        <div class="ai-filters">
+          <label class="field-stack">章节<select class="field-select" name="chapter">${options(chapters, filters.chapter)}</select></label>
+          <label class="field-stack">出处<select class="field-select" name="source"><option value="">全部出处</option>${sourceOptions(aiSources, filters.source)}</select></label>
+          <label class="field-stack">题型<select class="field-select" name="type">${options([['all', '全部题型'], ...types.map((type) => [type, type])], filters.type)}</select></label>
+          <label class="field-stack">范围<select class="field-select" name="status">${options([['all', '全部题目'], ['unanswered', '未练题目'], ['wrong', '错题重练'], ['favorites', '我的收藏']], filters.status)}</select></label>
+          <label class="field-stack">每组题数<select class="field-select" name="count">${options([['15', '15 题'], ['25', '25 题'], ['all', '全部']], filters.count)}</select></label>
+        </div>
+        <div class="row-between">
+          <span class="meta-label" id="aiBankMatches" role="status"></span>
+          <div class="row-inline">
+            ${hasResume ? '<button class="btn btn--secondary btn--sm" id="resumeAiBankBtn" type="button">继续上次</button>' : ''}
+            <button class="btn btn--primary" id="startAiBankBtn" type="submit">开始随机练习</button>
           </div>
-          <form id="aiBankForm">
-            <div class="ai-bank__filters">
-              <label>章节<select name="chapter">${options(chapters, filters.chapter)}</select></label>
-              <label>出处<select name="source"><option value="">全部出处</option>${sourceOptions(aiSources, filters.source)}</select></label>
-              <label>题型<select name="type">${options([['all', '全部题型'], ...types.map((type) => [type, type])], filters.type)}</select></label>
-              <label>范围<select name="status">${options([['all', '全部题目'], ['unanswered', '未练题目'], ['wrong', '错题重练'], ['favorites', '我的收藏']], filters.status)}</select></label>
-              <label>每组题数<select name="count">${options([['15', '15 题'], ['25', '25 题'], ['all', '全部']], filters.count)}</select></label>
-            </div>
-            <div class="ai-bank__actions">
-              <button class="btn btn--primary" id="startAiBankBtn" type="submit">随机练习</button>
-              ${hasResume ? '<button class="btn btn--secondary" id="resumeAiBankBtn" type="button">继续上次</button>' : ''}
-              <span class="meta-label" id="aiBankMatches" role="status"></span>
-            </div>
-          </form>
-        </section>
-      </div>
+        </div>
+      </form>
     `;
 
     const form = document.getElementById('aiBankForm');
@@ -1697,7 +1736,7 @@
         (filters.status !== 'wrong' || store.wrongIds.includes(q.id)) &&
         (filters.status !== 'favorites' || store.favorites.includes(q.id))
       );
-      document.getElementById('aiBankMatches').textContent = matches.length ? `符合条件 ${matches.length} 题` : '当前条件下暂无题目';
+      document.getElementById('aiBankMatches').textContent = matches.length ? `命中 ${matches.length} 题` : '当前条件下暂无题目';
       document.getElementById('startAiBankBtn').disabled = matches.length === 0;
     };
     form.onchange = updateMatches;
@@ -1713,22 +1752,9 @@
     updateMatches();
   }
 
-  function renderPracticeLauncher() {
+  function renderPracticeBankBody(container) {
     const s = getStats();
     const unansweredIds = QUESTIONS.filter((q) => !store.history[q.id]).map((q) => q.id);
-    const hasResume = store.lastPractice && store.lastPractice.queue && store.lastPractice.queue.length > 0;
-
-    subNav.classList.remove('is-hidden');
-    subNavInner.innerHTML = `
-      <h2 class="sub-bar__title">巩固练习</h2>
-      <div class="sub-bar__controls">
-        <span class="meta-label">已练 ${s.answeredQs}/${s.totalQs} 题</span>
-        ${hasResume ? `<button class="btn btn--primary btn--sm" id="launcherResumeBtn" type="button">继续上次 (${store.lastPractice.index + 1}/${store.lastPractice.queue.length})</button>` : ''}
-      </div>
-    `;
-    const rBtn = document.getElementById('launcherResumeBtn');
-    if (rBtn) rBtn.onclick = () => resumeLastPractice();
-
     const cb = ui.customBuilder;
     const matchedCustom = QUESTIONS.filter((q) => {
       if (!cb.chapters.includes(q.chapterId)) return false;
@@ -1737,113 +1763,105 @@
       return true;
     });
 
-    appRoot.innerHTML = `
-      <div class="page-wrap view-enter">
-        <form class="card source-practice" id="sourcePracticeForm" aria-labelledby="sourceHeading">
-          <div>
-            <h2 class="mode-card__title" id="sourceHeading">按出处做题</h2>
-            <p class="mode-card__desc" id="sourcePracticeStatus" role="status"></p>
-          </div>
-          <select id="practiceSource" aria-label="选择题目出处" required>
-            <option value="">选择题目出处</option>
-          </select>
-          <label class="source-practice__filter">练习范围
-            <select id="sourceScope">
-              <option value="all">全部题目</option>
-              <option value="unanswered">只练未做题</option>
-              <option value="wrong">只练错题</option>
-            </select>
-          </label>
-          <button class="btn btn--primary" id="startSourceBtn" type="submit" disabled>开始练习</button>
-        </form>
-        <div class="mode-grid">
-          <button class="mode-card" id="modeSeqBtn" type="button">
-            <h3 class="mode-card__title">按章节顺序</h3>
-            <p class="mode-card__desc">按第 1 章至第 9 章顺序练习全部题目</p>
-            <span class="mode-card__count">${QUESTIONS.length} 题</span>
-          </button>
-          <button class="mode-card" id="modeRandBtn" type="button">
-            <h3 class="mode-card__title">随机抽题</h3>
-            <p class="mode-card__desc">跨章节随机抽取 25 题进行自测</p>
-            <span class="mode-card__count">25 题</span>
-          </button>
-          <button class="mode-card" id="modeUnansBtn" type="button">
-            <h3 class="mode-card__title">未做题目</h3>
-            <p class="mode-card__desc">仅练习尚未作答的题目</p>
-            <span class="mode-card__count">${unansweredIds.length} 题</span>
-          </button>
-          <button class="mode-card" id="modeWrongBtn" type="button">
-            <h3 class="mode-card__title">错题重练</h3>
-            <p class="mode-card__desc">集中复习答错与未掌握的题目</p>
-            <span class="mode-card__count">${s.wrong} 题</span>
-          </button>
-          <button class="mode-card" id="modeBigBtn" type="button">
-            <h3 class="mode-card__title">计算与构造题</h3>
-            <p class="mode-card__desc">自动机转换、LL(1)、LR 分析表与中间代码推导</p>
-            <span class="mode-card__count">${QUESTIONS.filter((q) => q.type === '计算与构造题').length} 题</span>
-          </button>
-          <button class="mode-card" id="modeStudyBtn" type="button">
-            <h3 class="mode-card__title">解析浏览</h3>
-            <p class="mode-card__desc">直接展开标准答案与解析，方便快速核对思路</p>
-            <span class="mode-card__count">${QUESTIONS.length} 题</span>
-          </button>
+    container.innerHTML = `
+      <div class="mode-grid">
+        <button class="mode-card" id="modeSeqBtn" type="button">
+          <div class="mode-card__top"><h3 class="mode-card__title">按章节顺序</h3><span class="mode-card__count">${QUESTIONS.length}</span></div>
+          <p class="mode-card__desc">按第 1 章至第 9 章顺序练习全部题目</p>
+        </button>
+        <button class="mode-card" id="modeRandBtn" type="button">
+          <div class="mode-card__top"><h3 class="mode-card__title">随机抽题</h3><span class="mode-card__count">25</span></div>
+          <p class="mode-card__desc">跨章节随机抽取 25 题进行自测</p>
+        </button>
+        <button class="mode-card" id="modeUnansBtn" type="button">
+          <div class="mode-card__top"><h3 class="mode-card__title">未做题目</h3><span class="mode-card__count">${unansweredIds.length}</span></div>
+          <p class="mode-card__desc">仅练习尚未作答的题目</p>
+        </button>
+        <button class="mode-card" id="modeWrongBtn" type="button">
+          <div class="mode-card__top"><h3 class="mode-card__title">错题重练</h3><span class="mode-card__count">${s.wrong}</span></div>
+          <p class="mode-card__desc">集中攻克答错与未掌握的原题库题目</p>
+        </button>
+        <button class="mode-card" id="modeBigBtn" type="button">
+          <div class="mode-card__top"><h3 class="mode-card__title">计算与构造题</h3><span class="mode-card__count">${QUESTIONS.filter((q) => q.type === '计算与构造题').length}</span></div>
+          <p class="mode-card__desc">自动机转换、LL(1)、LR 分析表与中间代码推导</p>
+        </button>
+        <button class="mode-card" id="modeStudyBtn" type="button">
+          <div class="mode-card__top"><h3 class="mode-card__title">解析浏览</h3><span class="mode-card__count">${QUESTIONS.length}</span></div>
+          <p class="mode-card__desc">只读展开标准答案与解析，快速核对思路</p>
+        </button>
+      </div>
+
+      <form class="sheet source-bar" id="sourcePracticeForm" aria-labelledby="sourceHeading">
+        <div class="source-bar__head">
+          <h2 class="source-bar__title" id="sourceHeading">按出处做题</h2>
+          <span class="meta-label" id="sourcePracticeStatus" role="status"></span>
         </div>
+        <select class="field-select" id="practiceSource" aria-label="选择题目出处" required>
+          <option value="">选择试卷、作业或课件</option>
+        </select>
+        <select class="field-select" id="sourceScope" aria-label="练习范围">
+          <option value="all">全部题目</option>
+          <option value="unanswered">只练未做</option>
+          <option value="wrong">只练错题</option>
+        </select>
+        <button class="btn btn--primary" id="startSourceBtn" type="submit" disabled>开始练习</button>
+      </form>
 
-        <section class="card" style="display:flex;flex-direction:column;gap:16px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-            <h3 style="font-size:16px;font-weight:600;margin:0;">自定义组合练习</h3>
+      <div class="sheet sheet--flush">
+        <details class="disclosure" id="customBuilderDisclosure" ${ui.customOpen ? 'open' : ''}>
+          <summary>
+            <span>自定义组合练习</span>
             <span class="meta-label">已命中 ${matchedCustom.length} 题</span>
-          </div>
+          </summary>
+          <div class="disclosure__body">
+            <div class="stack-sm">
+              <div class="row-inline">
+                <span class="section-label">章节</span>
+                <button class="text-link" id="cbAllChBtn" type="button">全选</button>
+                <button class="text-link" id="cbNoneChBtn" type="button">清空</button>
+              </div>
+              <div class="chip-group">
+                ${CHAPTERS.map((c) => `
+                  <button class="chip ${cb.chapters.includes(c.id) ? 'is-selected' : ''}" data-cb-ch="${c.id}" type="button">
+                    <span class="mono">${String(c.number).padStart(2, '0')}</span> ${MD.escapeHtml(c.title.replace(/^第\d+章\s*/, ''))}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
 
-          <div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;display:flex;align-items:center;gap:8px;">
-              <span>章节</span>
-              <button class="btn btn--ghost btn--sm" id="cbAllChBtn" type="button">全选</button>
-              <button class="btn btn--ghost btn--sm" id="cbNoneChBtn" type="button">清空</button>
+            <div class="stack-sm">
+              <span class="section-label">题型</span>
+              <div class="chip-group">
+                ${QUESTION_TYPES.map((t) => `
+                  <button class="chip ${cb.types.includes(t) ? 'is-selected' : ''}" data-cb-type="${t}" type="button">
+                    ${t} <span class="mono">${QUESTIONS.filter((q) => q.type === t).length}</span>
+                  </button>
+                `).join('')}
+              </div>
             </div>
-            <div class="chip-group">
-              ${CHAPTERS.map((c) => `
-                <button class="chip ${cb.chapters.includes(c.id) ? 'is-selected' : ''}" data-cb-ch="${c.id}" type="button">
-                  <span class="mono">${String(c.number).padStart(2, '0')}</span> ${MD.escapeHtml(c.title.replace(/^第\d+章\s*/, ''))}
-                </button>
-              `).join('')}
-            </div>
-          </div>
 
-          <div>
-            <div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px;">题型</div>
-            <div class="chip-group">
-              ${QUESTION_TYPES.map((t) => `
-                <button class="chip ${cb.types.includes(t) ? 'is-selected' : ''}" data-cb-type="${t}" type="button">
-                  ${t} <span class="mono">${QUESTIONS.filter((q) => q.type === t).length}</span>
-                </button>
-              `).join('')}
+            <div class="row-between">
+              <div class="row-inline">
+                <label class="field-label">题量
+                  <select class="field-select" id="cbCountSel">
+                    <option value="10" ${cb.count === 10 ? 'selected' : ''}>10</option>
+                    <option value="25" ${cb.count === 25 ? 'selected' : ''}>25</option>
+                    <option value="50" ${cb.count === 50 ? 'selected' : ''}>50</option>
+                    <option value="999" ${cb.count === 999 ? 'selected' : ''}>全部</option>
+                  </select>
+                </label>
+                <label class="field-check"><input type="checkbox" id="cbShuffleChk" ${cb.shuffle ? 'checked' : ''} /> 随机排序</label>
+                <label class="field-check"><input type="checkbox" id="cbUnansChk" ${cb.onlyUnanswered ? 'checked' : ''} /> 仅未做</label>
+              </div>
+              <button class="btn btn--primary" id="cbLaunchBtn" type="button" ${matchedCustom.length ? '' : 'disabled'}>开始练习 (${matchedCustom.length})</button>
             </div>
           </div>
-
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:12px;border-top:1px solid var(--border-subtle);">
-            <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);">
-              <label style="display:inline-flex;align-items:center;gap:6px;">
-                题量
-                <select id="cbCountSel" style="height:30px;padding:0 8px;border-radius:6px;border:1px solid var(--border-strong);background:var(--bg-surface);">
-                  <option value="10" ${cb.count === 10 ? 'selected' : ''}>10</option>
-                  <option value="25" ${cb.count === 25 ? 'selected' : ''}>25</option>
-                  <option value="50" ${cb.count === 50 ? 'selected' : ''}>50</option>
-                  <option value="999" ${cb.count === 999 ? 'selected' : ''}>全部</option>
-                </select>
-              </label>
-              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-                <input type="checkbox" id="cbShuffleChk" ${cb.shuffle ? 'checked' : ''} /> 随机排序
-              </label>
-              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-                <input type="checkbox" id="cbUnansChk" ${cb.onlyUnanswered ? 'checked' : ''} /> 仅未做题
-              </label>
-            </div>
-            <button class="btn btn--primary" id="cbLaunchBtn" type="button" ${matchedCustom.length ? '' : 'disabled'}>开始练习</button>
-          </div>
-        </section>
+        </details>
       </div>
     `;
+
+    const disc = document.getElementById('customBuilderDisclosure');
+    disc.ontoggle = () => { ui.customOpen = disc.open; };
 
     const sourceSelect = document.getElementById('practiceSource');
     const sourceFilter = document.getElementById('sourceScope');
@@ -1853,15 +1871,11 @@
       ui.practiceSource = sourceSelect.value;
       const count = availableSources.get(ui.practiceSource)?.size || 0;
       document.getElementById('startSourceBtn').disabled = count === 0;
-      let status = '选一份试卷、作业或课件，集中练习其中的题目。';
+      let status = '选一份试卷、作业或课件集中练习';
       if (ui.practiceSource) {
-        if (ui.sourceScope === 'wrong') {
-          status = count ? `该出处有 ${count} 道题在错题本中。` : '错题本中暂无该出处的题目。';
-        } else if (ui.sourceScope === 'unanswered') {
-          status = count ? `该出处还有 ${count} 道未做题。` : '该出处的题目已全部做过。';
-        } else {
-          status = `该出处共 ${count} 道题。`;
-        }
+        if (ui.sourceScope === 'wrong') status = count ? `错题 ${count} 道` : '暂无错题';
+        else if (ui.sourceScope === 'unanswered') status = count ? `未做 ${count} 道` : '已全部做过';
+        else status = `共 ${count} 道题`;
       }
       document.getElementById('sourcePracticeStatus').textContent = status;
     }
@@ -1870,18 +1884,17 @@
       availableSources = practiceSources;
       if (ui.sourceScope !== 'all') {
         const wrongIds = new Set(store.wrongIds);
-        const matches = ui.sourceScope === 'wrong' ? id => wrongIds.has(id) : id => !store.history[id];
+        const matches = ui.sourceScope === 'wrong' ? (id) => wrongIds.has(id) : (id) => !store.history[id];
         availableSources = new Map();
-        for (const [name, ids] of practiceSources) {
-          availableSources.set(name, new Set([...ids].filter(matches)));
-        }
+        for (const [name, ids] of practiceSources) availableSources.set(name, new Set([...ids].filter(matches)));
       }
-      sourceSelect.innerHTML = '<option value="">选择题目出处</option>' + sourceOptions(availableSources, ui.practiceSource);
+      sourceSelect.innerHTML = '<option value="">选择试卷、作业或课件</option>' + sourceOptions(availableSources, ui.practiceSource);
       updateSourceStatus();
     }
     sourceSelect.onchange = updateSourceStatus;
     sourceFilter.onchange = updateSourceOptions;
     updateSourceOptions();
+
     document.getElementById('sourcePracticeForm').onsubmit = (event) => {
       event.preventDefault();
       const ids = availableSources.get(ui.practiceSource);
@@ -1897,25 +1910,27 @@
     document.getElementById('modeBigBtn').onclick = () => startPracticeSession('计算与构造题', 'type', QUESTIONS.filter((q) => q.type === '计算与构造题').map((q) => q.id));
     document.getElementById('modeStudyBtn').onclick = () => startPracticeSession('解析浏览', 'study', QUESTIONS.map((q) => q.id), true);
 
-    document.getElementById('cbAllChBtn').onclick = () => { cb.chapters = CHAPTERS.map((c) => c.id); renderPracticeLauncher(); };
-    document.getElementById('cbNoneChBtn').onclick = () => { cb.chapters = []; renderPracticeLauncher(); };
-    appRoot.querySelectorAll('[data-cb-ch]').forEach((btn) => {
+    document.getElementById('cbAllChBtn').onclick = () => { cb.chapters = CHAPTERS.map((c) => c.id); ui.customOpen = true; renderPracticeBankBody(container); };
+    document.getElementById('cbNoneChBtn').onclick = () => { cb.chapters = []; ui.customOpen = true; renderPracticeBankBody(container); };
+    container.querySelectorAll('[data-cb-ch]').forEach((btn) => {
       btn.onclick = () => {
         const id = btn.dataset.cbCh;
         cb.chapters = cb.chapters.includes(id) ? cb.chapters.filter((x) => x !== id) : [...cb.chapters, id];
-        renderPracticeLauncher();
+        ui.customOpen = true;
+        renderPracticeBankBody(container);
       };
     });
-    appRoot.querySelectorAll('[data-cb-type]').forEach((btn) => {
+    container.querySelectorAll('[data-cb-type]').forEach((btn) => {
       btn.onclick = () => {
         const t = btn.dataset.cbType;
         cb.types = cb.types.includes(t) ? cb.types.filter((x) => x !== t) : [...cb.types, t];
-        renderPracticeLauncher();
+        ui.customOpen = true;
+        renderPracticeBankBody(container);
       };
     });
     document.getElementById('cbCountSel').onchange = (e) => { cb.count = Number(e.target.value); };
     document.getElementById('cbShuffleChk').onchange = (e) => { cb.shuffle = e.target.checked; };
-    document.getElementById('cbUnansChk').onchange = (e) => { cb.onlyUnanswered = e.target.checked; renderPracticeLauncher(); };
+    document.getElementById('cbUnansChk').onchange = (e) => { cb.onlyUnanswered = e.target.checked; ui.customOpen = true; renderPracticeBankBody(container); };
     document.getElementById('cbLaunchBtn').onclick = () => {
       let ids = matchedCustom.map((q) => q.id);
       if (cb.shuffle) ids = shuffleArray(ids);
@@ -1938,18 +1953,18 @@
 
     subNav.classList.remove('is-hidden');
     subNavInner.innerHTML = `
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div class="sub-bar__left">
         <button class="btn btn--ghost btn--sm" id="exitPracticeBtn" type="button">${ICON.arrowLeft} ${p.learningPosition ? '返回学习' : '返回'}</button>
         <span class="sub-bar__title">${isQuiz ? '随堂测 · ' : ''}${MD.escapeHtml(p.title)}</span>
         <span class="meta-label mono">${p.index + 1} / ${p.queue.length}</span>
       </div>
       <div class="sub-bar__controls">
-        ${isQuiz ? `${Object.keys(p.answers || {}).length ? '<button class="btn btn--secondary btn--sm" id="resetQuizBtn" type="button">重做本组</button>' : ''}<button class="btn btn--primary btn--sm" id="openFullPracticeBtn" type="button">进入全屏专练</button>` : `
+        ${isQuiz ? `${Object.keys(p.answers || {}).length ? '<button class="btn btn--secondary btn--sm" id="resetQuizBtn" type="button">重做本组</button>' : ''}<button class="btn btn--primary btn--sm" id="openFullPracticeBtn" type="button">进入专练</button>` : `
         <div class="segmented">
           <button class="segmented__item ${!p.studyMode ? 'is-active' : ''}" id="modePracticeSeg" type="button">作答</button>
           <button class="segmented__item ${p.studyMode ? 'is-active' : ''}" id="modeStudySeg" type="button">解析</button>
         </div>`}
-        <button class="btn btn--secondary btn--sm" id="openSheetBtn" type="button">题号导航</button>
+        <button class="btn btn--secondary btn--sm" id="openSheetBtn" type="button">题号</button>
       </div>
     `;
 
@@ -1994,21 +2009,21 @@
         bodyHtml += `
           <button class="option-btn ${stateCls}" data-opt-key="${MD.escapeHtml(key)}" type="button" ${showAnalysis ? 'disabled' : ''}>
             <span class="option-btn__key">${q.type === '判断题' ? (idx === 0 ? 'T' : 'F') : key}</span>
-            <span class="md-content" style="flex:1;">${MD.renderInline(labelText)}</span>
+            <span class="option-btn__text md-content">${MD.renderInline(labelText)}</span>
           </button>
         `;
       });
       bodyHtml += '</div>';
       if (q.type === '多选题' && !showAnalysis) {
-        bodyHtml += `<div style="display:flex;justify-content:flex-end;"><button class="btn btn--primary" id="submitMultiBtn" type="button" ${(ans.selected && ans.selected.length) ? '' : 'disabled'}>提交多选</button></div>`;
+        bodyHtml += `<div class="row-between"><span></span><button class="btn btn--primary" id="submitMultiBtn" type="button" ${(ans.selected && ans.selected.length) ? '' : 'disabled'}>提交多选</button></div>`;
       }
     } else if (fillAnswers) {
       const drafts = Array.isArray(ans.draft) ? ans.draft : [];
       bodyHtml = `
         <form class="fill-answer" id="fillAnswerForm">
           ${fillAnswers.map((_, index) => `
-            <label>第 ${index + 1} 空
-              <input name="blank" type="text" value="${MD.escapeHtml(drafts[index] || '')}" autocomplete="off" spellcheck="false" ${showAnalysis ? 'readonly' : 'required'} />
+            <label class="field-stack">第 ${index + 1} 空
+              <input class="field-input" name="blank" type="text" value="${MD.escapeHtml(drafts[index] || '')}" autocomplete="off" spellcheck="false" ${showAnalysis ? 'readonly' : 'required'} />
             </label>
           `).join('')}
           ${showAnalysis ? '' : '<button class="btn btn--primary" type="submit">提交填空</button>'}
@@ -2016,9 +2031,9 @@
       `;
     } else {
       bodyHtml = `
-        <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="stack-md">
           <textarea class="subjective-textarea" id="subjDraftInput" placeholder="记录推导步骤或答案">${MD.escapeHtml(ans.draft || '')}</textarea>
-          ${!showAnalysis ? `<div style="display:flex;justify-content:flex-end;"><button class="btn btn--primary" id="revealSubjBtn" type="button">查看答案与解析</button></div>` : ''}
+          ${!showAnalysis ? `<div class="row-between"><span></span><button class="btn btn--primary" id="revealSubjBtn" type="button">查看答案与解析</button></div>` : ''}
         </div>
       `;
     }
@@ -2072,22 +2087,23 @@
     }
 
     const optLen = (q.options || []).length;
+    const lastLetter = String.fromCharCode(64 + Math.max(2, optLen));
     const shortcutHint = q.type === '判断题'
-      ? '1/2 或 T/F 选择 · Enter 下一题 · S 收藏'
+      ? '<kbd class="kbd">T</kbd><kbd class="kbd">F</kbd> 选择 · <kbd class="kbd">Enter</kbd> 下一题 · <kbd class="kbd">S</kbd> 收藏'
       : objQuestion
-        ? `A–${String.fromCharCode(64 + Math.max(2, optLen))} / 1–${Math.max(2, optLen)} 选择 · Enter 下一题 · S 收藏`
-        : '←/→ 切题 · Enter 下一题 · S 收藏';
+        ? `<kbd class="kbd">A–${lastLetter}</kbd> 选择 · <kbd class="kbd">Enter</kbd> 下一题 · <kbd class="kbd">S</kbd> 收藏`
+        : '<kbd class="kbd">←</kbd><kbd class="kbd">→</kbd> 切题 · <kbd class="kbd">S</kbd> 收藏';
 
     appRoot.innerHTML = `
-      <div class="page-wrap">
-        <div class="runner-wrap">
+      <div class="page-wrap page-wrap--runner">
+        <div class="stack-md">
           <div class="progress-line"><div class="progress-line__fill" style="width:${pct}%"></div></div>
           <article class="question-card">
-            <div class="question-card__meta">
+            <div class="row-between">
               <div class="chip-group">
                 <span class="badge badge--accent">${MD.escapeHtml(q.type)}</span>
                 <span class="badge">${MD.escapeHtml(q.chapterTitle)}</span>
-                ${isAiId(q.id) ? '<span class="badge">AI 题库</span>' : ''}
+                ${isAiId(q.id) ? '<span class="badge">AI</span>' : ''}
                 ${q.examSet ? `<span class="badge badge--warn">${MD.escapeHtml(q.examSet.toUpperCase())}</span>` : ''}
               </div>
               <button class="btn btn--ghost btn--sm" id="toggleStarBtn" type="button">
@@ -2104,7 +2120,7 @@
 
           <div class="runner-footer">
             <button class="btn btn--secondary" id="prevQBtn" type="button" ${p.index === 0 ? 'disabled' : ''}>${ICON.arrowLeft} 上一题</button>
-            <span class="meta-label">${shortcutHint}</span>
+            <span class="shortcut-hint">${shortcutHint}</span>
             <button class="btn btn--primary" id="nextQBtn" type="button">${p.index === p.queue.length - 1 ? '完成本组' : '下一题'} ${ICON.arrowRight}</button>
           </div>
         </div>
@@ -2217,61 +2233,31 @@
   }
 
   function renderExamLobby() {
-    const focusTopics = [
-      {
-        title: '语法分析与语义翻译',
-        description: '给定输入串和带语义规则的 SDD，判断文法能否接受输入。在推导或归约时按依赖顺序计算属性，输出合法串的语义值。'
-      },
-      {
-        title: '中间代码到目标代码',
-        description: '把 while、if 或嵌套语句翻译成三地址码，找首指令、划分基本块并画控制流图。为指定基本块构造 DAG，重组优化后的代码，再按给定机器模型生成目标指令。'
-      },
-      {
-        title: '易失分题型',
-        description: '往年填空和多选失分较多。练习时逐项核对多选条件，填空时写清关键术语，再用单选巩固课件概念。'
-      }
-    ].map((topic) => ({
-      ...topic,
-      questionIds: QUESTIONS.filter((q) => (q.id.startsWith('q-ppt-focus-') || q.id.startsWith('q-exam-focus-')) && q.tags.includes(topic.title)).map((q) => q.id)
-    }));
-
-    subNav.classList.remove('is-hidden');
-    subNavInner.innerHTML = `<h2 class="sub-bar__title">真题模拟</h2><span class="meta-label">试卷 A–D · 每套 26 题 · 120 分钟</span>`;
+    subNav.classList.add('is-hidden');
+    subNavInner.innerHTML = '';
 
     appRoot.innerHTML = `
-      <div class="page-wrap view-enter">
-        <section class="card exam-focus" aria-labelledby="examFocusHeading">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
-            <div>
-              <h2 id="examFocusHeading">考试重点与专项训练</h2>
-              <p>课堂复习提示提到两类综合题，每类约 20 分，合计约 40 分。分值和是否拆成小题仍待确认，以正式安排为准。</p>
-              <p>专项题包含课件改编与原创重点题，答案与解析下方标有参考出处。</p>
-            </div>
-            <button class="btn btn--primary btn--sm" id="openFullFocusModuleBtn" type="button">进入按章重点专练 ${ICON.arrowRight}</button>
+      <div class="page-wrap page-wrap--hub view-enter">
+        <header class="page-head">
+          <div>
+            <h1 class="page-head__title">模拟考</h1>
+            <p class="page-head__sub">4 套期末真题，每套 26 题、限时 120 分钟，作答进度自动保存</p>
           </div>
-          <div class="exam-focus__topics">
-            ${focusTopics.map((topic, index) => `
-              <article>
-                <h3>${MD.escapeHtml(topic.title)}</h3>
-                <p>${MD.escapeHtml(topic.description)}</p>
-                <button class="btn btn--secondary btn--sm" data-exam-focus="${index}" type="button" ${topic.questionIds.length ? '' : 'disabled'}>专项训练（${topic.questionIds.length} 题）</button>
-              </article>
-            `).join('')}
-          </div>
-        </section>
+          <button class="text-link" id="openFullFocusModuleBtn" type="button">按章练考前重点 ${ICON.arrowRight}</button>
+        </header>
         <div class="exam-grid">
           ${EXAMS.map((ex) => {
             const rec = store.examRecords[ex.id];
             return `
-              <article class="card" style="display:flex;flex-direction:column;gap:12px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-                  <span class="badge badge--accent">${MD.escapeHtml(ex.id.toUpperCase())}</span>
+              <article class="sheet exam-card">
+                <div class="row-between">
+                  <span class="badge badge--accent mono">${MD.escapeHtml(ex.id.toUpperCase())}</span>
                   <span class="meta-label">${ex.durationMinutes || 120} 分钟 · 满分 ${ex.totalScore || 100}</span>
                 </div>
-                <h3 style="font-size:18px;font-weight:600;margin:0;">${MD.escapeHtml(ex.title)}</h3>
-                <p style="font-size:13.5px;color:var(--text-secondary);margin:0;line-height:1.6;">${MD.escapeHtml(ex.description || '')}</p>
+                <h2 class="exam-card__title">${MD.escapeHtml(ex.title)}</h2>
+                <p class="exam-card__desc">${MD.escapeHtml(ex.description || '')}</p>
                 <div class="meta-label">${(ex.questionIds || []).length} 题 · ${rec ? `已交卷 ${rec.attempts} 次 · 客观题最高 ${rec.bestObjPct}%` : '未作答'}</div>
-                <div style="display:flex;gap:8px;margin-top:auto;padding-top:8px;">
+                <div class="exam-card__foot">
                   <button class="btn btn--primary btn--sm" data-start-exam="${ex.id}" type="button">限时模拟</button>
                   <button class="btn btn--secondary btn--sm" data-study-exam="${ex.id}" type="button">普通练习</button>
                 </div>
@@ -2282,13 +2268,7 @@
       </div>
     `;
 
-    document.getElementById('openFullFocusModuleBtn').onclick = () => setView('focus');
-    appRoot.querySelectorAll('[data-exam-focus]').forEach((btn) => {
-      btn.onclick = () => {
-        const topic = focusTopics[Number(btn.dataset.examFocus)];
-        startPracticeSession(topic.title, 'exam-focus', topic.questionIds);
-      };
-    });
+    document.getElementById('openFullFocusModuleBtn').onclick = () => { ui.practice = null; setView('focus'); };
     appRoot.querySelectorAll('[data-start-exam]').forEach((btn) => { btn.onclick = () => startExam(btn.dataset.startExam); });
     appRoot.querySelectorAll('[data-study-exam]').forEach((btn) => {
       btn.onclick = () => {
@@ -2420,14 +2400,14 @@
 
     subNav.classList.remove('is-hidden');
     subNavInner.innerHTML = `
-      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div class="sub-bar__left">
         <button class="btn btn--ghost btn--sm" id="quitExamBtn" type="button">${ICON.arrowLeft} 退出</button>
         <span class="sub-bar__title">${MD.escapeHtml(ex.examObj.title)}</span>
         <span class="meta-label mono" id="examAnsweredCount">已答 ${answeredCount}/${ex.queue.length}</span>
       </div>
       <div class="sub-bar__controls">
         <span class="exam-timer ${ex.remainingSec < 600 ? 'is-urgent' : ''}" id="examTimerDisplay">${formatClock(ex.remainingSec)}</span>
-        <button class="btn btn--secondary btn--sm" id="examSheetBtn" type="button">题号导航</button>
+        <button class="btn btn--secondary btn--sm" id="examSheetBtn" type="button">题号</button>
         <button class="btn btn--primary btn--sm" id="examSubmitBtn" type="button">交卷</button>
       </div>
     `;
@@ -2457,7 +2437,7 @@
         interactionHtml += `
           <button class="option-btn ${isSel ? 'is-selected' : ''}" data-exam-opt="${MD.escapeHtml(key)}" type="button">
             <span class="option-btn__key">${q.type === '判断题' ? (idx === 0 ? 'T' : 'F') : key}</span>
-            <span class="md-content" style="flex:1;">${MD.renderInline(labelText)}</span>
+            <span class="option-btn__text md-content">${MD.renderInline(labelText)}</span>
           </button>
         `;
       });
@@ -2469,11 +2449,11 @@
     const qImagesHtml = renderQuestionImages(q, '试卷配图');
 
     appRoot.innerHTML = `
-      <div class="page-wrap">
-        <div class="runner-wrap">
+      <div class="page-wrap page-wrap--runner">
+        <div class="stack-md">
           <div class="progress-line"><div class="progress-line__fill" style="width:${Math.round(((ex.index + 1) / ex.queue.length) * 100)}%"></div></div>
           <article class="question-card">
-            <div class="question-card__meta">
+            <div class="row-between">
               <div class="chip-group">
                 <span class="badge badge--accent mono">${ex.index + 1} / ${ex.queue.length}</span>
                 <span class="badge">${MD.escapeHtml(q.type)}</span>
@@ -2543,20 +2523,20 @@
         ? (userVal.slice().sort().join('') || '未作答')
         : (userVal && String(userVal).trim() ? String(userVal) : '未作答');
       const answerSection = obj
-        ? `<div style="font-size:13.5px;color:var(--text-secondary);">你的作答：<strong>${MD.escapeHtml(userDisplay)}</strong> · 标准答案：<strong style="color:var(--emerald);">${MD.renderInline(q.answer)}</strong></div>`
-        : `<div style="font-size:13.5px;color:var(--text-secondary);white-space:pre-wrap;">你的作答：<strong>${MD.escapeHtml(userDisplay)}</strong></div>
+        ? `<div class="review-answer-inline">你的作答：<strong>${MD.escapeHtml(userDisplay)}</strong> · 标准答案：<span class="review-answer-ok">${MD.renderInline(q.answer)}</span></div>`
+        : `<div class="review-draft">你的作答：<strong>${MD.escapeHtml(userDisplay)}</strong></div>
            <div class="analysis-box"><h4 class="analysis-box__title">标准答案</h4><div class="md-content">${MD.renderMarkdown(q.answer)}</div></div>`;
       return `
-        <article class="card" style="display:flex;flex-direction:column;gap:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <article class="review-item">
+          <div class="row-between">
             <div class="chip-group">
-              <span class="mono" style="font-size:13px;font-weight:600;">${String(idx + 1).padStart(2, '0')}</span>
+              <span class="mono meta-label">${String(idx + 1).padStart(2, '0')}</span>
               <span class="badge">${MD.escapeHtml(q.type)}</span>
               <span class="badge">${MD.escapeHtml(q.chapterTitle)}</span>
               ${ok === true ? '<span class="badge badge--correct">正确</span>' : ok === false ? '<span class="badge badge--wrong">错误</span>' : '<span class="badge badge--warn">待自评</span>'}
             </div>
             ${!obj ? `
-              <div style="display:flex;gap:6px;">
+              <div class="row-inline">
                 <button class="btn ${ok === true ? 'btn--correct' : 'btn--secondary'} btn--sm" data-exam-self-ok="${qId}" type="button">已掌握</button>
                 <button class="btn ${ok === false ? 'btn--wrong' : 'btn--secondary'} btn--sm" data-exam-self-no="${qId}" type="button">加入错题</button>
               </div>
@@ -2576,7 +2556,7 @@
     const objPct = objTotal ? Math.round((objRight / objTotal) * 100) : 0;
     subNav.classList.remove('is-hidden');
     subNavInner.innerHTML = `
-      <h2 class="sub-bar__title">${MD.escapeHtml(ex.examObj.title)} · 阅卷结果</h2>
+      <span class="sub-bar__title">${MD.escapeHtml(ex.examObj.title)} · 阅卷报告</span>
       <div class="sub-bar__controls">
         ${wrongExamIds.length ? `<button class="btn btn--secondary btn--sm" id="drillExamWrongBtn" type="button">重练错题 (${wrongExamIds.length})</button>` : ''}
         <button class="btn btn--primary btn--sm" id="backExamLobbyBtn" type="button">返回试卷列表</button>
@@ -2584,12 +2564,16 @@
     `;
 
     appRoot.innerHTML = `
-      <div class="page-wrap view-enter" style="display:flex;flex-direction:column;gap:16px;">
-        <div class="card">
-          <div style="font-size:20px;font-weight:600;margin-bottom:4px;" class="num">客观题正确 ${objRight} / ${objTotal}（${objPct}%）</div>
-          <div style="font-size:13.5px;color:var(--text-secondary);">客观错题已自动加入错题本，主观题可在下方逐题自评</div>
+      <div class="page-wrap page-wrap--report view-enter stack-md">
+        <div class="sheet sheet--padded">
+          <div class="row-between">
+            <div>
+              <div class="page-head__title num">客观题正确 ${objRight} / ${objTotal}（${objPct}%）</div>
+              <p class="page-head__sub">客观错题已自动加入错题本，主观题可在下方逐题自评</p>
+            </div>
+          </div>
         </div>
-        ${itemsHtml}
+        <div class="sheet sheet--flush">${itemsHtml}</div>
       </div>
     `;
 
@@ -2626,43 +2610,60 @@
     const wrongList = store.wrongIds.filter((id) => QUESTION_MAP.has(id));
     const favList = store.favorites.filter((id) => QUESTION_MAP.has(id));
 
-    subNav.classList.remove('is-hidden');
-    subNavInner.innerHTML = `
-      <h2 class="sub-bar__title">错题与收藏</h2>
-      <div class="sub-bar__controls">
-        <div class="segmented">
+    subNav.classList.add('is-hidden');
+    subNavInner.innerHTML = '';
+
+    const headHtml = `
+      <header class="page-head">
+        <div>
+          <h1 class="page-head__title">记录</h1>
+          <p class="page-head__sub">错题整理、收藏与本地学习进度备份</p>
+        </div>
+        <div class="segmented" role="tablist" aria-label="记录分类">
           <button class="segmented__item ${ui.notebookTab === 'wrong' ? 'is-active' : ''}" data-nb-tab="wrong" type="button">错题 (${wrongList.length})</button>
           <button class="segmented__item ${ui.notebookTab === 'favorites' ? 'is-active' : ''}" data-nb-tab="favorites" type="button">收藏 (${favList.length})</button>
-          <button class="segmented__item ${ui.notebookTab === 'data' ? 'is-active' : ''}" data-nb-tab="data" type="button">进度备份</button>
+          <button class="segmented__item ${ui.notebookTab === 'data' ? 'is-active' : ''}" data-nb-tab="data" type="button">备份</button>
         </div>
-      </div>
+      </header>
     `;
-    subNavInner.querySelectorAll('[data-nb-tab]').forEach((btn) => {
-      btn.onclick = () => {
-        ui.notebookTab = btn.dataset.nbTab;
-        ui.notebookChapter = 'all';
-        renderNotebook();
-      };
-    });
+
+    const bindTabs = () => {
+      appRoot.querySelectorAll('[data-nb-tab]').forEach((btn) => {
+        btn.onclick = () => {
+          ui.notebookTab = btn.dataset.nbTab;
+          ui.notebookChapter = 'all';
+          renderNotebook();
+        };
+      });
+    };
 
     if (ui.notebookTab === 'data') {
       const s = getStats();
       const noteCount = Object.keys(store.notes || {}).length;
       appRoot.innerHTML = `
-        <div class="page-wrap view-enter">
-          <div class="card" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="page-wrap page-wrap--report view-enter">
+          ${headHtml}
+          <section class="sheet sheet--padded stack-md">
             <div>
-              <h3 style="font-size:17px;font-weight:600;margin:0 0 6px;">本地学习记录</h3>
-              <p style="font-size:14px;color:var(--text-secondary);margin:0;">已掌握 ${s.masteredKps} 个考点、个人速记 ${noteCount} 条；原题库已练 ${s.answeredQs} 题、错题 ${s.wrong} 题、收藏 ${s.favorites} 题；AI 题库已练 ${s.aiAnsweredQs} 题、错题 ${s.aiWrong} 题、收藏 ${s.aiFavorites} 题</p>
+              <h2 class="exam-card__title">本地学习记录</h2>
+              <p class="page-head__sub">记录仅保存在当前浏览器 localStorage，更换设备前建议导出 JSON 备份</p>
             </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <div class="backup-stats">
+              <div class="backup-stat"><span class="backup-stat__val">${s.masteredKps}/${s.totalKps}</span><span class="backup-stat__label">已掌握考点</span></div>
+              <div class="backup-stat"><span class="backup-stat__val">${s.answeredQs}/${s.totalQs}</span><span class="backup-stat__label">原题库已练</span></div>
+              <div class="backup-stat"><span class="backup-stat__val">${s.aiAnsweredQs}/${AI_QUESTIONS.length}</span><span class="backup-stat__label">AI 题库已练</span></div>
+              <div class="backup-stat"><span class="backup-stat__val">${noteCount}</span><span class="backup-stat__label">个人速记</span></div>
+            </div>
+            <div class="meta-label">错题：原题库 ${s.wrong} · AI ${s.aiWrong} ｜ 收藏：原题库 ${s.favorites} · AI ${s.aiFavorites}</div>
+            <div class="row-inline">
               <button class="btn btn--primary btn--sm" id="exportDataBtn" type="button">导出 JSON</button>
-              <label class="btn btn--secondary btn--sm" style="cursor:pointer;">导入 JSON<input type="file" id="importDataInput" accept=".json" hidden /></label>
-              <button class="btn btn--ghost btn--sm" id="resetDataBtn" type="button" style="color:var(--danger);">清空记录</button>
+              <label class="btn btn--secondary btn--sm">导入 JSON<input type="file" id="importDataInput" accept=".json" hidden /></label>
+              <button class="btn btn--ghost btn--danger-text btn--sm" id="resetDataBtn" type="button">清空记录</button>
             </div>
-          </div>
+          </section>
         </div>
       `;
+      bindTabs();
       document.getElementById('exportDataBtn').onclick = () => {
         const blob = new Blob([JSON.stringify(store, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -2725,57 +2726,62 @@
       ? '练习、随堂测或 AI 题库中答错的题目会自动归档到这里'
       : '练习或浏览时点击收藏的题目会归档到这里';
 
-    appRoot.innerHTML = `
-      <div class="page-wrap view-enter" style="display:flex;flex-direction:column;gap:16px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-          <div style="display:flex;flex-direction:column;gap:8px;">
-            ${aiCount > 0 ? `
-              <div class="chip-group">
-                <button class="chip ${ui.notebookSource === 'all' ? 'is-selected' : ''}" data-nb-src="all" type="button">全部来源 (${rawIds.length})</button>
-                <button class="chip ${ui.notebookSource === 'core' ? 'is-selected' : ''}" data-nb-src="core" type="button">原题库 (${coreCount})</button>
-                <button class="chip ${ui.notebookSource === 'ai' ? 'is-selected' : ''}" data-nb-src="ai" type="button">AI 题库 (${aiCount})</button>
+    const listHtml = filteredIds.length
+      ? `<div class="sheet sheet--flush">${filteredIds.map((id) => {
+          const q = QUESTION_MAP.get(id);
+          const answerHtml = isObjective(q.type)
+            ? `<div class="review-answer-inline">标准答案：<span class="review-answer-ok">${MD.renderInline(q.answer)}</span></div>`
+            : `<div class="nb-answer"><div class="nb-answer__label">标准答案</div><div class="md-content">${MD.renderMarkdown(q.answer)}</div></div>`;
+          return `
+            <article class="review-item">
+              <div class="row-between">
+                <div class="chip-group">
+                  <span class="badge badge--accent">${MD.escapeHtml(q.type)}</span>
+                  <span class="badge">${MD.escapeHtml(q.chapterTitle)}</span>
+                  ${isAiId(id) ? '<span class="badge">AI</span>' : ''}
+                </div>
+                <div class="row-inline">
+                  <button class="btn btn--secondary btn--sm" data-nb-practice="${id}" type="button">练习</button>
+                  <button class="btn btn--ghost btn--sm" data-nb-remove="${id}" type="button">移除</button>
+                </div>
               </div>
-            ` : ''}
-            <div class="chip-group">
-              <button class="chip ${ui.notebookChapter === 'all' ? 'is-selected' : ''}" data-nb-ch="all" type="button">全部 (${baseIds.length})</button>
-              ${CHAPTERS.map((c) => {
-                const cnt = baseIds.filter((id) => QUESTION_MAP.get(id)?.chapterId === c.id).length;
-                return cnt ? `<button class="chip ${ui.notebookChapter === c.id ? 'is-selected' : ''}" data-nb-ch="${c.id}" type="button">第${c.number}章 (${cnt})</button>` : '';
-              }).join('')}
-            </div>
-          </div>
-          ${filteredIds.length ? `<button class="btn btn--primary btn--sm" id="nbDrillAllBtn" type="button">全部重练 (${filteredIds.length})</button>` : ''}
-        </div>
+              <div class="md-content">${MD.renderMarkdown(q.stem)}</div>
+              ${renderQuestionSource(q)}
+              ${answerHtml}
+            </article>
+          `;
+        }).join('')}</div>`
+      : `<div class="empty-state"><h3>${ui.notebookTab === 'wrong' ? '暂无错题' : '暂无收藏'}</h3><p>${emptyDesc}</p></div>`;
 
-        ${filteredIds.length
-          ? filteredIds.map((id) => {
-              const q = QUESTION_MAP.get(id);
-              const answerHtml = isObjective(q.type)
-                ? `<div style="font-size:13.5px;color:var(--emerald);">答案：${MD.renderInline(q.answer)}</div>`
-                : `<div class="nb-answer"><div class="nb-answer__label">标准答案</div><div class="md-content">${MD.renderMarkdown(q.answer)}</div></div>`;
-              return `
-                <article class="card" style="display:flex;flex-direction:column;gap:10px;">
-                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <div class="chip-group">
-                      <span class="badge badge--accent">${MD.escapeHtml(q.type)}</span>
-                      <span class="badge">${MD.escapeHtml(q.chapterTitle)}</span>
-                      ${isAiId(id) ? '<span class="badge">AI 题库</span>' : ''}
-                    </div>
-                    <div style="display:flex;gap:6px;">
-                      <button class="btn btn--secondary btn--sm" data-nb-practice="${id}" type="button">练习</button>
-                      <button class="btn btn--ghost btn--sm" data-nb-remove="${id}" type="button">移除</button>
-                    </div>
-                  </div>
-                  <div class="md-content">${MD.renderMarkdown(q.stem)}</div>
-                  ${renderQuestionSource(q)}
-                  ${answerHtml}
-                </article>
-              `;
-            }).join('')
-          : `<div class="empty-state"><h3>${ui.notebookTab === 'wrong' ? '暂无错题' : '暂无收藏'}</h3><p>${emptyDesc}</p></div>`}
+    appRoot.innerHTML = `
+      <div class="page-wrap page-wrap--report view-enter stack-md">
+        ${headHtml}
+        ${rawIds.length ? `
+          <div class="row-between">
+            <div class="stack-sm">
+              ${aiCount > 0 ? `
+                <div class="chip-group">
+                  <button class="chip ${ui.notebookSource === 'all' ? 'is-selected' : ''}" data-nb-src="all" type="button">全部来源 (${rawIds.length})</button>
+                  <button class="chip ${ui.notebookSource === 'core' ? 'is-selected' : ''}" data-nb-src="core" type="button">原题库 (${coreCount})</button>
+                  <button class="chip ${ui.notebookSource === 'ai' ? 'is-selected' : ''}" data-nb-src="ai" type="button">AI 题库 (${aiCount})</button>
+                </div>
+              ` : ''}
+              <div class="chip-group">
+                <button class="chip ${ui.notebookChapter === 'all' ? 'is-selected' : ''}" data-nb-ch="all" type="button">全部 (${baseIds.length})</button>
+                ${CHAPTERS.map((c) => {
+                  const cnt = baseIds.filter((id) => QUESTION_MAP.get(id)?.chapterId === c.id).length;
+                  return cnt ? `<button class="chip ${ui.notebookChapter === c.id ? 'is-selected' : ''}" data-nb-ch="${c.id}" type="button">第${c.number}章 (${cnt})</button>` : '';
+                }).join('')}
+              </div>
+            </div>
+            ${filteredIds.length ? `<button class="btn btn--primary btn--sm" id="nbDrillAllBtn" type="button">全部重练 (${filteredIds.length})</button>` : ''}
+          </div>
+        ` : ''}
+        ${listHtml}
       </div>
     `;
 
+    bindTabs();
     appRoot.querySelectorAll('[data-nb-src]').forEach((btn) => {
       btn.onclick = () => { ui.notebookSource = btn.dataset.nbSrc; ui.notebookChapter = 'all'; renderNotebook(); };
     });
@@ -2934,6 +2940,7 @@
 
   function closeImage() {
     lightboxModal.hidden = true;
+    lightboxImg.removeAttribute('src');
     syncOverlayLock();
     imageDrag = null;
     imageTrigger?.focus({ preventScroll: true });
@@ -3002,7 +3009,7 @@
   function renderSearchResults(query) {
     const q = query.trim().toLowerCase();
     if (!q) {
-      globalSearchResults.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13.5px;">输入关键词检索考点或题目（含 AI 题库，如 LL(1)、LR(0)、NFA、句柄、回填）</div>';
+      globalSearchResults.innerHTML = '<div class="search-empty">输入关键词检索考点或题目（含 AI 题库，如 LL(1)、LR(0)、NFA、回填）</div>';
       return;
     }
     const kpScored = [];
@@ -3025,7 +3032,7 @@
     qScored.sort((a, b) => b.score - a.score || Number(isAiId(a.item.id)) - Number(isAiId(b.item.id)));
 
     if (!kpScored.length && !qScored.length) {
-      globalSearchResults.innerHTML = '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13.5px;">未找到匹配结果</div>';
+      globalSearchResults.innerHTML = '<div class="search-empty">未找到匹配结果</div>';
       return;
     }
     const kpHits = kpScored.slice(0, 10);
@@ -3062,9 +3069,10 @@
     });
   }
 
-  // Scroll Reading Progress Bar
+  // Scroll Reading Progress Bar (shown only during long-form knowledge reading)
   window.addEventListener('scroll', () => {
     if (!readProgressBar) return;
+    if (ui.view !== 'knowledge') { readProgressBar.style.width = '0%'; return; }
     const h = document.documentElement.scrollHeight - window.innerHeight;
     const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
     readProgressBar.style.width = pct.toFixed(1) + '%';
@@ -3075,11 +3083,7 @@
   navTabs.forEach((btn) => {
     btn.onclick = () => {
       const view = btn.dataset.view;
-      if ((view === 'ai-bank' && ui.practice?.mode === 'ai-bank') ||
-          (view === 'focus' && ui.practice?.mode === 'focus') ||
-          (view === 'practice' && ui.view === 'practice' && ui.practice)) {
-        ui.practice = null;
-      }
+      if (view === 'practice' && ui.practice) ui.practice = null;
       setView(view);
     };
   });
@@ -3126,7 +3130,7 @@
     if (!searchModal.hidden || !kpDrawer.hidden || !sheetDrawer.hidden || !lightboxModal.hidden) return;
     if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
 
-    if (['practice', 'quiz', 'ai-bank', 'focus'].includes(ui.view) && ui.practice) {
+    if (['practice', 'quiz'].includes(ui.view) && ui.practice) {
       const k = e.key.toLowerCase();
       if (k === 'arrowleft') { const b = document.getElementById('prevQBtn'); if (b && !b.disabled) b.click(); }
       else if (k === 'arrowright' || (k === 'enter' && tag !== 'BUTTON')) { const b = document.getElementById('nextQBtn'); if (b) b.click(); }
