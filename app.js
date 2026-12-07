@@ -71,6 +71,8 @@
   const KP_CHAPTER_MAP = new Map();
   const KP_INDEX_MAP = new Map();
   const KP_QUESTION_IDS = new Map();
+  const QUIZ_QUESTION_ID = new Map();
+  const QUIZ_OWNER = new Map();
 
   for (const ch of CHAPTERS) {
     (ch.keyPoints || []).forEach((kp, idx) => {
@@ -80,14 +82,53 @@
       KP_QUESTION_IDS.set(kp.id, []);
     });
   }
+  const quizGroups = new Map();
+  const quizCandidateCounts = new Map();
   for (const q of QUESTIONS) {
-    for (const kpId of q.keyPointIds || []) {
-      if (KP_QUESTION_IDS.has(kpId)) KP_QUESTION_IDS.get(kpId).push(q.id);
+    const normalize = value => String(value).normalize('NFKC').replace(/\s+/gu, '');
+    const signature = JSON.stringify([q.type, normalize(q.stem),
+      (q.options || []).map(normalize), q.images || []]);
+    if (!quizGroups.has(signature)) quizGroups.set(signature, { id: q.id, candidates: new Set() });
+    const group = quizGroups.get(signature);
+    QUIZ_QUESTION_ID.set(q.id, group.id);
+    for (const kpId of new Set(q.keyPointIds || [])) {
+      if (KP_QUESTION_IDS.has(kpId)) group.candidates.add(kpId);
     }
+  }
+  for (const group of quizGroups.values()) {
+    for (const kpId of group.candidates) {
+      quizCandidateCounts.set(kpId, (quizCandidateCounts.get(kpId) || 0) + 1);
+    }
+  }
+  for (const group of quizGroups.values()) {
+    // Prefer the related key point with fewer available questions.
+    const owner = [...group.candidates].sort((a, b) => quizCandidateCounts.get(a) - quizCandidateCounts.get(b))[0];
+    if (owner) {
+      KP_QUESTION_IDS.get(owner).push(group.id);
+      QUIZ_OWNER.set(group.id, owner);
+    }
+  }
+
+  function cleanQuizSession(session) {
+    const canonicalId = id => {
+      const canonical = QUIZ_QUESTION_ID.get(id);
+      return canonical && (!session.quizKey || QUIZ_OWNER.get(canonical) === session.quizKey) ? canonical : null;
+    };
+    const queue = [...new Set(session.queue.map(canonicalId).filter(Boolean))];
+    const currentId = session.queue.slice(session.index || 0).map(canonicalId).find(id => queue.includes(id));
+    const answers = {};
+    for (const [id, answer] of Object.entries(session.answers || {})) {
+      const canonical = canonicalId(id);
+      if (queue.includes(canonical) && (!answers[canonical]?.submitted || answer.submitted)) {
+        answers[canonical] = answer;
+      }
+    }
+    return { ...session, queue, answers, index: currentId ? queue.indexOf(currentId) : Math.max(0, queue.length - 1) };
   }
 
   function restorePractice(session, ai) {
     if (!Array.isArray(session?.queue) || (session.mode === 'ai-bank') !== ai) return null;
+    if (session.mode === 'quiz' || session.quizKey) session = cleanQuizSession(session);
     const belongs = id => QUESTION_MAP.has(id) && isAiId(id) === ai;
     const queue = session.queue.filter(belongs);
     if (!queue.length) return null;
@@ -1102,9 +1143,10 @@
       const saved = store.quizSessions[quizKey]
         || (store.lastPractice && store.lastPractice.mode === 'quiz' && store.lastPractice.title === title ? store.lastPractice : null);
       if (saved && saved.answers && typeof saved.answers === 'object') {
-        initialAnswers = { ...saved.answers };
-        const allDone = validIds.every((id) => initialAnswers[id] && initialAnswers[id].submitted);
-        initialIndex = allDone ? 0 : Math.min(saved.index || 0, validIds.length - 1);
+        const restored = cleanQuizSession({ ...saved, quizKey, queue: validIds });
+        initialAnswers = restored.answers;
+        const nextUnanswered = validIds.findIndex(id => !initialAnswers[id]?.submitted);
+        initialIndex = nextUnanswered < 0 ? 0 : nextUnanswered;
       }
     }
     ui.practice = {
@@ -1116,6 +1158,7 @@
   }
 
   function resumeLastPractice(trigger, lp = store.lastPractice) {
+    if (lp?.mode === 'quiz' || lp?.quizKey) lp = cleanQuizSession(lp);
     if (!lp?.queue?.length) return;
     const validQueue = lp.queue.filter((id) => QUESTION_MAP.has(id));
     if (!validQueue.length) return;
