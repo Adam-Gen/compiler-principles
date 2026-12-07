@@ -110,11 +110,15 @@
     // 1. Inline code
     let s = text.replace(/`([^`\n]+)`/g, (_, code) => stash('<code>' + escapeHtml(code) + '</code>'));
 
-    // 2. Display math $$...$$ inside inline context
-    s = s.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => stash(renderMath(tex, true)));
+    // 2. Display math $$...$$ inside inline context (skip escaped \$ and \\)
+    s = s.replace(/\\\\|\\\$|\$\$((?:\\.|(?!\$\$)[\s\S])+?)\$\$/g, (m, tex) =>
+      tex === undefined ? m : stash(renderMath(tex, true))
+    );
 
-    // 3. Inline math $...$
-    s = s.replace(/\$([^\n$]+?)\$/g, (_, tex) => stash(renderMath(tex, false)));
+    // 3. Inline math $...$ (skip escaped \$ and \\ inside and outside math)
+    s = s.replace(/\\\\|\\\$|\$(?!\$)((?:\\.|[^\n$\\])+?)\$/g, (m, tex) =>
+      tex === undefined ? m : stash(renderMath(tex, false))
+    );
 
     // Escape remaining HTML
     s = escapeHtml(s);
@@ -171,8 +175,8 @@
       return stashBlock('<pre><code class="lang-' + escapeHtml(lang) + '">' + escapeHtml(code.replace(/\n$/, '')) + '</code></pre>');
     });
 
-    text = text.replace(/\$\$\n?([\s\S]+?)\n?\$\$/g, (_, tex) => {
-      return stashBlock(renderMath(tex, true));
+    text = text.replace(/\\\\|\\\$|\$\$\n?((?:\\.|(?!\$\$)[\s\S])+?)\n?\$\$/g, (m, tex) => {
+      return tex === undefined ? m : stashBlock(renderMath(tex, true));
     });
 
     const lines = text.split('\n');
@@ -235,7 +239,7 @@
           qLines.push(lines[i].trim().replace(/^>\s?/, ''));
           i++;
         }
-        out.push('<blockquote>' + renderInline(qLines.join('<br/>')) + '</blockquote>');
+        out.push('<blockquote>' + qLines.map(renderInline).join('<br/>') + '</blockquote>');
         continue;
       }
 

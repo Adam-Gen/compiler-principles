@@ -35,7 +35,7 @@ CHAPTERS = {
 }
 QUESTION_TYPES = ("单选题", "多选题", "判断题", "填空题", "简答题", "计算与构造题")
 EXAM_IDS = {f"exam-{letter}" for letter in "ABCD"}
-LESSON_SLIDES = tuple(f"slide-{n}.png" for n in range(16, 26))
+LESSON_SLIDES = tuple(f"slide-{n}.png" for n in (16, 17, 18, 20, 21, 22, 23, 24, 25))
 JS_FILES = (
     "app.js",
     "markdown.js",
@@ -400,7 +400,12 @@ def main() -> None:
             if in_sync and existing is not None
             else datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         )
-        bundle_body = json_text({**expected_payload, "builtAt": built_at}).rstrip()
+        bundle_body = json.dumps(
+            {**expected_payload, "builtAt": built_at},
+            ensure_ascii=False,
+            separators=(",", ":"),
+            allow_nan=False,
+        )
         bundle_bytes = (BUNDLE_PREFIX + bundle_body + BUNDLE_SUFFIX).encode("utf-8")
         if not bundle_path.is_file() or bundle_path.read_bytes().replace(b"\r\n", b"\n") != bundle_bytes:
             replace_file(bundle_path, bundle_bytes)

@@ -29,5 +29,8 @@ jobs:
       - name: Validate source JSON, assets, bundle parity, and JS syntax
         run: python3 -X utf8 scripts/validate_and_bundle.py --check
 
+      - name: Run web rendering and asset smoke tests
+        run: node scripts/test_web.mjs
+
       - name: Smoke-test offline ZIP packaging
         run: python3 -X utf8 scripts/package_offline.py

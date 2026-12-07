@@ -1,0 +1,154 @@
+#!/usr/bin/env node
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const WEB = ROOT;
+const DATA_DIR = path.join(ROOT, 'data');
+
+const elements = {};
+const sandbox = {
+  window: null,
+  globalThis: null,
+  console,
+  HTMLElement: class {},
+  customElements: { define(name, cls) { elements[name] = cls; } },
+  Object, Array, String, Number, Boolean, Map, Set, RegExp, Math, JSON, Error,
+  setInterval, clearInterval
+};
+sandbox.window = sandbox;
+sandbox.globalThis = sandbox;
+vm.createContext(sandbox);
+
+for (const rel of [
+  'assets/katex/katex.min.js',
+  'markdown.js',
+  'data/bundle.js',
+  'assets/lesson/lesson.js',
+  'assets/lesson/question-trace.js'
+]) {
+  vm.runInContext(fs.readFileSync(path.join(WEB, rel), 'utf8'), sandbox, { filename: rel });
+}
+
+const MD = sandbox.CompilerMarkdown;
+const DATA = sandbox.COMPILER_REVIEW_DATA;
+const questions = DATA.questions.questions;
+const chapters = DATA.knowledge.chapters;
+
+// 1. Data sync with canonical data/*.json (serialize to avoid cross-realm vm prototype mismatch)
+for (const name of ['knowledge', 'questions', 'exams']) {
+  const disk = JSON.parse(fs.readFileSync(path.join(DATA_DIR, `${name}.json`), 'utf8'));
+  assert.equal(JSON.stringify(DATA[name]), JSON.stringify(disk), `bundle.js out of sync with data/${name}.json`);
+}
+
+// 2. Markdown + KaTeX regression checks
+const bqHtml = MD.renderMarkdown('> first line\n> second line');
+assert.equal(bqHtml, '<blockquote>first line<br/>second line</blockquote>');
+
+const escInline = MD.renderMarkdown('给出 $(a,a)\\$$ 的分析，以及 $aaabd\\$$ 所属文法 $G[S]$。');
+assert.ok(!escInline.includes('katex-error'), 'escaped $ inside inline math produced katex-error');
+assert.ok(escInline.includes('的分析，以及'), 'escaped $ swallowed prose into math mode');
+assert.ok(escInline.includes('所属文法'), 'two \\$$ sequences triggered display math block');
+
+const backSlashBeforeMath = MD.renderInline('\\\\$x$');
+assert.ok(backSlashBeforeMath.includes('katex'), 'math after escaped backslash failed');
+
+// 3. Full corpus KaTeX render check (0 errors allowed)
+let katexErrorCount = 0;
+const checkField = (loc, raw, inline = false) => {
+  if (!raw) return;
+  const html = inline ? MD.renderInline(String(raw)) : MD.renderMarkdown(String(raw));
+  if (html.includes('katex-error')) {
+    katexErrorCount++;
+    console.error(`KaTeX error in ${loc}`);
+  }
+  assert.ok(!html.includes('&lt;br/&gt;') || String(raw).includes('<br/>'), `escaped <br/> in ${loc}`);
+};
+
+for (const ch of chapters) {
+  for (const kp of ch.keyPoints) {
+    checkField(`${kp.id}.content`, kp.contentMarkdown);
+    for (const field of ['algorithmSteps', 'pitfalls', 'examples']) {
+      (kp[field] || []).forEach((item, idx) => checkField(`${kp.id}.${field}[${idx}]`, item, true));
+    }
+    checkField(`${kp.id}.recap`, kp.recap, true);
+  }
+}
+for (const q of questions) {
+  checkField(`${q.id}.stem`, q.stem);
+  (q.options || []).forEach((opt, idx) => checkField(`${q.id}.opt[${idx}]`, opt, true));
+  checkField(`${q.id}.answer`, q.answer);
+  checkField(`${q.id}.analysis`, q.analysis);
+}
+assert.equal(katexErrorCount, 0, `expected 0 KaTeX errors, got ${katexErrorCount}`);
+
+// 4. Duplicate & dangling relative-reference checks
+const norm = (v) => String(v).normalize('NFKC').replace(/\s+/gu, '');
+const sigs = new Map();
+for (const q of questions) {
+  const sig = JSON.stringify([q.type, norm(q.stem), (q.options || []).map(norm), q.images || []]);
+  assert.ok(!sigs.has(sig), `duplicate question signature: ${sigs.get(sig)} and ${q.id}`);
+  sigs.set(sig, q.id);
+  for (const field of ['stem', 'answer', 'analysis']) {
+    assert.ok(!/上一题|下一题|前[一\d]+题|同上[题]?/.test(q[field]), `dangling relative ref in ${q.id}.${field}`);
+  }
+}
+
+// 5. lesson.js slide assets check
+const lessonDir = path.join(WEB, 'assets', 'lesson');
+const lessonJs = fs.readFileSync(path.join(lessonDir, 'lesson.js'), 'utf8');
+const refSlides = new Set([...lessonJs.matchAll(/add\(\d+\s*,\s*(\d+)/g)].map((m) => `slide-${m[1]}.png`));
+refSlides.add('slide-16.png'); // ternary i ? 17 : 16
+refSlides.add('slide-17.png');
+const diskSlides = new Set(fs.readdirSync(lessonDir).filter((f) => f.endsWith('.png')));
+assert.deepEqual([...refSlides].sort(), [...diskSlides].sort(), 'lesson slide PNGs mismatch');
+
+// 6. question-trace.js all cases terminate cleanly and resolve in bundle
+const qMap = new Map(questions.map((q) => [q.id, q]));
+const qtCode = fs.readFileSync(path.join(lessonDir, 'question-trace.js'), 'utf8');
+const traceIds = [...qtCode.matchAll(/'(q-[^']+)'/g)].map((m) => m[1]);
+const QTrace = elements['question-trace'];
+for (const id of traceIds) {
+  assert.ok(qMap.has(id), `question-trace references missing id: ${id}`);
+  const mk = () => ({ textContent: '', innerHTML: '', disabled: false, open: true, value: '' });
+  const els = { '[data-play]': mk(), '[data-back]': mk(), '[data-next]': mk(), output: mk(), '.qt-frame': mk(), details: mk(), select: mk() };
+  const inst = new QTrace();
+  inst.dataset = { id };
+  inst.querySelector = (sel) => els[sel];
+  inst.connectedCallback();
+  assert.match(els.output.textContent, /^1 \/ \d+$/, `bad trace output for ${id}`);
+  if (els.select.onchange) {
+    const match = inst.innerHTML.match(/<option>([^<]+)<\/option><option>([^<]+)<\/option>/);
+    els.select.onchange({ target: { value: match[2] } });
+    assert.match(els.output.textContent, /^1 \/ \d+$/, `bad secondary trace output for ${id}`);
+  }
+}
+
+// 7. Exam-focus exclusions & unit coverage sanity check against app.js
+const appSrc = fs.readFileSync(path.join(WEB, 'app.js'), 'utf8');
+const excludedIds = [...appSrc.match(/const FOCUS_EXCLUDED = new Map\(\[([\s\S]*?)\]\);/)[1].matchAll(/'(q-[^']+)'/g)].map((m) => m[1]);
+assert.equal(excludedIds.length, 7, 'expected 7 excluded syllabus questions');
+for (const id of excludedIds) assert.ok(qMap.has(id), `excluded id missing: ${id}`);
+
+// 8. Check WCAG AA contrast (>= 4.5) for --danger tokens in styles.css
+const css = fs.readFileSync(path.join(WEB, 'styles.css'), 'utf8');
+const lum = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+  const lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+};
+const contrast = (a, b) => {
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+const dangerMatches = [...css.matchAll(/--danger:\s*(#[0-9a-fA-F]{6})/g)].map((m) => m[1]);
+assert.equal(dangerMatches.length, 2, 'expected light and dark --danger hex tokens');
+assert.ok(contrast(dangerMatches[0], '#fffeff') >= 4.5, `light --danger contrast too low: ${dangerMatches[0]}`);
+assert.ok(contrast(dangerMatches[0], '#f9e9e9') >= 4.5, `light --danger on soft bg too low: ${dangerMatches[0]}`);
+assert.ok(contrast(dangerMatches[1], '#27212e') >= 4.5, `dark --danger contrast too low: ${dangerMatches[1]}`);
+assert.ok(contrast(dangerMatches[1], '#4a2f38') >= 4.5, `dark --danger on soft bg too low: ${dangerMatches[1]}`);
+assert.ok(css.includes('color-scheme: dark;'), 'missing color-scheme: dark in dark theme');
+
+console.log(`PASS: ${chapters.length} chapters, ${questions.length} questions, 0 KaTeX errors, ${traceIds.length} traces, ${excludedIds.length} excluded focus items, contrast OK.`);

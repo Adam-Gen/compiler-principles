@@ -4,7 +4,7 @@
 
 # Compiler Principles · Interactive Study Guide
 
-A zero-dependency, 100% offline static study web app for Chinese undergraduate Compiler Principles courses, featuring 9 chapters, 74 key points, 506 curated questions, 4 timed mock exams, and interactive parsing walkthroughs.
+A zero-dependency, 100% offline static study web app for Chinese undergraduate Compiler Principles courses, featuring 9 chapters, 74 key points, 505 curated questions, exam-focus unit drills, 4 timed mock exams, and interactive parsing walkthroughs.
 
 [简体中文](README.md) | **English**
 
@@ -38,16 +38,16 @@ A zero-dependency, 100% offline static study web app for Chinese undergraduate C
 - **Interactive Expression Compiler Demo**: Enter arithmetic or assignment expressions (or pick from 3 presets) to inspect all 5 pipeline stages: token stream, step-by-step recursive-descent trace, SVG AST, three-address IR, and target assembly instructions.
 - **Worked Chapter 5 Parsing Walkthrough**: Custom `<syntax-lesson>` component guiding through Example 5.17 (`bac#`) across 5 methods—derivation & parse tree, recursive descent, LL(1) predictive parsing, SLR(1) shift-reduce, and precedence analysis—with auto-play and slide cross-references (slides 16–25).
 - **Question-Specific Step-by-Step Traces**: Custom `<question-trace>` component covering 11 classic parsing problems (7 LL(1), 2 SLR(1), 2 LR(1)) with live input tape, symbol/state stacks, and table lookups.
-- **Dual Question Pools**: 384 course & past-exam questions plus 122 AI-generated objective questions (506 total). Both pools track independent resume records; inline per-key-point quizzes persist progress individually and support one-click reset.
+- **Dual Question Pools & Exam-Focus Units**: 383 course & past-exam questions plus 122 AI-generated objective questions (505 total), plus 11 syllabus-aligned Exam-Focus drill units (498 in-scope questions with 7 excluded out-of-scope items). Both pools track independent resume records; inline per-key-point quizzes persist progress individually and support one-click reset.
 - **Timed Mock Exams**: 4 full 120-minute, 100-point past exam papers (Exam A–D, 26 questions each) with a question navigator drawer, instant objective grading, and post-exam reports.
 - **Fully Offline Math & Lightbox**: Bundles KaTeX v0.16.11 with an offline Unicode math fallback and makes zero external CDN calls. Every diagram and course slide supports wheel zoom, drag pan, and double-click reset.
 - **Client-Side Persistence & Shortcuts**: Stores history, wrong-answer notebook, bookmarks, mastered topics, and personal notes in browser `localStorage` with JSON export/import backup, `Ctrl+K` global search, and light/dark themes.
 
 ## Dataset Summary
 
-> Note: The homepage hero displays `384` for the main course & exam pool. The dedicated AI Bank tab adds `122` objective questions, totaling `506`. All 506 questions link to 1–3 unique key points within their chapter (100% linkage), and all 74 key points have linked practice questions.
+> Note: The homepage hero displays `383` for the main course & exam pool. The dedicated AI Bank tab adds `122` objective questions, totaling `505`. All 505 questions link to 1–3 unique key points within their chapter (100% linkage), and all 74 key points have linked practice questions.
 
-### Chapter Coverage (9 Chapters / 74 Key Points / 506 Questions)
+### Chapter Coverage (9 Chapters / 74 Key Points / 505 Questions)
 
 | ID | Chapter | Module | Key Points | Questions |
 | :--- | :--- | :--- | ---: | ---: |
@@ -58,24 +58,24 @@ A zero-dependency, 100% offline static study web app for Chinese undergraduate C
 | `ch05` | Ch. 5 Syntax Analysis | Frontend | 10 | 91 |
 | `ch06` | Ch. 6 Symbol Tables & Syntax-Directed Translation | Frontend | 9 | 54 |
 | `ch07` | Ch. 7 Intermediate Code Generation | Frontend | 7 | 51 |
-| `ch08` | Ch. 8 Runtime Storage & Code Optimization | Backend | 9 | 49 |
+| `ch08` | Ch. 8 Runtime Storage & Code Optimization | Backend | 9 | 48 |
 | `ch09` | Ch. 9 Target Code Generation | Backend | 7 | 21 |
 
 ### Question Type Breakdown
 
 | Type | Course / Exam Pool | AI Pool | Total |
 | :--- | ---: | ---: | ---: |
-| Single choice (`单选题`) | 171 | 4 | 175 |
+| Single choice (`单选题`) | 170 | 4 | 174 |
 | Multiple choice (`多选题`) | 17 | 61 | 78 |
 | True / False (`判断题`) | 43 | 0 | 43 |
 | Fill-in-the-blank (`填空题`) | 31 | 57 | 88 |
 | Short answer (`简答题`) | 22 | 0 | 22 |
 | Derivation & construction (`计算与构造题`) | 100 | 0 | 100 |
-| **Total** | **384** | **122** | **506** |
+| **Total** | **383** | **122** | **505** |
 
-- Difficulty tiers: 135 basic, 268 intermediate, 103 advanced.
-- Course / exam pool composition: 239 chapter exercises, 104 past exam questions (26 each in A–D), 18 slide-adapted exercises, 12 review exercises, 11 exam-focus exercises.
-- Visual assets: 168 PNG diagrams in `assets/images/` + 10 Chapter 5 slides in `assets/lesson/`.
+- Difficulty tiers: 135 basic, 267 intermediate, 103 advanced.
+- Course / exam pool composition: 238 chapter exercises, 104 past exam questions (26 each in A–D), 18 slide-adapted exercises, 12 review exercises, 11 exam-focus exercises.
+- Visual assets: 168 PNG diagrams in `assets/images/` + 9 Chapter 5 slides in `assets/lesson/`.
 
 ## Quick Start
 
