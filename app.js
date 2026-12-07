@@ -222,7 +222,6 @@
   ]);
 
   const FOCUS_PARTIAL_NOTES = new Map([
-    ['q-ch05-041', '考纲提示：第（5）问算符优先 / 简单优先分析课上未讲可跳过，重点完成第（1）–（4）问。'],
     ['q-ch06-012', '考纲提示：选项 D 涉及已划掉的 6.8 L-属性自底向上翻译，本题主考点为 6.4–6.5 的 S-SDD 与 L-SDD 区分。']
   ]);
 
@@ -231,17 +230,14 @@
   const RUNTIME_KPS = new Set(['ch08-kp08', 'ch08-kp09']);
   const OPT_KPS = new Set(['ch08-kp01', 'ch08-kp02', 'ch08-kp03', 'ch08-kp04', 'ch08-kp05', 'ch08-kp06', 'ch08-kp07']);
   const hasAnyKp = (q, set) => (q.keyPointIds || []).some((id) => set.has(id));
-  const isExerciseClassQuestion = (q) =>
-    /习题课|习题\.ppt|综合练习\.ppt/.test(q.source || '') ||
-    q.id.startsWith('q-ppt-focus-') ||
-    q.id.startsWith('q-exam-focus-');
+  const isExerciseClassQuestion = (q) => (q.source || '').includes('ch01-ch9习题课');
 
   const FOCUS_POOL = allQuestions.filter((q) => !FOCUS_EXCLUDED.has(q.id));
   const FOCUS_UNITS = [
     {
-      id: 'ex-class', group: '必看来源', num: 'UNIT 00', title: '习题课与重点专项', badge: '老师点名', core: true, chapterId: 'ch05',
-      note: '老师两次强调多看 ch01-ch9习题课.pdf 及各章习题课内容，已合并课件重点专项题。',
-      tags: [{ text: 'ch01-ch9习题课.pdf', hot: true }, { text: '1-4 / ch05 / ch06-09 习题课', hot: true }, { text: '各章习题 PPT' }, { text: '课件重点专项' }],
+      id: 'ex-class', group: '必看来源', num: 'UNIT 00', title: '习题课讲义原题', badge: '老师点名', core: true, chapterId: 'ch05',
+      note: '老师两次强调多看 ch01-ch9习题课.pdf（第 1–9 章全套习题课讲义，共 36 道去重原题）。',
+      tags: [{ text: 'ch01-ch9习题课.pdf', hot: true }, { text: '1–5 章文法 / 自动机 / LL(1) / LR', hot: true }, { text: '6–9 章 SDT / 中间代码 / 优化', hot: true }],
       match: (q) => isExerciseClassQuestion(q)
     },
     {
@@ -272,7 +268,7 @@
       id: 'u5-bottomup', group: '前半程：基础概念、文法自动机与语法分析', num: 'UNIT 05', title: '课件第 5 章 自底向上 LR 分析', badge: '大题核心', core: true, chapterId: 'ch05',
       note: '对应知识库第 5 章后半，覆盖 LR(0)、SLR、LR(1) 与 LALR；课上未讲的算符优先已排除。',
       tags: [{ text: '5.1–5.2 LR 概述' }, { text: '5.3 LR(0)', hot: true }, { text: '5.4 SLR', hot: true }, { text: '5.5 LR(1)', hot: true }, { text: '5.6 LALR', hot: true }, { text: '算符优先', skip: true }],
-      match: (q) => q.chapterId === 'ch05' && (hasAnyKp(q, BOTTOMUP_KPS) || q.id === 'q-ch05-041')
+      match: (q) => q.chapterId === 'ch05' && hasAnyKp(q, BOTTOMUP_KPS)
     },
     {
       id: 'u6-sdt', group: '前半程：基础概念、文法自动机与语法分析', num: 'UNIT 06', title: '课件第 6 章 语法制导翻译', badge: '常规重点', core: false, chapterId: 'ch06',
@@ -1371,7 +1367,7 @@
       ? `按期末考纲整理 ${FOCUS_POOL.length} 题，已自动排除 ${FOCUS_EXCLUDED.size} 道不考题`
       : tab === 'ai'
         ? `根据课件改编的客观与填空题，已练 ${s.aiAnsweredQs} / ${AI_QUESTIONS.length}`
-        : `收集试题、习题课与课件练习，已练 ${s.answeredQs} / ${s.totalQs}`;
+        : `收集试题与 ch01-ch9 习题课原题，已练 ${s.answeredQs} / ${s.totalQs}`;
 
     appRoot.innerHTML = `
       <div class="page-wrap page-wrap--hub view-enter">
@@ -1529,7 +1525,7 @@
             <span class="meta-label">算符优先 · 6.6 · 6.8，另含 ${FOCUS_PARTIAL_NOTES.size} 题局部提示</span>
           </summary>
           <div class="disclosure__body">
-            <p class="focus-summary__desc">排除题目仍保留在完整题库中。综合题 q-ch05-041 仅第 5 问算符优先可跳过，q-ch06-012 仅选项 D 涉及 6.8，两题保留训练并在作答页显示提示。</p>
+            <p class="focus-summary__desc">排除题目仍保留在完整题库中。q-ch06-012 仅选项 D 涉及 6.8，保留训练并在作答页显示提示。</p>
             <div>${excludedRows}</div>
           </div>
         </details>
@@ -1761,7 +1757,7 @@
           <span class="meta-label" id="sourcePracticeStatus" role="status"></span>
         </div>
         <select class="field-select" id="practiceSource" aria-label="选择题目出处" required>
-          <option value="">选择习题课、作业或课件</option>
+          <option value="">选择 PDF 来源</option>
         </select>
         <select class="field-select" id="sourceScope" aria-label="练习范围">
           <option value="all">全部题目</option>
@@ -1835,7 +1831,7 @@
       ui.practiceSource = sourceSelect.value;
       const count = availableSources.get(ui.practiceSource)?.size || 0;
       document.getElementById('startSourceBtn').disabled = count === 0;
-      let status = '选一份习题课、作业或课件集中练习';
+      let status = '选一份 PDF 讲义或题集集中练习';
       if (ui.practiceSource) {
         if (ui.sourceScope === 'wrong') status = count ? `错题 ${count} 道` : '暂无错题';
         else if (ui.sourceScope === 'unanswered') status = count ? `未做 ${count} 道` : '已全部做过';
@@ -1852,7 +1848,7 @@
         availableSources = new Map();
         for (const [name, ids] of practiceSources) availableSources.set(name, new Set([...ids].filter(matches)));
       }
-      sourceSelect.innerHTML = '<option value="">选择习题课、作业或课件</option>' + sourceOptions(availableSources, ui.practiceSource);
+      sourceSelect.innerHTML = '<option value="">选择 PDF 来源</option>' + sourceOptions(availableSources, ui.practiceSource);
       updateSourceStatus();
     }
     sourceSelect.onchange = updateSourceStatus;

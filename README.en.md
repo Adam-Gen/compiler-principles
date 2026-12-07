@@ -4,7 +4,7 @@
 
 # Compiler Principles · Interactive Study Guide
 
-A zero-dependency, 100% offline static study web app for Chinese undergraduate Compiler Principles courses, featuring 9 chapters, 74 key points, 401 curated questions, exam-focus unit drills, and interactive parsing walkthroughs.
+A zero-dependency, 100% offline static study web app for Chinese undergraduate Compiler Principles courses, featuring 9 chapters, 74 key points, 333 curated questions, exam-focus unit drills, and interactive parsing walkthroughs.
 
 [简体中文](README.md) | **English**
 
@@ -37,44 +37,44 @@ A zero-dependency, 100% offline static study web app for Chinese undergraduate C
 
 - **Interactive Expression Compiler Demo**: Enter arithmetic or assignment expressions (or pick from 3 presets) to inspect all 5 pipeline stages: token stream, step-by-step recursive-descent trace, SVG AST, three-address IR, and target assembly instructions.
 - **Worked Chapter 5 Parsing Walkthrough**: Custom `<syntax-lesson>` component guiding through Example 5.17 (`bac#`) across 5 methods—derivation & parse tree, recursive descent, LL(1) predictive parsing, SLR(1) shift-reduce, and precedence analysis—with auto-play and slide cross-references (9 captures across slides 16–25, excluding unreferenced slide 19).
-- **Question-Specific Step-by-Step Traces**: Custom `<question-trace>` component covering 9 classic parsing problems (6 LL(1), 1 SLR(1), 2 LR(1)) with live input tape, symbol/state stacks, and table lookups.
-- **Streamlined Navigation & Dual Question Pools**: Uses 4 top-level tabs (Home, Study, Practice, Records). Practice groups 3 sub-tabs: syllabus-aligned Exam-Focus units (default; 11 units, 394 in-scope questions, 7 excluded out-of-scope items, 2 partial skip banners), Regular Bank (279), and AI Bank (122; 401 total). Both pools track independent resume records; inline per-key-point quizzes persist progress individually and support one-click reset.
+- **Question-Specific Step-by-Step Traces**: Custom `<question-trace>` component covering 7 classic parsing problems (4 LL(1), 1 SLR(1), 2 LR(1)) with live input tape, symbol/state stacks, and table lookups.
+- **Streamlined Navigation & Dual Question Pools**: Uses 4 top-level tabs (Home, Study, Practice, Records). Practice groups 3 sub-tabs: syllabus-aligned Exam-Focus units (default; 11 units, 326 in-scope questions, 7 excluded out-of-scope items, 1 partial skip banner), Regular Bank (211 questions aligned strictly to the two canonical course PDFs), and AI Bank (122; 333 total). Both pools track independent resume records; inline per-key-point quizzes persist progress individually and support one-click reset.
 - **Fully Offline Math & Lightbox**: Bundles KaTeX v0.16.11 with an offline Unicode math fallback and makes zero external CDN calls. Every diagram and course slide supports wheel zoom, drag pan, and double-click reset.
 - **Client-Side Persistence & Shortcuts**: Stores history, wrong-answer notebook, bookmarks, mastered topics, and personal notes in browser `localStorage` under the unified Records (`记录`) tab (mistakes, bookmarks, and JSON backup, with source filters for regular and AI pools). `Ctrl+K` global search covers both pools with title/tag priority ranking, alongside warm-paper/Oxford-blue light and slate-charcoal dark themes.
 
 ## Dataset Summary
 
-> Note: The homepage hero displays `401` for the combined bank (279 regular + 122 AI objective questions). The Exam-Focus sub-tab defaults to `394` in-scope questions while keeping the 7 excluded items accessible inside the full bank and a collapsible preview. All 401 questions link to 1–3 unique key points within their chapter (100% linkage), and all 74 key points have linked practice questions.
+> Note: The homepage hero displays `333` for the combined bank (211 regular + 122 AI objective questions). The Exam-Focus sub-tab defaults to `326` in-scope questions while keeping the 7 excluded items accessible inside the full bank and a collapsible preview. All 333 questions link to 1–3 unique key points within their chapter (100% linkage), and all 74 key points have linked practice questions.
 
-### Chapter Coverage (9 Chapters / 74 Key Points / 401 Questions)
+### Chapter Coverage (9 Chapters / 74 Key Points / 333 Questions)
 
 | ID | Chapter | Module | Key Points | Questions |
 | :--- | :--- | :--- | ---: | ---: |
-| `ch01` | Ch. 1 Introduction to Compilers | Fundamentals | 7 | 52 |
-| `ch02` | Ch. 2 Formal Languages | Fundamentals | 9 | 60 |
-| `ch03` | Ch. 3 Finite Automata | Fundamentals | 8 | 41 |
-| `ch04` | Ch. 4 Lexical Analysis | Frontend | 8 | 18 |
-| `ch05` | Ch. 5 Syntax Analysis | Frontend | 10 | 56 |
-| `ch06` | Ch. 6 Symbol Tables & Syntax-Directed Translation | Frontend | 9 | 54 |
-| `ch07` | Ch. 7 Intermediate Code Generation | Frontend | 7 | 51 |
-| `ch08` | Ch. 8 Runtime Storage & Code Optimization | Backend | 9 | 48 |
-| `ch09` | Ch. 9 Target Code Generation | Backend | 7 | 21 |
+| `ch01` | Ch. 1 Introduction to Compilers | Fundamentals | 7 | 51 |
+| `ch02` | Ch. 2 Formal Languages | Fundamentals | 9 | 53 |
+| `ch03` | Ch. 3 Finite Automata | Fundamentals | 8 | 32 |
+| `ch04` | Ch. 4 Lexical Analysis | Frontend | 8 | 13 |
+| `ch05` | Ch. 5 Syntax Analysis | Frontend | 10 | 47 |
+| `ch06` | Ch. 6 Symbol Tables & Syntax-Directed Translation | Frontend | 9 | 47 |
+| `ch07` | Ch. 7 Intermediate Code Generation | Frontend | 7 | 35 |
+| `ch08` | Ch. 8 Runtime Storage & Code Optimization | Backend | 9 | 40 |
+| `ch09` | Ch. 9 Target Code Generation | Backend | 7 | 15 |
 
 ### Question Type Breakdown
 
 | Type | Regular Pool | AI Pool | Total |
 | :--- | ---: | ---: | ---: |
-| Single choice (`单选题`) | 130 | 4 | 134 |
-| Multiple choice (`多选题`) | 5 | 61 | 66 |
-| True / False (`判断题`) | 23 | 0 | 23 |
-| Fill-in-the-blank (`填空题`) | 11 | 57 | 68 |
-| Short answer (`简答题`) | 22 | 0 | 22 |
-| Derivation & construction (`计算与构造题`) | 88 | 0 | 88 |
-| **Total** | **279** | **122** | **401** |
+| Single choice (`单选题`) | 129 | 4 | 133 |
+| Multiple choice (`多选题`) | 0 | 61 | 61 |
+| True / False (`判断题`) | 26 | 0 | 26 |
+| Fill-in-the-blank (`填空题`) | 3 | 57 | 60 |
+| Short answer (`简答题`) | 11 | 0 | 11 |
+| Derivation & construction (`计算与构造题`) | 42 | 0 | 42 |
+| **Total** | **211** | **122** | **333** |
 
-- Difficulty tiers: 98 basic, 214 intermediate, 89 advanced.
-- Regular pool composition: 172 collected multiple-choice & homework questions, 33 exercise-class PDF questions, 33 chapter exercise PPT questions, 18 slide-adapted exercises, 12 review supplements, 11 exam-focus exercises.
-- Visual assets: 159 PNG diagrams in `assets/images/` + 9 Chapter 5 slides in `assets/lesson/`.
+- Difficulty tiers: 100 basic, 181 intermediate, 52 advanced.
+- Regular pool composition: 175 questions from `收集的一些选择题和往年布置的作业含答案.pdf` (155 deduplicated objective + 20 homework derivations/proofs) and 36 deduplicated questions from `ch01-ch9习题课.pdf`.
+- Visual assets: 130 PNG diagrams in `assets/images/` + 9 Chapter 5 slides in `assets/lesson/`.
 
 ## Quick Start
 
@@ -138,12 +138,12 @@ compiler-principles/
 ├── markdown.js                  # Markdown, GFM tables, and offline KaTeX renderer
 ├── assets/
 │   ├── favicon.svg              # Syntax-tree brand icon
-│   ├── images/                  # 159 referenced diagram PNGs
+│   ├── images/                  # 130 referenced diagram PNGs
 │   ├── katex/                   # Vendored KaTeX v0.16.11 bundle + MIT license
-│   └── lesson/                  # Ch. 5 walkthrough, 9 question traces, 9 lesson slides
+│   └── lesson/                  # Ch. 5 walkthrough, 7 question traces, 9 lesson slides
 ├── data/
 │   ├── knowledge.json           # Editable source: 9 chapters, 74 key points
-│   ├── questions.json           # Editable source: 401 questions
+│   ├── questions.json           # Editable source: 333 questions
 │   ├── exams.json               # Empty exam list placeholder (4 mock papers removed)
 │   └── bundle.js                # Generated bundle (window.COMPILER_REVIEW_DATA)
 ├── scripts/
@@ -163,7 +163,7 @@ compiler-principles/
 ## License & Copyright Notice
 
 - **Original Code & Scripts**: Licensed under the [MIT License](LICENSE) (`index.html`, `styles.css`, `app.js`, `markdown.js`, `assets/favicon.svg`, `assets/lesson/*.js`, `scripts/*.py`, and `scripts/*.mjs`).
-- **Course Materials & Exercise Assets**: The 159 diagrams in `assets/images/`, the 9 slide captures (`assets/lesson/slide-16.png`–`slide-25.png`, excluding unreferenced `slide-19.png`), and course-sourced question stems/homework excerpts are **excluded from the MIT License**. Rights remain with their respective original authors, instructors, and publishers. These materials are provided solely for personal educational study and non-commercial review.
+- **Course Materials & Exercise Assets**: The 130 diagrams in `assets/images/`, the 9 slide captures (`assets/lesson/slide-16.png`–`slide-25.png`, excluding unreferenced `slide-19.png`), and course-sourced question stems/homework excerpts are **excluded from the MIT License**. Rights remain with their respective original authors, instructors, and publishers. These materials are provided solely for personal educational study and non-commercial review.
 - **Third-Party Software**: Bundles KaTeX v0.16.11 under the MIT License (`assets/katex/LICENSE`).
 
 See [NOTICE](NOTICE) for full attribution and takedown instructions.

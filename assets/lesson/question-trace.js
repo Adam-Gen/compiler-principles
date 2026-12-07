@@ -9,8 +9,6 @@
     'q-ch05-027': {input:'(a,a)$',rules:listRules('L','L′')},
     'q-ch05-030': {input:'aaabd$',rules:[['S','a H','a'],['H','a M d','a'],['H','d','d'],['M','A b','a e'],['M','','b d'],['A','a M','a'],['A','e','e']]},
     'q-ch05-033': {input:'(a,(a,a))#',second:'(((a,a),∩,(a)),a)#',rules:listRules('T','T′','∩')},
-    'q-ch05-041': {input:'((a,∧),a)#',rules:listRules('T','T′','∧')},
-    'q-ppt-focus-sdd-03': {input:'id+(id+)$',rules:[['E','T R','id ('],['R','+ T R','+'],['R','',') $'],['T','id','id'],['T','( E )','(']]},
     'q-ch05-028': {input:'ab#',lr:'SLR(1)',rules:[['A','a A d'],['A','a A b'],['A','']],
       states:[{A:1,a:'s2',b:'r3',d:'r3','#':'r3'},{'#':'OK'},{A:3,a:'s2',b:'r3',d:'r3','#':'r3'},{d:'s4',b:'s5'},{b:'r1',d:'r1','#':'r1'},{b:'r2',d:'r2','#':'r2'}]}
   };
