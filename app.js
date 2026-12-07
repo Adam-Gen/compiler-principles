@@ -84,7 +84,11 @@
   }
   const quizGroups = new Map();
   const quizCandidateCounts = new Map();
+  // Keep one version of this near-identical setup in lesson quizzes.
+  // Its changed F/P symbol gives a different answer, so saved answers stay separate.
+  const quizVariantIds = new Set(['q-ch02-017']);
   for (const q of QUESTIONS) {
+    if (quizVariantIds.has(q.id)) continue;
     const normalize = value => String(value).normalize('NFKC').replace(/\s+/gu, '');
     const signature = JSON.stringify([q.type, normalize(q.stem),
       (q.options || []).map(normalize), q.images || []]);
