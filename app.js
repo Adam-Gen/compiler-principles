@@ -869,6 +869,7 @@
               <button class="text-link" id="homeSyntaxLesson" type="button">例 5.17 语法分析全过程 ${ICON.arrowRight}</button>
               <button class="text-link" id="homeGuideCh05" type="button">第5章题型手册 ${ICON.arrowRight}</button>
               <button class="text-link" id="homeGuideCh06" type="button">SDD 焚决 ${ICON.arrowRight}</button>
+              <button class="text-link" id="homeSddLab" type="button">SDD 推导动画 ${ICON.arrowRight}</button>
             </div>
           </header>
           <div class="directory-grid">${directory}</div>
@@ -930,6 +931,7 @@
     document.getElementById('homeSyntaxLesson').onclick = openSyntaxLesson;
     document.getElementById('homeGuideCh05').onclick = () => openStudyGuide('ch05');
     document.getElementById('homeGuideCh06').onclick = () => openStudyGuide('ch06');
+    document.getElementById('homeSddLab').onclick = () => openSddLab();
     document.getElementById('homeEnterStudyBtn').onclick = () => setView('knowledge');
     document.getElementById('homeEnterFocusBtn').onclick = () => { ui.practice = null; setView('focus'); };
     const homeResumeBtn = document.getElementById('homeResumeBtn');
@@ -1021,6 +1023,14 @@
               </button>
             `;
           }
+          if (c.id === 'ch06') {
+            sidebarGroupsHtml += `
+              <button class="kp-toc__item kp-toc__item--lab" data-scroll-el="sdd-lab" type="button">
+                <span class="kp-toc__dot" aria-hidden="true"></span>
+                <span>SDD 语法制导翻译动画</span>
+              </button>
+            `;
+          }
           if (c.id === 'ch05') {
             sidebarGroupsHtml += `
               <button class="kp-toc__item kp-toc__item--lab" data-scroll-el="first-follow-lab" type="button">
@@ -1099,6 +1109,7 @@
 
             ${renderStudyGuide(ch.id)}
             ${ch.id === 'ch05' ? '<first-follow-lab id="first-follow-lab"></first-follow-lab><syntax-lesson id="syntax-lesson"></syntax-lesson>' : ''}
+            ${ch.id === 'ch06' ? '<sdd-lab id="sdd-lab"></sdd-lab>' : ''}
             ${filteredKps.length
               ? filteredKps.map((kp) => renderKeyPointArticle(kp, false)).join('')
               : '<div class="empty-state"><h3>当前筛选下暂无知识点</h3><p>切换上方筛选条件查看本章全部内容</p></div>'}
@@ -2077,6 +2088,7 @@
           ${!objQuestion ? `<div class="analysis-box"><h4 class="analysis-box__title">标准答案</h4><div class="md-content">${MD.renderMarkdown(q.answer)}</div></div>` : ''}
           ${window.questionTraceMarkup(q.id)}
           ${q.id === 'q-ch05-025' ? '<a class="demo-link-card" href="assets/lesson/q-ch05-025-demo.html" target="_blank" rel="noopener"><span class="demo-link-card__body"><strong>29 帧逐步动画演示</strong><small>可空多米诺 SVG · FIRST / FOLLOW 穿透 · 同步落格 LL(1) 表</small></span><span class="demo-link-card__cta">打开演示 →</span></a>' : ''}
+          ${window.sddLabQuestionHasDemo && window.sddLabQuestionHasDemo(q.id) ? `<button type="button" class="demo-link-card demo-link-card--btn" data-open-sdd-q="${MD.escapeHtml(q.id)}"><span class="demo-link-card__body"><strong>SDD 逐步推导动画演示</strong><small>带标注语法树 · 属性流向箭头 · LR 扩展语义栈联动</small></span><span class="demo-link-card__cta">打开本题动画 →</span></button>` : ''}
           <div class="analysis-box"><h4 class="analysis-box__title">解析</h4><div class="md-content">${MD.renderMarkdown(q.analysis)}</div></div>
           ${renderKpLinks(q)}
         </div>
@@ -2818,13 +2830,28 @@
       el.scrollIntoView({ block: 'start' });
     }
   }
+  function openSddLab(qid) {
+    ui.knowledgeChapterId = 'ch06';
+    setView('knowledge');
+    const el = document.getElementById('sdd-lab');
+    if (el) {
+      if (qid && typeof el.selectQuestion === 'function') el.selectQuestion(qid);
+      el.scrollIntoView({ block: 'start' });
+    }
+  }
   function openFirstFollowLab() { openCh05Tool('first-follow-lab'); }
   function openSyntaxLesson() { openCh05Tool('syntax-lesson'); }
+  appRoot.addEventListener('click', (e) => {
+    const sddBtn = e.target && e.target.closest && e.target.closest('[data-open-sdd-q]');
+    if (sddBtn) openSddLab(sddBtn.dataset.openSddQ);
+  });
   function applyHashRoute() {
     if (location.hash === '#first-follow-lab') { openFirstFollowLab(); return true; }
     if (location.hash === '#syntax-lesson') { openSyntaxLesson(); return true; }
     if (location.hash === '#guide-ch05') { openStudyGuide('ch05'); return true; }
     if (location.hash === '#guide-ch06') { openStudyGuide('ch06'); return true; }
+    if (location.hash === '#sdd-lab') { openSddLab(); return true; }
+    if (location.hash.startsWith('#sdd-lab=')) { openSddLab(decodeURIComponent(location.hash.slice(9))); return true; }
     return false;
   }
   window.addEventListener('hashchange', applyHashRoute);

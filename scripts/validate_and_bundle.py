@@ -40,6 +40,7 @@ JS_FILES = (
     "app.js",
     "markdown.js",
     "assets/lesson/study-guides.js",
+    "assets/lesson/sdd-lab.js",
     "assets/lesson/first-follow-lab.js",
     "assets/lesson/lesson.js",
     "assets/lesson/question-trace.js",

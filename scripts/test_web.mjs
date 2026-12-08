@@ -27,6 +27,7 @@ for (const rel of [
   'markdown.js',
   'data/bundle.js',
   'assets/lesson/study-guides.js',
+  'assets/lesson/sdd-lab.js',
   'assets/lesson/first-follow-lab.js',
   'assets/lesson/lesson.js',
   'assets/lesson/question-trace.js'
@@ -208,6 +209,34 @@ for (const [chId, g] of Object.entries(GUIDES)) {
   }
 }
 assert.equal(katexErrorCount, 0, `expected 0 KaTeX errors including study guides, got ${katexErrorCount}`);
+
+// 6e. sdd-lab.js animation engine checks
+const SDD = sandbox.SddLabEngine;
+assert.ok(SDD && elements['sdd-lab'], 'sdd-lab custom element or engine missing');
+assert.equal(SDD.runLrSdd('(a,(a))').finalOutput, 2);
+assert.equal(SDD.runLrSdd('((a))').finalOutput, 2);
+assert.equal(SDD.runLrSdd('((a),(a))').finalOutput, 3);
+assert.equal(SDD.runLrSdd('(a,(a))').frames.length, 15);
+for (const [qid, ref] of Object.entries(SDD.QUESTION_PRESET_MAP)) {
+  assert.ok(qMap.has(qid), `sdd-lab maps missing question: ${qid}`);
+  assert.ok(SDD.PRESETS.some((p) => p.id === ref.presetId), `sdd-lab missing preset: ${ref.presetId}`);
+}
+for (const p of SDD.PRESETS) {
+  if (p.mode !== 'tree') continue;
+  for (const [vk, vSpec] of Object.entries(p.variants)) {
+    const nodeIds = new Set(vSpec.nodes.map((n) => n.id));
+    for (const [a, b] of vSpec.edges) {
+      assert.ok(nodeIds.has(a) && nodeIds.has(b), `bad edge ${a}->${b} in ${p.id}/${vk}`);
+    }
+    const frames = SDD.buildTreeFrames(vSpec);
+    assert.ok(frames.length >= 4, `too few frames in ${p.id}/${vk}`);
+    for (const f of frames) {
+      for (const fl of f.flows) {
+        assert.ok(nodeIds.has(fl.from) && nodeIds.has(fl.to), `bad flow in ${p.id}/${vk}`);
+      }
+    }
+  }
+}
 
 // 7. Exam-focus exclusions & unit coverage sanity check against app.js
 const appSrc = fs.readFileSync(path.join(WEB, 'app.js'), 'utf8');
