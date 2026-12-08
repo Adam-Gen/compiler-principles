@@ -26,6 +26,7 @@ for (const rel of [
   'assets/katex/katex.min.js',
   'markdown.js',
   'data/bundle.js',
+  'assets/lesson/exam-paper-focus.js',
   'assets/lesson/study-guides.js',
   'assets/lesson/sdd-lab.js',
   'assets/lesson/first-follow-lab.js',
@@ -237,6 +238,30 @@ for (const p of SDD.PRESETS) {
     }
   }
 }
+
+// 6f. exam-paper-focus.js offline engine & reference checks
+const epfSrc = fs.readFileSync(path.join(lessonDir, 'exam-paper-focus.js'), 'utf8');
+assert.ok(!/https?:\/\//.test(epfSrc), 'exam-paper-focus.js must stay 100% offline with zero external URLs');
+const EPF = sandbox.ExamPaperFocusEngine;
+assert.ok(EPF && elements['exam-paper-focus'], 'exam-paper-focus custom element or engine missing');
+assert.equal(EPF.SLR_MODEL.states.length, 12, 'expected 12 SLR(1) states');
+assert.equal(EPF.SLR_MODEL.conflicts.length, 0, 'expected 0 SLR(1) conflicts');
+const r1 = EPF.runSlrEval('3*5+4');
+assert.equal(r1.finalVal, 19);
+assert.equal(r1.frames.length, 14);
+assert.equal(EPF.runSlrEval('3+5*4').finalVal, 23);
+assert.equal(EPF.runSlrEval('(3+5)*4').finalVal, 32);
+assert.equal(EPF.runSlrEval('2*(4+6)*3').finalVal, 60);
+const urlRe = /^([AB]([AB01_]*[AB01])*\.)*[AB]([AB01_]*[AB01])*$/;
+for (const sample of ['', 'A', 'B0', 'A_1.B0', 'A__B', 'A.B.A0', 'A_', '0A', '_A', '.A', 'A.', 'A..B', 'A_.B', 'A.0B', 'A.B_']) {
+  assert.equal(EPF.testUrlString(sample).accepted, urlRe.test(sample), `URL DFA mismatch on ${sample}`);
+}
+for (const qid of EPF.ALL_RELATED_QIDS) assert.ok(qMap.has(qid), `exam-paper-focus missing related qid: ${qid}`);
+for (const it of EPF.OBJECTIVE_ITEMS) {
+  if (it.qid) assert.ok(qMap.has(it.qid), `exam-paper-focus objective missing qid: ${it.qid}`);
+  if (it.sddQ) assert.ok(qMap.has(it.sddQ), `exam-paper-focus objective missing sddQ: ${it.sddQ}`);
+}
+assert.ok(fs.existsSync(path.join(WEB, 'assets/images/b483905eff919186-page-032.png')), 'missing q-ch03-012 textbook diagram');
 
 // 7. Exam-focus exclusions & unit coverage sanity check against app.js
 const appSrc = fs.readFileSync(path.join(WEB, 'app.js'), 'utf8');

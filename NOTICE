@@ -2,7 +2,7 @@ THIRD-PARTY NOTICES AND CONTENT LICENSE BOUNDARY
 
 1. Original Source Code (MIT License)
 The web application code (`index.html`, `styles.css`, `app.js`, `markdown.js`,
-`assets/favicon.svg`, `assets/lesson/study-guides.js`, `assets/lesson/sdd-lab.js`, `assets/lesson/first-follow-lab.js`, `assets/lesson/q-ch05-025-demo.html`, `assets/lesson/lesson.js`, `assets/lesson/question-trace.js`)
+`assets/favicon.svg`, `assets/lesson/exam-paper-focus.js`, `assets/lesson/study-guides.js`, `assets/lesson/sdd-lab.js`, `assets/lesson/first-follow-lab.js`, `assets/lesson/q-ch05-025-demo.html`, `assets/lesson/lesson.js`, `assets/lesson/question-trace.js`)
 and maintenance scripts (`scripts/*.py`, `scripts/*.mjs`) are licensed under the MIT License.
 See `LICENSE` for the full text.
 

@@ -865,6 +865,7 @@
               <span class="meta-label">已掌握 ${stats.masteredKps} / ${stats.totalKps}</span>
             </div>
             <div class="home-directory__links">
+              <button class="text-link" id="homeExamPaperFocus" type="button">期末卷重点精讲 ${ICON.arrowRight}</button>
               <button class="text-link" id="homeFirstFollowLab" type="button">FIRST/FOLLOW/SELECT 推导 ${ICON.arrowRight}</button>
               <button class="text-link" id="homeSyntaxLesson" type="button">例 5.17 语法分析全过程 ${ICON.arrowRight}</button>
               <button class="text-link" id="homeGuideCh05" type="button">第5章题型手册 ${ICON.arrowRight}</button>
@@ -927,6 +928,7 @@
 
     updatePlayground();
 
+    document.getElementById('homeExamPaperFocus').onclick = () => openExamPaperFocus();
     document.getElementById('homeFirstFollowLab').onclick = openFirstFollowLab;
     document.getElementById('homeSyntaxLesson').onclick = openSyntaxLesson;
     document.getElementById('homeGuideCh05').onclick = () => openStudyGuide('ch05');
@@ -1578,6 +1580,8 @@
           </div>
         </div>
       </section>
+
+      <exam-paper-focus id="exam-paper-focus"></exam-paper-focus>
 
       ${groupsHtml}
     `;
@@ -2839,13 +2843,54 @@
       el.scrollIntoView({ block: 'start' });
     }
   }
+  function openExamPaperFocus(tab) {
+    ui.practice = null;
+    setView('focus');
+    const el = document.getElementById('exam-paper-focus');
+    if (el) {
+      if (tab && typeof el.selectTab === 'function') el.selectTab(tab);
+      el.scrollIntoView({ block: 'start' });
+    }
+  }
   function openFirstFollowLab() { openCh05Tool('first-follow-lab'); }
   function openSyntaxLesson() { openCh05Tool('syntax-lesson'); }
   appRoot.addEventListener('click', (e) => {
-    const sddBtn = e.target && e.target.closest && e.target.closest('[data-open-sdd-q]');
-    if (sddBtn) openSddLab(sddBtn.dataset.openSddQ);
+    const t = e.target;
+    if (!t || !t.closest) return;
+    const sddBtn = t.closest('[data-open-sdd-q], [data-epf-sdd]');
+    if (sddBtn) { openSddLab(sddBtn.dataset.openSddQ || sddBtn.dataset.epfSdd); return; }
+    const epfQ = t.closest('[data-epf-q]');
+    if (epfQ && QUESTION_MAP.has(epfQ.dataset.epfQ)) {
+      startPracticeSession('原题速查 · ' + epfQ.dataset.epfQ, 'focus', [epfQ.dataset.epfQ], true, null);
+      return;
+    }
+    const epfDrill = t.closest('[data-epf-drill]');
+    if (epfDrill) {
+      const ids = epfDrill.dataset.epfDrill.split(',').filter((id) => QUESTION_MAP.has(id));
+      if (ids.length) startPracticeSession(epfDrill.dataset.epfTitle || '关联原题专练', 'focus', ids, false, null);
+      return;
+    }
+    const epfCh = t.closest('[data-epf-ch]');
+    if (epfCh && CHAPTER_MAP.has(epfCh.dataset.epfCh)) {
+      ui.knowledgeChapterId = store.lastChapterId = epfCh.dataset.epfCh;
+      ui.knowledgeFilter = 'all';
+      saveState();
+      setView('knowledge');
+      return;
+    }
+    const epfRoute = t.closest('[data-epf-route]');
+    if (epfRoute) {
+      const h = epfRoute.dataset.epfRoute;
+      if (location.hash === h) applyHashRoute();
+      else location.hash = h;
+      return;
+    }
+    const epfImg = t.closest('[data-epf-img]');
+    if (epfImg) openImage(epfImg.dataset.epfImg, epfImg.dataset.epfCap || '原图预览', epfImg);
   });
   function applyHashRoute() {
+    if (location.hash === '#exam-paper-focus') { openExamPaperFocus(); return true; }
+    if (location.hash.startsWith('#exam-paper-focus=')) { openExamPaperFocus(decodeURIComponent(location.hash.slice(18))); return true; }
     if (location.hash === '#first-follow-lab') { openFirstFollowLab(); return true; }
     if (location.hash === '#syntax-lesson') { openSyntaxLesson(); return true; }
     if (location.hash === '#guide-ch05') { openStudyGuide('ch05'); return true; }
