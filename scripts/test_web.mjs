@@ -134,6 +134,7 @@ for (const id of traceIds) {
 const FFL = sandbox.FirstFollowLabEngine;
 assert.ok(FFL && elements['first-follow-lab'], 'first-follow-lab custom element or engine missing');
 const fflExpected = {
+  'ch05-025': { nullable: ['H', 'K', 'M', 'S'], followL: ['#', 'a', 'b', 'd', 'e', 'o'], isLL1: true },
   'ch05-030': { nullable: ['M'], followM: ['b', 'd'], isLL1: true },
   'ch05-026': { nullable: ["S'", 'T'], followT: ['#', '*'], isLL1: true },
   'chain': { nullable: ['A', 'B', 'C', 'K'], firstS: ['a', 'b', 'c', 'd'], isLL1: true },
@@ -150,6 +151,7 @@ for (const preset of FFL.PRESETS) {
   assert.equal(sortJson(d.finalNullable), sortJson(exp.nullable), `${preset.id} nullable mismatch`);
   assert.equal(d.isLL1, exp.isLL1, `${preset.id} isLL1 mismatch`);
   assert.ok(d.invariants.epsOk && d.invariants.endOk, `${preset.id} invariant failed`);
+  if (exp.followL) assert.equal(sortJson(d.finalFollow.L), sortJson(exp.followL));
   if (exp.followM) assert.equal(sortJson(d.finalFollow.M), sortJson(exp.followM));
   if (exp.followT) assert.equal(sortJson(d.finalFollow.T), sortJson(exp.followT));
   if (exp.followF) assert.equal(sortJson(d.finalFollow.F), sortJson(exp.followF));
@@ -163,6 +165,31 @@ for (const preset of FFL.PRESETS) {
 }
 assert.throws(() => FFL.parseGrammar(''), /至少输入/);
 assert.throws(() => FFL.parseGrammar('S a b'), /缺少箭头/);
+
+// 6c. q-ch05-025 offline animation page checks
+const demoHtml = fs.readFileSync(path.join(lessonDir, 'q-ch05-025-demo.html'), 'utf8');
+assert.ok(!/https?:\/\//.test(demoHtml), 'q-ch05-025-demo.html must stay 100% offline with zero external URLs');
+const demoScript = demoHtml.match(/<script>([\s\S]*?)<\/script>/)[1];
+new Function(demoScript);
+const demoSb = { Object, Array, String, Number, Boolean, Map, Set, Math, JSON };
+vm.runInNewContext(demoScript.slice(0, demoScript.indexOf('// UI State & Renderers')) + '; this._out = { PRODS, SELECT_INFO, PROVENANCE, FRAMES };', demoSb);
+const { PRODS: dProds, SELECT_INFO: dSel, PROVENANCE: dProv, FRAMES: dFrames } = demoSb._out;
+assert.equal(dFrames.length, 29, 'expected 29 frames in q-ch05-025-demo.html');
+const dRef = FFL.buildDerivation(FFL.parseGrammar(FFL.PRESETS.find((p) => p.id === 'ch05-025').grammar), '#');
+const dLast = dFrames.at(-1).snap;
+assert.equal(sortJson(dLast.nullable), sortJson(dRef.finalNullable));
+let demoCells = 0;
+for (const nt of ['S', 'M', 'H', 'L', 'K']) {
+  assert.equal(sortJson(dLast.first[nt]), sortJson(dRef.finalFirst[nt]));
+  assert.equal(sortJson(dLast.follow[nt]), sortJson(dRef.finalFollow[nt]));
+  for (const sym of dLast.first[nt]) assert.ok(dProv[`first:${nt}:${sym}`], `missing demo prov first:${nt}:${sym}`);
+  for (const sym of dLast.follow[nt]) assert.ok(dProv[`follow:${nt}:${sym}`], `missing demo prov follow:${nt}:${sym}`);
+}
+dProds.forEach((_, i) => {
+  assert.equal(sortJson(dSel[i].res), sortJson(dRef.finalSelect[i]));
+  demoCells += dSel[i].res.length;
+});
+assert.equal(demoCells, 20, 'expected 20 filled cells in q-ch05-025-demo.html');
 
 // 7. Exam-focus exclusions & unit coverage sanity check against app.js
 const appSrc = fs.readFileSync(path.join(WEB, 'app.js'), 'utf8');

@@ -12,6 +12,13 @@
 
   const PRESETS = [
     {
+      id: 'ch05-025',
+      label: '作业 q-ch05-025',
+      desc: '出自往年作业第 30 页：M 与 S 间接可空、FOLLOW(L) 穿透 S 拿 o，被 o 挡住不拿 f。',
+      demoHref: 'assets/lesson/q-ch05-025-demo.html',
+      grammar: 'S -> M H | a\nH -> L S o | ε\nK -> d M L | ε\nL -> e H f\nM -> K | b L M'
+    },
+    {
       id: 'ch05-030',
       label: '习题课 q-ch05-030',
       desc: '出自 ch01-ch9习题课.pdf：展示 FOLLOW(M) 如何同时从右边终结符 d 和左部 A 的末尾继承 b。',
@@ -617,13 +624,14 @@
         if (overlap.length) siblingConflicts.push({ otherId: k, overlap });
       }
 
+      const rhsLabel = p.rhs.length ? p.rhs.join(' ') : EPS;
       let why = '';
       if (p.rhs.length === 0) {
         why = '空产生式没有开头符，直接取 FOLLOW(' + p.lhs + ') = { ' + follow[p.lhs].join(', ') + ' }，看到这些后继符时消掉 ' + p.lhs + '。';
       } else if (rhsNullable) {
-        why = '右部虽不是 ε，但 ' + p.rhs.join(' ') + ' 全都可空，除 FIRST(右部) − {ε} = { ' + (rhsFirstNonEps.join(', ') || '∅') + ' } 外，还要并入 FOLLOW(' + p.lhs + ') = { ' + follow[p.lhs].join(', ') + ' }。';
+        why = '右部 ' + rhsLabel + ' 虽不是 ε，但全都可空，除 FIRST(' + rhsLabel + ') − {ε} = { ' + (rhsFirstNonEps.join(', ') || '∅') + ' } 外，还要并入 FOLLOW(' + p.lhs + ') = { ' + follow[p.lhs].join(', ') + ' }。';
       } else {
-        why = '右部不能推出 ε，不会凭空消失，SELECT 就是 FIRST(右部) = { ' + rhsFirstNonEps.join(', ') + ' }，不要并入 FOLLOW(' + p.lhs + ')。';
+        why = '右部 ' + rhsLabel + ' 不能推出 ε，不会凭空消失，SELECT 就是 FIRST(' + rhsLabel + ') = { ' + rhsFirstNonEps.join(', ') + ' }，不要并入 FOLLOW(' + p.lhs + ')。';
       }
       if (siblingConflicts.length) {
         why += ' 发现冲突：' + siblingConflicts.map((c) => '与 ' + ruleNum(c.otherId) + ' 在 { ' + c.overlap.join(', ') + ' } 重叠').join('；') + '，该文法不是 LL(1)。';
@@ -1063,7 +1071,12 @@
         '<button type="button" class="ffl-pill ' + (this.state.presetId === p.id ? 'is-active' : '') + '" data-preset="' + p.id + '">' + esc(p.label) + '</button>'
       ).join('');
       const found = PRESETS.find((p) => p.id === this.state.presetId);
-      this._q('[data-desc]').textContent = found ? found.desc : '当前正在使用自定义文法进行推导。';
+      const descEl = this._q('[data-desc]');
+      if (found && found.demoHref) {
+        descEl.innerHTML = esc(found.desc) + ' <a class="ffl-demo-link" href="' + esc(found.demoHref) + '" target="_blank" rel="noopener">打开 29 帧专属动画 →</a>';
+      } else {
+        descEl.textContent = found ? found.desc : '当前正在使用自定义文法进行推导。';
+      }
       box.querySelectorAll('[data-preset]').forEach((btn) => {
         btn.onclick = () => {
           const p = PRESETS.find((x) => x.id === btn.dataset.preset);
@@ -1238,10 +1251,11 @@
         const resHtml = v.merged.length
           ? v.merged.map((x) => '<span class="ffl-chip ffl-chip--static ' + (conflictSyms.has(x) ? 'is-danger' : 'is-ok') + '">' + esc(x) + (conflictSyms.has(x) ? ' !' : '') + '</span>').join('')
           : '<span class="ffl-muted mono">∅</span>';
+        const rhsLabel = p.rhs.length ? p.rhs.join(' ') : EPS;
         stage.innerHTML =
           '<div class="ffl-sel-rule mono">' + ruleNum(p.id) + ' ' + esc(formatProd(p)) + '</div>' +
           '<div class="ffl-sel-eq">' +
-            '<div class="ffl-sel-box is-primary"><div class="ffl-sel-box__hd">FIRST(右部) − {ε}</div><div class="ffl-chips">' + renderStatic(v.rhsFirstNonEps, 'is-primary') + '</div></div>' +
+            '<div class="ffl-sel-box is-primary"><div class="ffl-sel-box__hd mono">FIRST(' + esc(rhsLabel) + ') − {ε}</div><div class="ffl-chips">' + renderStatic(v.rhsFirstNonEps, 'is-primary') + '</div></div>' +
             '<div class="ffl-sel-box ' + (v.rhsNullable ? 'is-warn' : 'is-dim') + '"><div class="ffl-sel-box__hd">' + (v.rhsNullable ? '∪ FOLLOW(' + esc(p.lhs) + ')（可空）' : '✕ 不并入 FOLLOW(' + esc(p.lhs) + ')') + '</div><div class="ffl-chips">' + renderStatic(v.followLhs, v.rhsNullable ? 'is-warn' : 'is-strike') + '</div></div>' +
             '<div class="ffl-sel-box ' + (conflictSyms.size ? 'is-danger' : 'is-ok') + '"><div class="ffl-sel-box__hd">= SELECT(' + ruleNum(p.id) + ')</div><div class="ffl-chips">' + resHtml + '</div></div>' +
           '</div>';

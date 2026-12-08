@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>q-ch05-025 · LL(1) 判定与预测分析表动画</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../../styles.css?v=ui-v7" />
+  <style>
+    body { margin: 0; background: var(--bg-page); color: var(--text-primary); font-family: var(--font-sans); }
+    .demo-wrap { max-width: 1180px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 20px var(--gutter) 44px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .demo-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border-strong); min-width: 0; }
+    .demo-head__left { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1 1 260px; }
+    .demo-head__eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text-muted); }
+    .demo-head h1 { margin: 0; font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.3; }
+    .demo-grammar { margin: 0; font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); line-height: 1.6; overflow-wrap: anywhere; }
+    .demo-head__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex-shrink: 0; }
+    .demo-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--r-lg); padding: 16px 18px; box-shadow: var(--shadow-sheet); min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+    .demo-card h2 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.35; }
+    .demo-card h3 { margin: 0; font-size: 14px; font-weight: 600; }
+    .demo-acts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .demo-act { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: var(--r-md); border: 1px solid var(--border-subtle); background: var(--bg-page); color: var(--text-secondary); text-align: left; cursor: pointer; min-width: 0; transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+    .demo-act:hover { background: var(--bg-subtle); }
+    .demo-act.is-cur { background: var(--primary-soft); border-color: var(--primary-border); color: var(--text-primary); }
+    .demo-act.is-done { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--text-primary); }
+    .demo-act__num { width: 22px; height: 22px; border-radius: 999px; background: var(--bg-subtle); color: var(--text-primary); font-family: var(--font-mono); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .demo-act.is-cur .demo-act__num { background: var(--primary); color: var(--primary-on); }
+    .demo-act.is-done .demo-act__num { background: var(--emerald); color: var(--emerald-on); }
+    .demo-act__txt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .demo-act__txt strong { font-size: 12.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .demo-act__txt span { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+    .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .demo-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 12.5px; color: var(--text-secondary); }
+    .demo-speed { display: inline-flex; align-items: center; gap: 6px; }
+    .demo-speed .field-select { height: 30px; padding: 0 8px; font-size: 12.5px; }
+    .demo-counter { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 600; color: var(--text-primary); }
+    .demo-slider { width: 100%; accent-color: var(--primary); cursor: pointer; margin: 0; }
+
+    .demo-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--border-subtle); font-size: 12px; font-weight: 500; line-height: 1.5; max-width: 100%; }
+    .demo-pill.is-primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .demo-pill.is-ok { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald-ink); }
+    .demo-pill.is-warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .demo-pill.is-muted { background: var(--bg-subtle); color: var(--text-muted); }
+
+    .demo-main { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.96fr); gap: 16px; min-width: 0; }
+    .demo-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .demo-stage { background: var(--bg-page); border: 1px solid var(--border-subtle); border-radius: var(--r-md); padding: 14px 16px; min-height: 215px; min-width: 0; max-width: 100%; overflow-x: auto; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+    .demo-narration { background: var(--bg-page); border: 1px solid var(--border-subtle); border-radius: var(--r-md); padding: 12px 14px; display: flex; flex-direction: column; gap: 5px; }
+    .demo-narration p { margin: 0; font-size: 13.5px; line-height: 1.65; color: var(--text-primary); }
+    .demo-narration .demo-tip { font-size: 12.5px; color: var(--text-secondary); }
+    .demo-muted { font-size: 12px; color: var(--text-muted); }
+    .demo-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .demo-intro-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-family: var(--font-mono); font-size: 13px; }
+    .demo-intro-item { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--r-sm); padding: 8px 10px; display: flex; align-items: center; gap: 6px; }
+    .demo-tag { display: inline-block; padding: 1px 6px; border-radius: var(--r-xs); border: 1px solid var(--border-subtle); font-weight: 600; }
+    .demo-tag.is-warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .demo-tag.is-primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+
+    .demo-svg { width: 100%; min-width: 460px; height: auto; display: block; }
+    .demo-subbox { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--r-md); padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .demo-tok-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; }
+    .demo-rnum { margin-top: 9px; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .demo-arrow { margin-top: 7px; font-family: var(--font-mono); font-size: 15px; color: var(--text-muted); }
+    .demo-jump { margin-top: 9px; font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: var(--emerald-ink); }
+    .demo-wall { margin-top: 6px; width: 2px; height: 32px; background: var(--primary); border-radius: 2px; }
+    .demo-tok { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+    .demo-tok__sym { min-width: 38px; padding: 6px 10px; border-radius: var(--r-sm); border: 1px solid var(--border-strong); background: var(--bg-page); font-family: var(--font-mono); font-size: 15px; font-weight: 700; text-align: center; color: var(--text-primary); }
+    .demo-tok__sym.is-primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .demo-tok__sym.is-ok { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald-ink); }
+    .demo-tok__sym.is-warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .demo-tok__sym.is-dashed { border-style: dashed; }
+    .demo-tok__sym.is-dim { opacity: 0.42; color: var(--text-muted); }
+    .demo-tok__lbl { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+    .demo-tok__lbl.is-primary { color: var(--primary); font-weight: 600; }
+    .demo-tok__lbl.is-ok { color: var(--emerald-ink); font-weight: 600; }
+    .demo-tok__lbl.is-warn { color: var(--amber); font-weight: 600; }
+    .demo-banner { padding: 7px 10px; border-radius: var(--r-sm); border: 1px solid var(--border-subtle); font-size: 12.5px; line-height: 1.5; }
+    .demo-banner.is-warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--text-primary); }
+    .demo-banner.is-muted { background: var(--bg-page); color: var(--text-secondary); }
+
+    .demo-seed { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 14px 0; }
+    .demo-seed__row { display: flex; align-items: center; gap: 12px; }
+    .demo-seed__box { padding: 10px 18px; border-radius: var(--r-md); border: 1px solid var(--border-strong); font-family: var(--font-mono); font-size: 20px; font-weight: 700; }
+    .demo-seed__box.is-primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .demo-seed__box.is-warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+
+    .demo-sel-eq { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .demo-sel-box { padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid var(--border-subtle); background: var(--bg-surface); display: flex; flex-direction: column; gap: 8px; }
+    .demo-sel-box.is-primary { background: var(--primary-soft); border-color: var(--primary-border); }
+    .demo-sel-box.is-warn { background: var(--amber-soft); border-color: var(--amber-border); }
+    .demo-sel-box.is-ok { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .demo-sel-box.is-dim { opacity: 0.6; }
+    .demo-sel-box__hd { font-family: var(--font-mono); font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+    .demo-sel-box.is-primary .demo-sel-box__hd { color: var(--primary); }
+    .demo-sel-box.is-warn .demo-sel-box__hd { color: var(--amber); }
+    .demo-sel-box.is-ok .demo-sel-box__hd { color: var(--emerald-ink); }
+
+    .demo-finale { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 8px 0; }
+    .demo-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
+    .demo-stat { padding: 10px 8px; border-radius: var(--r-sm); border: 1px solid var(--emerald-border); background: var(--emerald-soft); font-family: var(--font-mono); }
+    .demo-stat span { display: block; font-size: 11.5px; color: var(--text-secondary); font-family: var(--font-sans); }
+    .demo-stat strong { display: block; margin-top: 3px; font-size: 13.5px; color: var(--text-primary); }
+
+    .demo-prods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+    .demo-prod { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 6px 9px; border-radius: var(--r-sm); border: 1px solid var(--border-subtle); background: var(--bg-page); color: var(--text-primary); font-family: var(--font-mono); font-size: 12px; cursor: pointer; text-align: left; }
+    .demo-prod:hover { background: var(--bg-subtle); }
+    .demo-prod.is-active { background: var(--primary-soft); border-color: var(--primary-border); font-weight: 600; }
+    .demo-prod__ok { color: var(--emerald-ink); font-weight: 700; }
+
+    .demo-scroll { overflow-x: auto; min-width: 0; max-width: 100%; border: 1px solid var(--border-subtle); border-radius: var(--r-sm); background: var(--bg-surface); }
+    .demo-tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .demo-tbl th, .demo-tbl td { padding: 7px 9px; border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: top; }
+    .demo-tbl tr:last-child th, .demo-tbl tr:last-child td { border-bottom: 0; }
+    .demo-tbl thead th { background: var(--bg-subtle); color: var(--text-secondary); font-size: 12px; font-weight: 600; white-space: nowrap; }
+    .demo-tbl--ll1 th, .demo-tbl--ll1 td { text-align: center; vertical-align: middle; border-right: 1px solid var(--border-subtle); white-space: nowrap; font-family: var(--font-mono); padding: 9px 10px; }
+    .demo-tbl--ll1 th:last-child, .demo-tbl--ll1 td:last-child { border-right: 0; }
+    .demo-tbl--ll1 tbody th { background: var(--bg-subtle); font-weight: 700; }
+    .demo-tbl--ll1 td.is-empty { color: var(--text-muted); opacity: 0.35; }
+    .demo-tbl--ll1 td.is-filled { background: var(--emerald-soft); color: var(--text-primary); cursor: pointer; font-weight: 500; }
+    .demo-tbl--ll1 td.is-filled:hover { opacity: 0.85; }
+    .demo-tbl--ll1 td.is-fresh { background: var(--primary-soft); color: var(--primary); font-weight: 700; cursor: pointer; }
+    .demo-tbl--ll1 td.is-picked { outline: 2px solid var(--primary); outline-offset: -2px; }
+
+    .demo-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .demo-chip { padding: 1px 6px; border-radius: var(--r-xs); border: 1px solid var(--border-strong); background: var(--bg-page); color: var(--text-primary); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; cursor: pointer; }
+    .demo-chip--static { cursor: default; }
+    .demo-chip.is-primary { background: var(--primary-soft); border-color: var(--primary-border); color: var(--primary); }
+    .demo-chip.is-ok { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald-ink); }
+    .demo-chip.is-warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .demo-chip.is-dashed { border-style: dashed; }
+    .demo-chip.is-strike { text-decoration: line-through; opacity: 0.55; }
+    .demo-chip.is-picked { outline: 2px solid var(--primary); outline-offset: 1px; }
+    .demo-start { margin-left: 4px; padding: 0 4px; border-radius: var(--r-xs); background: var(--bg-subtle); color: var(--text-muted); font-family: var(--font-sans); font-size: 11px; font-weight: 500; }
+
+    .demo-inspect { margin: 0; font-size: 12.5px; color: var(--text-secondary); line-height: 1.6; }
+    .demo-proofs { display: flex; flex-direction: column; gap: 6px; font-family: var(--font-mono); font-size: 12px; }
+    .demo-proof { padding: 7px 10px; border-radius: var(--r-sm); border: 1px solid var(--border-subtle); background: var(--bg-page); }
+    .demo-proof.is-ok { background: var(--emerald-soft); border-color: var(--emerald-border); }
+    .demo-proof__top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; font-weight: 600; color: var(--text-primary); }
+    .demo-proof__res { color: var(--emerald-ink); white-space: nowrap; }
+    .demo-proof__sets { margin-top: 2px; font-size: 11.5px; color: var(--text-secondary); overflow-wrap: anywhere; }
+    .demo-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--text-muted); }
+
+    @keyframes stageIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes chipPop { 0% { opacity: 0.25; transform: scale(0.72); } 65% { opacity: 1; transform: scale(1.1); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes cellDrop { 0% { opacity: 0.3; transform: scale(0.86); } 65% { opacity: 1; transform: scale(1.04); } 100% { opacity: 1; transform: scale(1); } }
+    @keyframes flowDash { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+    @keyframes pulseRing { 0%, 100% { box-shadow: 0 0 0 2px var(--primary-border); } 50% { box-shadow: 0 0 0 5px var(--primary-soft); } }
+    .anim-stage { animation: stageIn 0.26s var(--ease); display: flex; flex-direction: column; gap: 10px; }
+    .anim-chip { animation: chipPop 0.38s var(--ease) both; box-shadow: 0 0 0 2px var(--emerald-border); font-weight: 700; }
+    .anim-cell { animation: cellDrop 0.44s var(--ease) both; }
+    .anim-flow { stroke-dasharray: 6 6; animation: flowDash 0.8s linear infinite; }
+    .anim-ring { animation: pulseRing 1.5s ease-in-out infinite; }
+
+    @media (max-width: 960px) {
+      .demo-main { grid-template-columns: 1fr; }
+      .demo-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .demo-intro-grid, .demo-prods, .demo-sel-eq { grid-template-columns: 1fr; }
+      .demo-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .demo-card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="demo-wrap">
+    <header class="demo-head">
+      <div class="demo-head__left">
+        <div class="demo-head__eyebrow">
+          <span class="demo-pill is-primary mono">q-ch05-025</span>
+          <span>语法分析课后题 · 原图编号 0) – 8) · 零依赖离线动画</span>
+        </div>
+        <h1>LL(1) 文法判定与预测分析表 · 逐步动画演示</h1>
+        <p class="demo-grammar">S → MH | a　·　H → LSo | ε　·　K → dML | ε　·　L → eHf　·　M → K | bLM</p>
+      </div>
+      <div class="demo-head__tools">
+        <span id="finalTag" class="demo-pill is-muted"></span>
+        <button id="themeBtn" type="button" class="btn btn--secondary btn--sm">切换主题</button>
+        <a href="../../index.html#first-follow-lab" class="btn btn--ghost btn--sm">← 返回复习手册</a>
+      </div>
+    </header>
+
+    <section class="demo-card">
+      <div id="actBar" class="demo-acts"></div>
+      <div class="demo-bar">
+        <div class="demo-row">
+          <button id="resetBtn" type="button" class="btn btn--ghost btn--sm">重置</button>
+          <button id="prevBtn" type="button" class="btn btn--secondary btn--sm">← 上一帧</button>
+          <button id="playBtn" type="button" class="btn btn--primary btn--sm">▶ 播放动画</button>
+          <button id="nextBtn" type="button" class="btn btn--secondary btn--sm">下一帧 →</button>
+          <button id="endBtn" type="button" class="btn btn--ghost btn--sm">看完整答案</button>
+        </div>
+        <div class="demo-meta">
+          <label class="demo-speed">速度
+            <select id="speedSel" class="field-select">
+              <option value="3200">慢速</option>
+              <option value="2000" selected>中速</option>
+              <option value="950">快速</option>
+            </select>
+          </label>
+          <output id="frameCounter" class="demo-counter"></output>
+        </div>
+      </div>
+      <input id="frameSlider" type="range" class="demo-slider" min="0" max="28" value="0" aria-label="动画进度" />
+    </section>
+
+    <div class="demo-main">
+      <section class="demo-card" aria-live="polite">
+        <div class="demo-between">
+          <div class="demo-row">
+            <span id="actBadge" class="demo-pill"></span>
+            <span id="subBadge" class="demo-muted mono"></span>
+          </div>
+          <div id="deltaRow" class="demo-row"></div>
+        </div>
+        <h2 id="frameTitle"></h2>
+        <div id="stageCanvas" class="demo-stage"></div>
+        <div class="demo-narration">
+          <p id="frameWhy"></p>
+          <p id="frameTip" class="demo-tip"></p>
+        </div>
+        <div class="demo-between">
+          <span class="demo-muted">展开后的 9 条产生式（点击跳到它的 SELECT 帧）</span>
+          <span class="demo-muted mono">左部 A → 右部 α</span>
+        </div>
+        <div id="prodGrid" class="demo-prods"></div>
+      </section>
+
+      <div class="demo-side">
+        <section class="demo-card">
+          <div class="demo-between">
+            <h3>实时集合表（原图顺序）</h3>
+            <span class="demo-muted">点击任意符号看来源</span>
+          </div>
+          <div class="demo-scroll">
+            <table class="demo-tbl">
+              <thead>
+                <tr><th scope="col">非终结符</th><th scope="col">可空</th><th scope="col">FIRST 集</th><th scope="col">FOLLOW 集</th></tr>
+              </thead>
+              <tbody id="setTbody"></tbody>
+            </table>
+          </div>
+          <div class="demo-row">
+            <span class="demo-pill is-ok">✓ ε 只进 FIRST</span>
+            <span class="demo-pill is-ok">✓ # 不进 FIRST</span>
+            <span class="demo-pill is-warn">f 不进 FOLLOW(L)</span>
+          </div>
+        </section>
+
+        <section class="demo-card">
+          <div class="demo-between">
+            <h3>来源速查</h3>
+            <span id="inspectKey" class="mono demo-muted"></span>
+          </div>
+          <p id="inspectText" class="demo-inspect"></p>
+        </section>
+
+        <section class="demo-card">
+          <div class="demo-between">
+            <h3>同左部 SELECT 两两求交</h3>
+            <span class="demo-muted">L 仅 1 条候选式</span>
+          </div>
+          <div id="proofList" class="demo-proofs"></div>
+        </section>
+      </div>
+    </div>
+
+    <section class="demo-card">
+      <div class="demo-between">
+        <div>
+          <h3>预测分析表 M[A, a]（原图行列顺序）</h3>
+          <span class="demo-muted">进入第 4 幕后随每条产生式同步落格，点击已填格子可看原因</span>
+        </div>
+        <span id="fillCount" class="demo-muted mono"></span>
+      </div>
+      <div class="demo-scroll">
+        <table id="ll1Table" class="demo-tbl demo-tbl--ll1"></table>
+      </div>
+    </section>
+
+    <footer class="demo-foot">
+      <span>快捷键：← 上一帧 · → 下一帧 · Space 播放或暂停</span>
+      <span>题目来源：收集的一些选择题和往年布置的作业含答案.pdf 第 30 页</span>
+    </footer>
+  </main>
+
+  <script>
+    const PRODS = [
+      { id: 0, lhs: 'S', rhs: ['M', 'H'],      rhsText: 'M H',   compact: 'MH' },
+      { id: 1, lhs: 'S', rhs: ['a'],           rhsText: 'a',     compact: 'a' },
+      { id: 2, lhs: 'H', rhs: ['L', 'S', 'o'], rhsText: 'L S o', compact: 'LSo' },
+      { id: 3, lhs: 'H', rhs: [],              rhsText: 'ε',     compact: 'ε' },
+      { id: 4, lhs: 'K', rhs: ['d', 'M', 'L'], rhsText: 'd M L', compact: 'dML' },
+      { id: 5, lhs: 'K', rhs: [],              rhsText: 'ε',     compact: 'ε' },
+      { id: 6, lhs: 'L', rhs: ['e', 'H', 'f'], rhsText: 'e H f', compact: 'eHf' },
+      { id: 7, lhs: 'M', rhs: ['K'],           rhsText: 'K',     compact: 'K' },
+      { id: 8, lhs: 'M', rhs: ['b', 'L', 'M'], rhsText: 'b L M', compact: 'bLM' }
+    ];
+
+    const ROW_ORDER = ['S', 'M', 'H', 'L', 'K'];
+    const COL_ORDER = ['a', 'o', 'd', 'e', 'f', 'b', '#'];
+
+    const ACTS = [
+      { id: 'intro',    num: '0', name: '展开文法', sub: '左部与右部' },
+      { id: 'nullable', num: '1', name: '可空多米诺', sub: '3 轮传播' },
+      { id: 'first',    num: '2', name: 'FIRST 穿透', sub: '往左看开头' },
+      { id: 'follow',   num: '3', name: 'FOLLOW 传播', sub: '邻居与继承' },
+      { id: 'select',   num: '4', name: 'SELECT 填表', sub: '判交与落格' }
+    ];
+
+    const PROVENANCE = {
+      'first:L:e': '6) L → e H f：右部最左直接是终结符 e。',
+      'first:H:e': '2) H → L S o：右部最左是非终结符 L，引入 FIRST(L) = { e }。',
+      'first:H:ε': '3) H → ε：直接推出空串 ε。',
+      'first:K:d': '4) K → d M L：右部最左直接是终结符 d。',
+      'first:K:ε': '5) K → ε：直接推出空串 ε。',
+      'first:M:d': '7) M → K：从 FIRST(K) 引入 d。',
+      'first:M:ε': '7) M → K 且 5) K → ε：右部 K 可空，视线穿到底得到 ε。',
+      'first:M:b': '8) M → b L M：右部最左直接是终结符 b。',
+      'first:S:a': '1) S → a：右部最左直接是终结符 a。',
+      'first:S:d': '0) S → M H：从最左 M 的 FIRST(M) 引入 d，源头是 K → d M L。',
+      'first:S:b': '0) S → M H：从最左 M 的 FIRST(M) 引入 b，源头是 M → b L M。',
+      'first:S:e': '0) S → M H：M 可空穿透，继续看 H，从 FIRST(H) 引入 e。',
+      'first:S:ε': '0) S → M H：M 和 H 全都可空，整条右部 M H 都能消失，因此加入 ε。',
+      'follow:S:#': '开始符号规则：S 是开始符号，输入串末尾是 #。',
+      'follow:S:o': '2) H → L S o：终结符 o 紧跟在 S 后面。',
+      'follow:H:#': '0) S → M H：H 位于 S 最右端，继承 FOLLOW(S) 中的 #。',
+      'follow:H:o': '0) S → M H：H 位于 S 最右端，继承 FOLLOW(S) 中的 o。',
+      'follow:H:f': '6) L → e H f：终结符 f 紧跟在 H 后面。',
+      'follow:M:e': '0) S → M H：紧跟的 H 给出 FIRST(H) − {ε} = { e }。',
+      'follow:M:#': '0) S → M H：M 后面的 H 可空，M 暴露在末尾，继承 FOLLOW(S) 中的 #。',
+      'follow:M:o': '0) S → M H：M 后面的 H 可空，M 暴露在末尾，继承 FOLLOW(S) 中的 o。',
+      'follow:K:e': '7) M → K：K 位于 M 最右端，继承 FOLLOW(M) 中的 e。',
+      'follow:K:#': '7) M → K：K 位于 M 最右端，继承 FOLLOW(M) 中的 #。',
+      'follow:K:o': '7) M → K：K 位于 M 最右端，继承 FOLLOW(M) 中的 o。',
+      'follow:L:a': '2) H → L S o：紧跟的 S 给出 FIRST(S) − {ε} 中的 a。',
+      'follow:L:d': '2) H → L S o：紧跟的 S 给出 d，8) M → b L M 也会给出 d。',
+      'follow:L:b': '2) H → L S o：紧跟的 S 给出 b，8) M → b L M 也会给出 b。',
+      'follow:L:e': '2) H → L S o：紧跟的 S 给出 e，4) 与 8) 继承 FOLLOW 也会给出 e。',
+      'follow:L:o': '2) H → L S o：L 后面的 S 间接可空，视线穿透 S 直接拿到终结符 o。',
+      'follow:L:#': '4) K → d M L：L 位于 K 最右端，继承 FOLLOW(K) 中的 #。'
+    };
+
+    const SELECT_INFO = [
+      { pid: 0, rhsFirst: ['d', 'b', 'e'], nullable: true,  followLhs: ['#', 'o'],                      res: ['d', 'b', 'e', '#', 'o'] },
+      { pid: 1, rhsFirst: ['a'],           nullable: false, followLhs: ['#', 'o'],                      res: ['a'] },
+      { pid: 2, rhsFirst: ['e'],           nullable: false, followLhs: ['#', 'f', 'o'],                 res: ['e'] },
+      { pid: 3, rhsFirst: [],              nullable: true,  followLhs: ['#', 'f', 'o'],                 res: ['#', 'f', 'o'] },
+      { pid: 4, rhsFirst: ['d'],           nullable: false, followLhs: ['e', '#', 'o'],                 res: ['d'] },
+      { pid: 5, rhsFirst: [],              nullable: true,  followLhs: ['e', '#', 'o'],                 res: ['e', '#', 'o'] },
+      { pid: 6, rhsFirst: ['e'],           nullable: false, followLhs: ['a', 'd', 'b', 'e', 'o', '#'],  res: ['e'] },
+      { pid: 7, rhsFirst: ['d'],           nullable: true,  followLhs: ['e', '#', 'o'],                 res: ['d', 'e', '#', 'o'] },
+      { pid: 8, rhsFirst: ['b'],           nullable: false, followLhs: ['e', '#', 'o'],                 res: ['b'] }
+    ];
+
+    const PROOF_PAIRS = [
+      { lhs: 'S', a: 0, b: 1, labelA: 'SELECT(S → MH)',  labelB: 'SELECT(S → a)' },
+      { lhs: 'H', a: 2, b: 3, labelA: 'SELECT(H → LSo)', labelB: 'SELECT(H → ε)' },
+      { lhs: 'K', a: 4, b: 5, labelA: 'SELECT(K → dML)', labelB: 'SELECT(K → ε)' },
+      { lhs: 'M', a: 7, b: 8, labelA: 'SELECT(M → K)',   labelB: 'SELECT(M → bLM)' }
+    ];
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function buildFrames() {
+      const nullable = [];
+      const first = { S: [], M: [], H: [], L: [], K: [] };
+      const follow = { S: [], M: [], H: [], L: [], K: [] };
+      const doneSelect = [];
+      const frames = [];
+
+      const addTo = (obj, k, items) => {
+        const added = [];
+        for (const x of items) {
+          if (!obj[k].includes(x)) {
+            obj[k].push(x);
+            added.push({ kind: obj === first ? 'first' : 'follow', nt: k, sym: x });
+          }
+        }
+        return added;
+      };
+
+      const snap = (spec) => frames.push({
+        ...spec,
+        snap: {
+          nullable: [...nullable],
+          first: { S: [...first.S], M: [...first.M], H: [...first.H], L: [...first.L], K: [...first.K] },
+          follow: { S: [...follow.S], M: [...follow.M], H: [...follow.H], L: [...follow.L], K: [...follow.K] },
+          doneSelect: [...doneSelect]
+        }
+      });
+
+      snap({
+        act: 'intro', sub: '准备工作',
+        title: '把 5 行文法拆成 9 条独立产生式 0) – 8)',
+        why: '遇到带竖线 | 的候选式，先拆成单条 A → α。箭头左边叫左部 A，箭头右边整串叫右部 α。后面每条产生式都要单独算一次 SELECT。',
+        tip: '本题最大陷阱：5 个非终结符里有 4 个能推出 ε，其中 M 和 S 都是间接可空，因此必须先求可空集。',
+        activeProds: [0,1,2,3,4,5,6,7,8], added: [], deltas: ['9 条产生式'], kind: 'intro'
+      });
+
+      nullable.push('H');
+      snap({
+        act: 'nullable', sub: '第 1 轮扫描',
+        title: '3) H → ε 直接推出空串，H 变成透明',
+        why: '把可空非终结符想成一块能变透明的玻璃。产生式 3) 的右部直接是 ε，所以 H 先亮起可空标记。',
+        tip: '可空规则 1：若 A → ε，则 A 可空。',
+        activeProds: [3], added: [{ kind: 'nullable', nt: 'H', sym: 'ε' }], deltas: ['+H 可空'],
+        kind: 'nullable-graph', wakeNode: 'H', activeEdges: ['eps-H']
+      });
+
+      nullable.push('K');
+      snap({
+        act: 'nullable', sub: '第 1 轮扫描',
+        title: '5) K → ε 直接推出空串，K 也变成透明',
+        why: '产生式 5) 的右部同样是 ε，K 直接标记为可空。第 1 轮结束时，H 和 K 已经可空。',
+        tip: '6) L → e H f 含有终结符 e 和 f，终结符永远不能消失，所以 L 始终不可空。',
+        activeProds: [5], added: [{ kind: 'nullable', nt: 'K', sym: 'ε' }], deltas: ['+K 可空'],
+        kind: 'nullable-graph', wakeNode: 'K', activeEdges: ['eps-K']
+      });
+
+      nullable.push('M');
+      snap({
+        act: 'nullable', sub: '第 2 轮扫描 · 间接传播',
+        title: '7) M → K：因为 K 可空，M 间接变成透明',
+        why: 'M 自己没有写 M → ε，但 7) 的右部只有一个 K，而 K 在第 1 轮已可空，所以 M ⇒ K ⇒ ε。',
+        tip: '如果只扫一轮看谁直接推出 ε，就会漏掉 M，后面的 FIRST(S)、FOLLOW(L) 和 SELECT(M → K) 会跟着错。',
+        activeProds: [7], added: [{ kind: 'nullable', nt: 'M', sym: 'ε' }], deltas: ['+M 可空'],
+        kind: 'nullable-graph', wakeNode: 'M', activeEdges: ['K-M']
+      });
+
+      nullable.push('S');
+      snap({
+        act: 'nullable', sub: '第 3 轮扫描 · 双路汇合',
+        title: '0) S → M H：M 和 H 全可空，S 也变成透明',
+        why: 'M 能变 ε，H 也能变 ε，于是右部 M H 整串一起消失：S ⇒ M H ⇒* ε。第 4 轮无新增，可空集收敛为 { H, K, M, S }。',
+        tip: '只有 L 是实心木板，其余 H、K、M、S 都是透明玻璃。',
+        activeProds: [0], added: [{ kind: 'nullable', nt: 'S', sym: 'ε' }], deltas: ['+S 可空', '已收敛'],
+        kind: 'nullable-graph', wakeNode: 'S', activeEdges: ['M-S', 'H-S']
+      });
+
+      snap({
+        act: 'first', sub: '底层终结符开头',
+        title: '6) L → e H f：最左是终结符 e，挡住停下',
+        why: '从右部 e H f 的最左边往右看，第一个符号就是实心终结符 e。放入 FIRST(L) 后立刻停下，不看 H 和 f。',
+        tip: 'FIRST(L) = { e }，不含 ε。',
+        activeProds: [6], added: addTo(first, 'L', ['e']), deltas: ['+e'],
+        kind: 'first-sweep',
+        rows: [{ pid: 6, tokens: [
+          { sym: 'e', mode: 'stop', tag: '终结符 +e' },
+          { sym: 'H', mode: 'skip', tag: '被挡住' },
+          { sym: 'f', mode: 'skip', tag: '被挡住' }
+        ], allPass: false }]
+      });
+
+      snap({
+        act: 'first', sub: '依赖 FIRST(L)',
+        title: '2) H → L S o 与 3) H → ε：FIRST(H) = { ε, e }',
+        why: '看 2) 的右部 L S o：最左是 L，引入 FIRST(L) = { e }。因为 L 不可空，视线被挡住，不看 S 和 o；再由 3) 放入 ε。',
+        tip: '虽然 S 可空，但视线在 L 处已经停下。',
+        activeProds: [2, 3], added: addTo(first, 'H', ['ε', 'e']), deltas: ['+e', '+ε'],
+        kind: 'first-sweep',
+        rows: [
+          { pid: 2, tokens: [
+            { sym: 'L', mode: 'stop', tag: '不可空 +e' },
+            { sym: 'S', mode: 'skip', tag: '被挡住' },
+            { sym: 'o', mode: 'skip', tag: '被挡住' }
+          ], allPass: false },
+          { pid: 3, tokens: [{ sym: 'ε', mode: 'eps', tag: '直接 +ε' }], allPass: true }
+        ]
+      });
+
+      snap({
+        act: 'first', sub: '直接开头',
+        title: '4) K → d M L 与 5) K → ε：FIRST(K) = { d, ε }',
+        why: '4) 的右部 d M L 最左是终结符 d，立刻停下；5) 直接推出 ε，并入 FIRST(K)。',
+        tip: '结束符 # 绝不能进入任何 FIRST 集。',
+        activeProds: [4, 5], added: addTo(first, 'K', ['d', 'ε']), deltas: ['+d', '+ε'],
+        kind: 'first-sweep',
+        rows: [
+          { pid: 4, tokens: [
+            { sym: 'd', mode: 'stop', tag: '终结符 +d' },
+            { sym: 'M', mode: 'skip', tag: '被挡住' },
+            { sym: 'L', mode: 'skip', tag: '被挡住' }
+          ], allPass: false },
+          { pid: 5, tokens: [{ sym: 'ε', mode: 'eps', tag: '直接 +ε' }], allPass: true }
+        ]
+      });
+
+      snap({
+        act: 'first', sub: '穿透可空 K',
+        title: '7) M → K 与 8) M → b L M：FIRST(M) = { d, ε, b }',
+        why: '7) M → K 先拿 FIRST(K) − {ε} = { d }；因 K 可空，视线穿到底把 ε 也加入 FIRST(M)。8) 拿走最左终结符 b。',
+        tip: '这里的 ε 来自 K 的间接传递。',
+        activeProds: [7, 8], added: addTo(first, 'M', ['d', 'ε', 'b']), deltas: ['+d', '+ε', '+b'],
+        kind: 'first-sweep',
+        rows: [
+          { pid: 7, tokens: [{ sym: 'K', mode: 'pass', tag: '可空 +d' }], allPass: true },
+          { pid: 8, tokens: [
+            { sym: 'b', mode: 'stop', tag: '终结符 +b' },
+            { sym: 'L', mode: 'skip', tag: '被挡住' },
+            { sym: 'M', mode: 'skip', tag: '被挡住' }
+          ], allPass: false }
+        ]
+      });
+
+      snap({
+        act: 'first', sub: '开始符号 S · 第 1 条',
+        title: '1) S → a：先放入终结符 a',
+        why: '候选式 1) 的右部最左是终结符 a，直接放入 FIRST(S)。',
+        tip: '下一帧看 0) S → M H 的连续双穿透。',
+        activeProds: [1], added: addTo(first, 'S', ['a']), deltas: ['+a'],
+        kind: 'first-sweep',
+        rows: [{ pid: 1, tokens: [{ sym: 'a', mode: 'stop', tag: '终结符 +a' }], allPass: false }]
+      });
+
+      snap({
+        act: 'first', sub: '连续双穿透 · 收敛',
+        title: '0) S → M H：穿透 M 和 H，FIRST(S) = { a, d, b, ε, e }',
+        why: '先看 M 拿走 { d, b }，因 M 可空穿透到 H；再从 H 拿走 { e }，因 H 也可空穿到底加入 ε。',
+        tip: '全部 5 个 FIRST 集已收敛，与原图参考答案表一致。',
+        activeProds: [0], added: addTo(first, 'S', ['d', 'b', 'ε', 'e']), deltas: ['+d', '+b', '+e', '+ε'],
+        kind: 'first-sweep',
+        rows: [{ pid: 0, tokens: [
+          { sym: 'M', mode: 'pass', tag: '穿透 +d,b' },
+          { sym: 'H', mode: 'pass', tag: '穿透 +e' }
+        ], allPass: true }]
+      });
+
+      snap({
+        act: 'follow', sub: '初始化种子',
+        title: 'FOLLOW(S) 先放入结束符 #',
+        why: 'S 是开始符号，整句话读完后紧跟结束符 #。求 FOLLOW 要去所有产生式的右部里找目标。',
+        tip: '铁律：ε 绝不能进入任何 FOLLOW 集。',
+        activeProds: [], added: addTo(follow, 'S', ['#']), deltas: ['+#'], kind: 'follow-init'
+      });
+
+      snap({
+        act: 'follow', sub: '找右部里的 S',
+        title: '2) H → L [S] o：S 紧跟终结符 o',
+        why: 'S 在所有右部里只出现 1 次。右边紧挨终结符 o，直接加入 FOLLOW(S) = { #, o }。到 o 挡住，不继承 FOLLOW(H)。',
+        tip: 'FOLLOW(S) 已完全确定。',
+        activeProds: [2], added: addTo(follow, 'S', ['o']), deltas: ['+o'],
+        kind: 'follow-arc',
+        items: [{ pid: 2, targetPos: 1, beta: [{ pos: 2, mode: 'stop', tag: '紧跟 +o' }], inherit: false, inheritNote: '终结符 o 挡住，不继承 FOLLOW(H)' }]
+      });
+
+      snap({
+        act: 'follow', sub: '找右部里的 H',
+        title: '两处 H：0) 继承 FOLLOW(S)，6) 紧跟终结符 f',
+        why: '在 0) S → M [H] 中 H 在最右端，继承 FOLLOW(S) = { #, o }。在 6) L → e [H] f 中 H 紧跟 f。合并得 FOLLOW(H) = { #, f, o }。',
+        tip: '留意 6) 里的 f，后面算 FOLLOW(L) 时它会被 o 挡住。',
+        activeProds: [0, 6], added: addTo(follow, 'H', ['#', 'f', 'o']), deltas: ['+#', '+f', '+o'],
+        kind: 'follow-arc',
+        items: [
+          { pid: 0, targetPos: 1, beta: [], inherit: true, inheritNote: 'H 在最右端 → 继承 FOLLOW(S) = { #, o }' },
+          { pid: 6, targetPos: 1, beta: [{ pos: 2, mode: 'stop', tag: '紧跟 +f' }], inherit: false, inheritNote: '终结符 f 挡住，不继承 FOLLOW(L)' }
+        ]
+      });
+
+      snap({
+        act: 'follow', sub: '找右部里的 M',
+        title: '0) S → [M] H：拿 H 的 e，H 可空再继承 FOLLOW(S)',
+        why: '0) 中 M 右边是 H：先拿 FIRST(H) − {ε} = { e }；因 H 可空消失，M 暴露在末尾，继承 FOLLOW(S) = { #, o }。得 FOLLOW(M) = { e, #, o }。',
+        tip: '4) K → d [M] L 给出的 e 已存在；8) M → b L [M] 在自己末尾无需自继承。',
+        activeProds: [0, 4, 8], added: addTo(follow, 'M', ['e', '#', 'o']), deltas: ['+e', '+#', '+o'],
+        kind: 'follow-arc',
+        items: [
+          { pid: 0, targetPos: 0, beta: [{ pos: 1, mode: 'pass', tag: '可空 +e ↷' }], inherit: true, inheritNote: 'H 可空消失 → 继承 FOLLOW(S) = { #, o }' },
+          { pid: 4, targetPos: 1, beta: [{ pos: 2, mode: 'stop', tag: '不可空 (e已有)' }], inherit: false, inheritNote: 'L 不可空挡住，不继承 FOLLOW(K)' }
+        ]
+      });
+
+      snap({
+        act: 'follow', sub: '找右部里的 K',
+        title: '7) M → [K]：K 在最右端，继承 FOLLOW(M)',
+        why: 'K 只在 7) M → K 的右部出现且在最右端，直接复制 FOLLOW(M) = { e, #, o }。',
+        tip: '接下来求元素最多的 FOLLOW(L)。',
+        activeProds: [7], added: addTo(follow, 'K', ['e', '#', 'o']), deltas: ['+e', '+#', '+o'],
+        kind: 'follow-arc',
+        items: [{ pid: 7, targetPos: 0, beta: [], inherit: true, inheritNote: 'K 在最右端 → 继承 FOLLOW(M) = { e, #, o }' }]
+      });
+
+      snap({
+        act: 'follow', sub: '找右部里的 L · 第 1 处',
+        title: '2) H → [L] S o：穿透可空的 S，拿到终结符 o',
+        why: '先拿 FIRST(S) − {ε} = { a, d, b, e }。因为 S 间接可空，视线穿透 S 拿到 o。到实心 o 立刻停下，绝不继承 FOLLOW(H)。',
+        tip: '正因为 o 挡在后面，FOLLOW(H) 里的 f 不会进入 FOLLOW(L)。',
+        activeProds: [2], added: addTo(follow, 'L', ['a', 'd', 'b', 'e', 'o']), deltas: ['+a', '+d', '+b', '+e', '+o'],
+        kind: 'follow-arc',
+        items: [{ pid: 2, targetPos: 0, beta: [
+          { pos: 1, mode: 'pass', tag: '可空 +a,d,b,e ↷' },
+          { pos: 2, mode: 'stop', tag: '挡板 +o' }
+        ], inherit: false, inheritNote: '终结符 o 挡住，不继承 FOLLOW(H)，所以 f 不进来' }]
+      });
+
+      snap({
+        act: 'follow', sub: '找右部里的 L · 第 2 处',
+        title: '4) K → d M [L]：L 在最右端，继承 FOLLOW(K) 补进 #',
+        why: '在 4) 中 L 位于最右端，继承 FOLLOW(K) = { e, #, o }，新增结束符 #。此时 FOLLOW(L) = { a, d, b, e, o, # }。',
+        tip: '右部每出现一次目标非终结符都要扫完，不要提前停手。',
+        activeProds: [4], added: addTo(follow, 'L', ['#']), deltas: ['+#'],
+        kind: 'follow-arc',
+        items: [{ pid: 4, targetPos: 2, beta: [], inherit: true, inheritNote: 'L 在最右端 → 继承 FOLLOW(K) = { e, #, o }，新增 #' }]
+      });
+
+      snap({
+        act: 'follow', sub: '找右部里的 L · 第 3 处复核',
+        title: '8) M → b [L] M：复核完毕，FOLLOW 全部收敛',
+        why: '右边的 M 给 FIRST(M) − {ε} = { d, b }，且 M 可空继承 FOLLOW(M) = { e, #, o }，全部已存在，无新增。',
+        tip: '5 个 FOLLOW 集与原图完全吻合且不含 ε。',
+        activeProds: [8], added: [], deltas: ['无新增', '已收敛'],
+        kind: 'follow-arc',
+        items: [{ pid: 8, targetPos: 1, beta: [{ pos: 2, mode: 'pass', tag: '可空 (d,b已有) ↷' }], inherit: true, inheritNote: '继承 FOLLOW(M) = { e, #, o }，均已存在' }]
+      });
+
+      const notes = [
+        ['高能陷阱：右部 M H 虽不是 ε，但 M 和 H 全可空，必须并入 FOLLOW(S) = { #, o }。', '把 →MH 填入第 S 行的 d、b、e、#、o 共 5 格。'],
+        ['右部 a 是终结符，不可空，直接取 FIRST(a) = { a }，不并入 FOLLOW(S)。', 'S 组交集：{ d, b, e, #, o } ∩ { a } = ∅，无冲突。'],
+        ['右部 L S o 的最左是不可空的 L，直接取 FIRST(L S o) = { e }。', '把 →LSo 填入 M[H, e]。'],
+        ['空产生式没有开头终结符，直接取 FOLLOW(H) = { #, f, o }。', 'H 组交集：{ e } ∩ { #, f, o } = ∅，无冲突。'],
+        ['右部 d M L 以终结符 d 开头，不可空，直接取 FIRST(d M L) = { d }。', '把 →dML 填入 M[K, d]。'],
+        ['空产生式直接取 FOLLOW(K) = { e, #, o }。', 'K 组交集：{ d } ∩ { e, #, o } = ∅，无冲突。'],
+        ['右部 e H f 以终结符 e 开头，不可空，取 FIRST(e H f) = { e }。', 'L 只有这一条候选式，无需判交。'],
+        ['高能陷阱：右部是单符号 K，看着不像 ε，但 K 可空，必须并入 FOLLOW(M) = { e, #, o }。', '把 →K 填入第 M 行的 o、d、e、# 共 4 格。'],
+        ['右部 b L M 以终结符 b 开头，不可空，直接取 FIRST(b L M) = { b }。', 'M 组交集：{ d, e, #, o } ∩ { b } = ∅，无冲突。']
+      ];
+
+      for (let pid = 0; pid < 9; pid++) {
+        const p = PRODS[pid];
+        const info = SELECT_INFO[pid];
+        doneSelect.push(pid);
+        snap({
+          act: 'select', sub: '产生式 ' + pid + ') / 共 9 条',
+          title: 'SELECT(' + pid + ') ' + p.lhs + ' → ' + p.rhsText + ') = { ' + info.res.join(', ') + ' }',
+          why: notes[pid][0], tip: notes[pid][1],
+          activeProds: [pid], justFilledPid: pid, added: [], deltas: ['填 ' + info.res.length + ' 格'],
+          kind: 'select-box', pid
+        });
+      }
+
+      snap({
+        act: 'select', sub: '最终结论',
+        title: '判定完成：文法 G 是 LL(1) 文法',
+        why: '4 组同左部产生式的 SELECT 交集全为空集 ∅，预测分析表共填入 20 个表项，无任何多重入口。',
+        tip: '点击右侧任意符号或下方任意已填格子，可随时查看它的来源原因。',
+        activeProds: [], added: [], deltas: ['✓ LL(1)', '20 格零冲突'], kind: 'finale'
+      });
+
+      return frames;
+    }
+
+    const FRAMES = buildFrames();
+
+    // UI State & Renderers
+    const state = { idx: 0, timer: null, speed: 2000, picked: null };
+    const $ = (id) => document.getElementById(id);
+
+    function syncThemeFromStore() {
+      try {
+        const raw = localStorage.getItem('compiler_review_state_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && (parsed.theme === 'dark' || parsed.theme === 'light')) {
+            document.documentElement.setAttribute('data-theme', parsed.theme);
+          }
+        }
+      } catch (e) {}
+      updateThemeBtn();
+    }
+
+    function updateThemeBtn() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      $('themeBtn').textContent = dark ? '切换日间' : '切换夜间';
+    }
+
+    function stopPlay() {
+      if (state.timer) { clearInterval(state.timer); state.timer = null; }
+      $('playBtn').textContent = state.idx >= FRAMES.length - 1 ? '↻ 重新播放' : '▶ 播放动画';
+    }
+
+    function renderNullableGraph(f) {
+      const nul = new Set(f.snap.nullable);
+      const ae = new Set(f.activeEdges || []);
+      const strokeFor = (id, done) => ae.has(id)
+        ? 'stroke="var(--emerald)" stroke-width="3" class="anim-flow"'
+        : (done ? 'stroke="var(--emerald)" stroke-width="2" opacity="0.75"' : 'stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"');
+
+      const nodeSvg = (x, y, name, sub, isNul, isWake, isSolid) => {
+        const fill = isNul ? 'var(--emerald-soft)' : (isSolid ? 'var(--amber-soft)' : 'var(--bg-surface)');
+        const stroke = isNul ? 'var(--emerald)' : (isSolid ? 'var(--amber)' : 'var(--border-strong)');
+        const subFill = isNul ? 'var(--emerald-ink)' : (isSolid ? 'var(--amber)' : 'var(--text-muted)');
+        return '<g>' +
+          (isWake ? '<rect x="' + (x - 44) + '" y="' + (y - 29) + '" width="88" height="58" rx="14" fill="none" stroke="var(--emerald)" stroke-width="2" opacity="0.35"/>' : '') +
+          '<rect x="' + (x - 38) + '" y="' + (y - 23) + '" width="76" height="46" rx="10" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + (isWake ? 3 : 2) + '"' + (isNul ? ' stroke-dasharray="5 3"' : '') + '/>' +
+          '<text x="' + x + '" y="' + (y - 1) + '" text-anchor="middle" fill="var(--text-primary)" font-size="16" font-weight="700" font-family="ui-monospace, monospace">' + name + '</text>' +
+          '<text x="' + x + '" y="' + (y + 15) + '" text-anchor="middle" fill="' + subFill + '" font-size="12">' + sub + '</text>' +
+        '</g>';
+      };
+
+      const dH = nul.has('H'), dK = nul.has('K'), dM = nul.has('M'), dS = nul.has('S');
+      return '<div class="anim-stage">' +
+        '<div class="demo-between">' +
+          '<span class="demo-muted">多米诺可空传播图：虚线绿框为可空，实线黄框为不可空</span>' +
+          '<span class="mono demo-muted">NULLABLE = { ' + (f.snap.nullable.join(', ') || '∅') + ' }</span>' +
+        '</div>' +
+        '<svg viewBox="0 0 600 185" class="demo-svg" role="img" aria-label="可空性三轮传播图">' +
+          '<defs>' +
+            '<marker id="arrOk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--emerald)"/></marker>' +
+            '<marker id="arrMut" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="var(--text-muted)"/></marker>' +
+          '</defs>' +
+          '<text x="58" y="20" text-anchor="middle" fill="var(--text-muted)" font-size="12">源头</text>' +
+          '<text x="195" y="20" text-anchor="middle" fill="var(--text-muted)" font-size="12">第 1 轮</text>' +
+          '<text x="345" y="20" text-anchor="middle" fill="var(--text-muted)" font-size="12">第 2 轮</text>' +
+          '<text x="495" y="20" text-anchor="middle" fill="var(--text-muted)" font-size="12">第 3 轮</text>' +
+          '<circle cx="58" cy="82" r="24" fill="var(--emerald-soft)" stroke="var(--emerald)" stroke-width="2" stroke-dasharray="4 3"/>' +
+          '<text x="58" y="88" text-anchor="middle" fill="var(--emerald-ink)" font-size="18" font-weight="700" font-family="ui-monospace, monospace">ε</text>' +
+          '<path d="M 82 72 L 154 55" fill="none" ' + strokeFor('eps-H', dH) + ' marker-end="url(#' + (dH ? 'arrOk' : 'arrMut') + ')"/>' +
+          '<text x="118" y="54" text-anchor="middle" fill="var(--text-muted)" font-size="12">3)</text>' +
+          '<path d="M 82 92 L 154 109" fill="none" ' + strokeFor('eps-K', dK) + ' marker-end="url(#' + (dK ? 'arrOk' : 'arrMut') + ')"/>' +
+          '<text x="118" y="114" text-anchor="middle" fill="var(--text-muted)" font-size="12">5)</text>' +
+          '<path d="M 233 114 L 304 114" fill="none" ' + strokeFor('K-M', dM) + ' marker-end="url(#' + (dM ? 'arrOk' : 'arrMut') + ')"/>' +
+          '<text x="268" y="106" text-anchor="middle" fill="var(--text-muted)" font-size="12">7) M→K</text>' +
+          '<path d="M 233 52 C 335 42, 400 50, 454 68" fill="none" ' + strokeFor('H-S', dS) + ' marker-end="url(#' + (dS ? 'arrOk' : 'arrMut') + ')"/>' +
+          '<path d="M 383 112 L 454 90" fill="none" ' + strokeFor('M-S', dS) + ' marker-end="url(#' + (dS ? 'arrOk' : 'arrMut') + ')"/>' +
+          '<text x="418" y="116" text-anchor="middle" fill="var(--text-muted)" font-size="12">0) S→MH</text>' +
+          nodeSvg(195, 52, 'H', dH ? '可空 ✓' : '待查', dH, f.wakeNode === 'H', false) +
+          nodeSvg(195, 114, 'K', dK ? '可空 ✓' : '待查', dK, f.wakeNode === 'K', false) +
+          nodeSvg(345, 114, 'M', dM ? '间接可空 ✓' : '待查', dM, f.wakeNode === 'M', false) +
+          nodeSvg(495, 80, 'S', dS ? '间接可空 ✓' : '待查', dS, f.wakeNode === 'S', false) +
+          nodeSvg(495, 152, 'L', '实心不可空', false, false, true) +
+          '<text x="392" y="156" text-anchor="end" fill="var(--text-muted)" font-size="12">6) L → e H f 含终结符 e、f</text>' +
+        '</svg>' +
+      '</div>';
+    }
+
+    function renderStage(f) {
+      const box = $('stageCanvas');
+      if (f.kind === 'intro') {
+        box.innerHTML = '<div class="anim-stage">' +
+          '<div class="demo-row"><span class="demo-muted"><span class="demo-tag is-warn">A</span> 左部非终结符</span><span class="demo-muted"><span class="demo-tag is-primary">α</span> 箭头右边整串即右部</span></div>' +
+          '<div class="demo-intro-grid">' + PRODS.map((p, i) =>
+            '<div class="demo-intro-item anim-chip" style="animation-delay:' + (i * 30) + 'ms">' +
+              '<span class="demo-muted">' + p.id + ')</span>' +
+              '<span class="demo-tag is-warn">' + esc(p.lhs) + '</span>' +
+              '<span class="demo-muted">→</span>' +
+              '<span class="demo-tag is-primary">' + esc(p.rhsText) + '</span>' +
+            '</div>'
+          ).join('') + '</div></div>';
+        return;
+      }
+      if (f.kind === 'nullable-graph') { box.innerHTML = renderNullableGraph(f); return; }
+      if (f.kind === 'first-sweep') {
+        box.innerHTML = '<div class="anim-stage"><span class="demo-muted">视线从最左向右扫描：虚线框穿透 ↷，竖条挡板立刻停下</span>' +
+          f.rows.map((r) => {
+            const p = PRODS[r.pid];
+            const toks = r.tokens.map((t, i) => {
+              const sCls = t.mode === 'stop' ? 'is-primary anim-ring' : (t.mode === 'pass' ? 'is-ok is-dashed' : (t.mode === 'eps' ? 'is-ok is-dashed anim-ring' : 'is-dim'));
+              const lCls = t.mode === 'stop' ? 'is-primary' : ((t.mode === 'pass' || t.mode === 'eps') ? 'is-ok' : '');
+              const sep = (t.mode === 'pass' && i < r.tokens.length - 1) ? '<span class="demo-jump">↷</span>' : ((t.mode === 'stop' && i < r.tokens.length - 1) ? '<span class="demo-wall"></span>' : '');
+              return '<div class="demo-tok"><span class="demo-tok__sym ' + sCls + '">' + esc(t.sym) + '</span><span class="demo-tok__lbl ' + lCls + '">' + esc(t.tag) + '</span></div>' + sep;
+            }).join('');
+            const end = (r.allPass && p.rhs.length) ? '<span class="demo-pill is-ok mono anim-chip">↷ 穿到底 → +ε</span>' : '';
+            return '<div class="demo-subbox"><div class="demo-tok-row"><span class="demo-rnum">' + p.id + ')</span><div class="demo-tok"><span class="demo-tok__sym">' + esc(p.lhs) + '</span><span class="demo-tok__lbl">左部</span></div><span class="demo-arrow">→</span>' + toks + end + '</div></div>';
+          }).join('') + '</div>';
+        return;
+      }
+      if (f.kind === 'follow-init') {
+        box.innerHTML = '<div class="anim-stage"><div class="demo-seed"><div class="demo-seed__row"><span class="demo-seed__box is-primary anim-ring">S</span><span class="demo-muted mono">── 句尾紧跟 ──▶</span><span class="demo-seed__box is-warn anim-chip">#</span></div><span class="demo-muted">开始符号 S 的句型为 <strong class="mono">S #</strong>，所以 # ∈ FOLLOW(S)。</span></div></div>';
+        return;
+      }
+      if (f.kind === 'follow-arc') {
+        box.innerHTML = '<div class="anim-stage">' + f.items.map((it) => {
+          const p = PRODS[it.pid];
+          const bMap = new Map(it.beta.map((b) => [b.pos, b]));
+          const rhs = p.rhs.map((sym, i) => {
+            if (i < it.targetPos) return '<div class="demo-tok"><span class="demo-tok__sym is-dim">' + esc(sym) + '</span><span class="demo-tok__lbl">左侧略</span></div>';
+            if (i === it.targetPos) return '<div class="demo-tok"><span class="demo-tok__sym is-primary anim-ring">' + esc(sym) + '</span><span class="demo-tok__lbl is-primary">目标</span></div>';
+            const b = bMap.get(i);
+            if (!b) return '';
+            const pass = b.mode === 'pass';
+            return '<div class="demo-tok"><span class="demo-tok__sym ' + (pass ? 'is-ok is-dashed' : 'is-ok') + '">' + esc(sym) + '</span><span class="demo-tok__lbl is-ok">' + esc(b.tag) + '</span></div>';
+          }).join('');
+          return '<div class="demo-subbox"><div class="demo-tok-row"><span class="demo-rnum">' + p.id + ')</span>' +
+            '<div class="demo-tok"><span class="demo-tok__sym ' + (it.inherit ? 'is-warn' : '') + '">' + esc(p.lhs) + '</span><span class="demo-tok__lbl ' + (it.inherit ? 'is-warn' : '') + '">' + (it.inherit ? '提供 FOLLOW' : '左部') + '</span></div>' +
+            '<span class="demo-arrow">→</span>' + rhs + '</div>' +
+            '<div class="demo-banner ' + (it.inherit ? 'is-warn' : 'is-muted') + '">' + (it.inherit ? '↩ ' : '✕ ') + esc(it.inheritNote) + '</div></div>';
+        }).join('') + '</div>';
+        return;
+      }
+      if (f.kind === 'select-box') {
+        const p = PRODS[f.pid];
+        const info = SELECT_INFO[f.pid];
+        const firstChips = info.rhsFirst.length ? info.rhsFirst.map((s) => '<span class="demo-chip demo-chip--static is-primary">' + esc(s) + '</span>').join('') : '<span class="demo-muted mono">∅</span>';
+        const folChips = info.followLhs.map((s) => '<span class="demo-chip demo-chip--static ' + (info.nullable ? 'is-warn' : 'is-strike') + '">' + esc(s) + '</span>').join('');
+        const resChips = info.res.map((s, i) => '<span style="animation-delay:' + (i * 45) + 'ms" class="demo-chip demo-chip--static is-ok anim-chip">' + esc(s) + '</span>').join('');
+        box.innerHTML = '<div class="anim-stage">' +
+          '<div class="demo-between">' +
+            '<div class="mono"><span class="demo-muted">' + p.id + ') </span><span class="demo-tag is-warn">' + esc(p.lhs) + '</span> → <span class="demo-tag is-primary">' + esc(p.rhsText) + '</span></div>' +
+            '<span class="demo-pill ' + (info.nullable ? 'is-warn' : 'is-muted') + '">' + (info.nullable ? '右部 ' + esc(p.rhsText) + ' 可空' : '右部 ' + esc(p.rhsText) + ' 不可空') + '</span>' +
+          '</div>' +
+          '<div class="demo-sel-eq">' +
+            '<div class="demo-sel-box is-primary"><div class="demo-sel-box__hd">FIRST(' + esc(p.rhsText) + ') − {ε}</div><div class="demo-chips">' + firstChips + '</div></div>' +
+            '<div class="demo-sel-box ' + (info.nullable ? 'is-warn' : 'is-dim') + '"><div class="demo-sel-box__hd">' + (info.nullable ? '∪ FOLLOW(' + esc(p.lhs) + ')' : '✕ 不并入 FOLLOW(' + esc(p.lhs) + ')') + '</div><div class="demo-chips">' + folChips + '</div></div>' +
+            '<div class="demo-sel-box is-ok"><div class="demo-sel-box__hd">= SELECT(' + p.id + ')</div><div class="demo-chips">' + resChips + '</div></div>' +
+          '</div>' +
+          '<span class="demo-muted">↓ 同步写入分析表第 <strong class="mono">' + esc(p.lhs) + '</strong> 行的 <strong class="mono">{ ' + esc(info.res.join(', ')) + ' }</strong> 列：<strong class="mono">→' + esc(p.compact) + '</strong></span>' +
+        '</div>';
+        return;
+      }
+      box.innerHTML = '<div class="anim-stage"><div class="demo-finale">' +
+        '<span class="demo-pill is-ok anim-chip">✓ 验证通过：G 是 LL(1) 文法</span>' +
+        '<div class="demo-stats">' +
+          '<div class="demo-stat"><span>可空非终结符</span><strong>H, K, M, S</strong></div>' +
+          '<div class="demo-stat"><span>产生式总数</span><strong>9 条 (0–8)</strong></div>' +
+          '<div class="demo-stat"><span>同左部交集</span><strong>4 组全为 ∅</strong></div>' +
+          '<div class="demo-stat"><span>分析表已填</span><strong>20 格 · 0 冲突</strong></div>' +
+        '</div>' +
+        '<span class="demo-muted">三大考点：M 与 S 间接可空 · FOLLOW(L) 穿透 S 拿 o 但被 o 挡住不拿 f · SELECT(S→MH) 与 SELECT(M→K) 虽非 ε 仍需并入 FOLLOW</span>' +
+      '</div></div>';
+    }
+
+    function renderInspector() {
+      if (!state.picked) {
+        $('inspectKey').textContent = '';
+        $('inspectText').textContent = '点击上方集合表中的任意符号，或下方预测分析表中的任意已填格子，查看它进入表格的具体原因。';
+        return;
+      }
+      $('inspectKey').textContent = state.picked.label;
+      $('inspectText').textContent = state.picked.text;
+    }
+
+    function updatePickedOutlines() {
+      document.querySelectorAll('[data-chip]').forEach((b) => b.classList.toggle('is-picked', !!(state.picked && state.picked.key === b.dataset.chip)));
+      document.querySelectorAll('[data-cell]').forEach((td) => td.classList.toggle('is-picked', !!(state.picked && state.picked.key === td.dataset.cell)));
+    }
+
+    function renderAll() {
+      const f = FRAMES[state.idx];
+      const total = FRAMES.length;
+      $('frameCounter').textContent = '第 ' + (state.idx + 1) + ' / ' + total + ' 帧';
+      $('frameSlider').max = String(total - 1);
+      $('frameSlider').value = String(state.idx);
+      $('prevBtn').disabled = state.idx <= 0;
+      $('nextBtn').disabled = state.idx >= total - 1;
+      if (!state.timer) $('playBtn').textContent = state.idx >= total - 1 ? '↻ 重新播放' : '▶ 播放动画';
+
+      const ft = $('finalTag');
+      if (f.snap.doneSelect.length === 9) { ft.className = 'demo-pill is-ok'; ft.textContent = '✓ 是 LL(1) 文法'; }
+      else { ft.className = 'demo-pill is-muted'; ft.textContent = '第 ' + (state.idx + 1) + ' / ' + total + ' 帧'; }
+
+      const curAct = ACTS.findIndex((a) => a.id === f.act);
+      $('actBar').innerHTML = ACTS.map((a, i) => {
+        const firstIdx = FRAMES.findIndex((x) => x.act === a.id);
+        const cnt = FRAMES.filter((x) => x.act === a.id).length;
+        const isCur = i === curAct;
+        const isDone = i < curAct || (state.idx === total - 1 && i === ACTS.length - 1);
+        return '<button type="button" data-act="' + firstIdx + '" class="demo-act ' + (isCur ? 'is-cur' : (isDone ? 'is-done' : '')) + '">' +
+          '<span class="demo-act__num">' + (isDone && !isCur ? '✓' : a.num) + '</span>' +
+          '<span class="demo-act__txt"><strong>' + a.name + '</strong><span>' + cnt + ' 帧 · ' + a.sub + '</span></span>' +
+        '</button>';
+      }).join('');
+      $('actBar').querySelectorAll('[data-act]').forEach((b) => { b.onclick = () => { stopPlay(); state.idx = Number(b.dataset.act); renderAll(); }; });
+
+      const tone = {
+        intro: ['第 0 幕 · 展开文法', 'is-muted'],
+        nullable: ['第 1 幕 · 可空集', 'is-ok'],
+        first: ['第 2 幕 · FIRST 集', 'is-primary'],
+        follow: ['第 3 幕 · FOLLOW 集', 'is-warn'],
+        select: ['第 4 幕 · SELECT & 填表', 'is-ok']
+      };
+      const [al, ac] = tone[f.act];
+      $('actBadge').textContent = al;
+      $('actBadge').className = 'demo-pill ' + ac;
+      $('subBadge').textContent = f.sub;
+      $('deltaRow').innerHTML = (f.deltas || []).map((d) => '<span class="demo-pill is-ok mono">' + esc(d) + '</span>').join('');
+      $('frameTitle').textContent = f.title;
+      $('frameWhy').textContent = f.why;
+      $('frameTip').textContent = '提示：' + f.tip;
+
+      renderStage(f);
+
+      const actSet = new Set(f.activeProds || []);
+      const doneSet = new Set(f.snap.doneSelect);
+      $('prodGrid').innerHTML = PRODS.map((p) =>
+        '<button type="button" data-pid="' + p.id + '" class="demo-prod ' + (actSet.has(p.id) ? 'is-active' : '') + '">' +
+          '<span><span class="demo-muted">' + p.id + ')</span> ' + esc(p.lhs + ' → ' + p.rhsText) + '</span>' +
+          (doneSet.has(p.id) ? '<span class="demo-prod__ok">✓</span>' : '') +
+        '</button>'
+      ).join('');
+      $('prodGrid').querySelectorAll('[data-pid]').forEach((b) => {
+        b.onclick = () => {
+          stopPlay();
+          const pid = Number(b.dataset.pid);
+          const idx = FRAMES.findIndex((x) => x.kind === 'select-box' && x.pid === pid);
+          if (idx >= 0) { state.idx = idx; renderAll(); }
+        };
+      });
+
+      const addSet = new Set((f.added || []).map((a) => a.kind + ':' + a.nt + ':' + a.sym));
+      $('setTbody').innerHTML = ROW_ORDER.map((nt) => {
+        const isNul = f.snap.nullable.includes(nt);
+        const nulHtml = isNul
+          ? '<span class="demo-chip demo-chip--static is-ok is-dashed ' + (addSet.has('nullable:' + nt + ':ε') ? 'anim-chip' : '') + '">是</span>'
+          : '<span class="demo-muted">' + (nt === 'L' ? '否(实心)' : '否') + '</span>';
+        const mk = (arr, kind) => arr.length
+          ? arr.map((sym, i) => {
+              const k = kind + ':' + nt + ':' + sym;
+              const isNew = addSet.has(k);
+              const cls = kind === 'first' ? (sym === 'ε' ? 'is-ok is-dashed' : 'is-primary') : (sym === '#' ? 'is-warn' : '');
+              return '<button type="button" data-chip="' + k + '" style="' + (isNew ? 'animation-delay:' + (i * 35) + 'ms' : '') + '" class="demo-chip ' + cls + (isNew ? ' anim-chip' : '') + (state.picked && state.picked.key === k ? ' is-picked' : '') + '">' + esc(sym) + '</button>';
+            }).join('')
+          : '<span class="demo-muted mono">∅</span>';
+        return '<tr><th scope="row" class="mono">' + nt + (nt === 'S' ? '<span class="demo-start">起</span>' : '') + '</th><td>' + nulHtml + '</td><td><div class="demo-chips">' + mk(f.snap.first[nt], 'first') + '</div></td><td><div class="demo-chips">' + mk(f.snap.follow[nt], 'follow') + '</div></td></tr>';
+      }).join('');
+      $('setTbody').querySelectorAll('[data-chip]').forEach((b) => {
+        b.onclick = () => {
+          const k = b.dataset.chip;
+          const [kind, nt, sym] = k.split(':');
+          state.picked = { key: k, label: sym + ' ∈ ' + kind.toUpperCase() + '(' + nt + ')', text: PROVENANCE[k] || '' };
+          renderInspector();
+          updatePickedOutlines();
+        };
+      });
+
+      $('proofList').innerHTML = PROOF_PAIRS.map((pr) => {
+        const rA = doneSet.has(pr.a), rB = doneSet.has(pr.b), both = rA && rB;
+        const sA = rA ? '{ ' + SELECT_INFO[pr.a].res.join(', ') + ' }' : '待算';
+        const sB = rB ? '{ ' + SELECT_INFO[pr.b].res.join(', ') + ' }' : '待算';
+        return '<div class="demo-proof ' + (both ? 'is-ok' : '') + '">' +
+          '<div class="demo-proof__top"><span>' + esc(pr.labelA) + ' ∩ ' + esc(pr.labelB) + '</span><span class="' + (both ? 'demo-proof__res' : 'demo-muted') + '">' + (both ? '= ∅ ✓' : '…') + '</span></div>' +
+          '<div class="demo-proof__sets">' + esc(sA + ' ∩ ' + sB) + '</div>' +
+        '</div>';
+      }).join('');
+
+      const grid = {};
+      for (const r of ROW_ORDER) grid[r] = {};
+      let filled = 0;
+      for (const pid of f.snap.doneSelect) {
+        for (const c of SELECT_INFO[pid].res) { grid[PRODS[pid].lhs][c] = pid; filled++; }
+      }
+      $('fillCount').textContent = '已填 ' + filled + ' / 20 格 · 0 冲突';
+      $('ll1Table').innerHTML = '<thead><tr><th scope="col">M[A, a]</th>' + COL_ORDER.map((c) => '<th scope="col">' + esc(c) + '</th>').join('') + '</tr></thead><tbody>' +
+        ROW_ORDER.map((r) => '<tr><th scope="row">' + r + '</th>' + COL_ORDER.map((c) => {
+          const pid = grid[r][c];
+          if (pid === undefined) return '<td class="is-empty">·</td>';
+          const p = PRODS[pid];
+          const key = 'cell:' + r + ':' + c;
+          const fresh = f.justFilledPid === pid;
+          return '<td data-cell="' + key + '" data-pid="' + pid + '" class="' + (fresh ? 'is-fresh anim-cell' : 'is-filled') + (state.picked && state.picked.key === key ? ' is-picked' : '') + '">→' + esc(p.compact) + '</td>';
+        }).join('') + '</tr>').join('') + '</tbody>';
+      $('ll1Table').querySelectorAll('[data-cell]').forEach((td) => {
+        td.onclick = () => {
+          const pid = Number(td.dataset.pid);
+          const p = PRODS[pid];
+          const info = SELECT_INFO[pid];
+          const [, r, c] = td.dataset.cell.split(':');
+          state.picked = {
+            key: td.dataset.cell,
+            label: 'M[' + r + ', ' + c + '] = ' + p.id + ') ' + p.lhs + ' → ' + p.compact,
+            text: info.rhsFirst.includes(c)
+              ? '因为 ' + c + ' ∈ FIRST(' + p.rhsText + ')，所以 ' + c + ' ∈ SELECT(' + p.id + ')。'
+              : '因为右部 ' + p.rhsText + ' 可空，且 ' + c + ' ∈ FOLLOW(' + p.lhs + ')，所以 ' + c + ' ∈ SELECT(' + p.id + ')。'
+          };
+          renderInspector();
+          updatePickedOutlines();
+        };
+      });
+
+      renderInspector();
+    }
+
+    $('themeBtn').onclick = () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      updateThemeBtn();
+    };
+    $('resetBtn').onclick = () => { stopPlay(); state.idx = 0; renderAll(); };
+    $('prevBtn').onclick = () => { stopPlay(); if (state.idx > 0) { state.idx--; renderAll(); } };
+    $('nextBtn').onclick = () => { stopPlay(); if (state.idx < FRAMES.length - 1) { state.idx++; renderAll(); } };
+    $('endBtn').onclick = () => { stopPlay(); state.idx = FRAMES.length - 1; renderAll(); };
+    $('playBtn').onclick = () => {
+      if (state.timer) { stopPlay(); return; }
+      if (state.idx >= FRAMES.length - 1) { state.idx = 0; renderAll(); }
+      state.timer = setInterval(() => {
+        if (state.idx < FRAMES.length - 1) { state.idx++; renderAll(); }
+        else stopPlay();
+      }, state.speed);
+      $('playBtn').textContent = '⏸ 暂停';
+    };
+    $('speedSel').onchange = (e) => {
+      state.speed = Number(e.target.value);
+      if (state.timer) { stopPlay(); $('playBtn').click(); }
+    };
+    $('frameSlider').oninput = (e) => { stopPlay(); state.idx = Number(e.target.value); renderAll(); };
+    window.addEventListener('keydown', (e) => {
+      const tag = e.target && e.target.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); $('nextBtn').click(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); $('prevBtn').click(); }
+      else if (e.key === ' ') { e.preventDefault(); $('playBtn').click(); }
+    });
+
+    syncThemeFromStore();
+    renderAll();
+  </script>
+</body>
+</html>

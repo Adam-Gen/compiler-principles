@@ -2031,6 +2031,7 @@
           ${verdictHtml}
           ${!objQuestion ? `<div class="analysis-box"><h4 class="analysis-box__title">标准答案</h4><div class="md-content">${MD.renderMarkdown(q.answer)}</div></div>` : ''}
           ${window.questionTraceMarkup(q.id)}
+          ${q.id === 'q-ch05-025' ? '<a class="demo-link-card" href="assets/lesson/q-ch05-025-demo.html" target="_blank" rel="noopener"><span class="demo-link-card__body"><strong>29 帧逐步动画演示</strong><small>可空多米诺 SVG · FIRST / FOLLOW 穿透 · 同步落格 LL(1) 表</small></span><span class="demo-link-card__cta">打开演示 →</span></a>' : ''}
           <div class="analysis-box"><h4 class="analysis-box__title">解析</h4><div class="md-content">${MD.renderMarkdown(q.analysis)}</div></div>
           ${renderKpLinks(q)}
         </div>
