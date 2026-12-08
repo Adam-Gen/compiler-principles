@@ -129,7 +129,7 @@
     return { ...session, queue, answers, index: currentId ? queue.indexOf(currentId) : Math.max(0, queue.length - 1) };
   }
 
-  const MIXED_MODES = new Set(['focus', 'wrong', 'favorites', 'single', 'search']);
+  const MIXED_MODES = new Set(['focus', 'guide', 'wrong', 'favorites', 'single', 'search']);
   const isPlainObject = (v) => Boolean(v) && typeof v === 'object' && !Array.isArray(v);
   const isBigQuestion = (q) => q.type === '计算与构造题' || q.type === '简答题';
   const uniqueStrings = (v) => (Array.isArray(v) ? [...new Set(v.filter((x) => typeof x === 'string'))] : []);
@@ -1166,7 +1166,13 @@
     appRoot.querySelectorAll('[data-open-q]').forEach((btn) => {
       btn.onclick = () => {
         const qid = btn.dataset.openQ;
-        if (QUESTION_MAP.has(qid)) startPracticeSession('原题速查 · ' + qid, 'study', [qid], true, btn);
+        if (!QUESTION_MAP.has(qid)) return;
+        const sec = btn.closest('.guide-sec');
+        const drill = sec && sec.querySelector('[data-drill-qs]');
+        const secIds = drill ? drill.dataset.drillQs.split(',').filter((id) => QUESTION_MAP.has(id)) : [];
+        const queue = secIds.includes(qid) ? secIds : [qid];
+        const title = secIds.includes(qid) ? (drill.dataset.drillTitle || '专题速练') : ('原题速查 · ' + qid);
+        startPracticeSession(title, 'guide', queue, false, btn, '', qid);
       };
     });
 
@@ -1631,11 +1637,19 @@
 
   function captureLearningPosition(trigger) {
     if (!trigger) return null;
+    const guide = trigger.closest?.('.guide-card');
+    const sec = trigger.closest?.('.guide-sec');
+    let selector = '';
+    if (trigger.id) selector = '#' + trigger.id;
+    else if (trigger.dataset.openQ) selector = (sec ? `#${sec.id} ` : '') + `[data-open-q="${trigger.dataset.openQ}"]`;
+    else if (trigger.dataset.drillQs) selector = (sec ? `#${sec.id} ` : guide ? `#${guide.id} ` : '') + '[data-drill-qs]';
+    else if (trigger.dataset.startQuiz) selector = `[data-start-quiz="${trigger.dataset.startQuiz}"]`;
     return {
       chapterId: ui.knowledgeChapterId,
       filter: ui.knowledgeFilter,
+      guideId: guide ? guide.id : '',
       scrollY: window.scrollY,
-      selector: trigger.id ? '#' + trigger.id : `[data-start-quiz="${trigger.dataset.startQuiz}"]`
+      selector
     };
   }
 
@@ -1656,16 +1670,20 @@
     store.lastChapterId = position.chapterId;
     saveState();
     setView('knowledge');
+    if (position.guideId) {
+      const guideEl = document.getElementById(position.guideId);
+      if (guideEl) guideEl.open = true;
+    }
     window.scrollTo({ top: position.scrollY, behavior: 'instant' });
-    appRoot.querySelector(position.selector)?.focus({ preventScroll: true });
+    if (position.selector) appRoot.querySelector(position.selector)?.focus({ preventScroll: true });
   }
 
-  function startPracticeSession(title, mode, questionIds, studyMode, trigger, quizKey) {
+  function startPracticeSession(title, mode, questionIds, studyMode, trigger, quizKey, startId) {
     const allowMixed = MIXED_MODES.has(mode);
     const validIds = questionIds.filter((id) => QUESTION_MAP.has(id) && (allowMixed || isAiId(id) === (mode === 'ai-bank')));
     if (!validIds.length) { showToast('当前条件下暂无题目'); return; }
     let initialAnswers = {};
-    let initialIndex = 0;
+    let initialIndex = startId ? Math.max(0, validIds.indexOf(startId)) : 0;
     if (mode === 'quiz' && quizKey) {
       const saved = store.quizSessions[quizKey]
         || (store.lastPractice && store.lastPractice.mode === 'quiz' && store.lastPractice.title === title ? store.lastPractice : null);
@@ -1965,7 +1983,7 @@
     subNav.classList.remove('is-hidden');
     subNavInner.innerHTML = `
       <div class="sub-bar__left">
-        <button class="btn btn--ghost btn--sm" id="exitPracticeBtn" type="button">${ICON.arrowLeft} ${p.learningPosition ? '返回学习' : '返回'}</button>
+        <button class="btn btn--ghost btn--sm" id="exitPracticeBtn" type="button">${ICON.arrowLeft} ${p.learningPosition?.guideId ? '返回手册' : p.learningPosition ? '返回学习' : '返回'}</button>
         <span class="sub-bar__title">${isQuiz ? '随堂测 · ' : ''}${MD.escapeHtml(p.title)}</span>
         <span class="meta-label mono">${p.index + 1} / ${p.queue.length}</span>
       </div>
@@ -2767,6 +2785,10 @@
   function renderStudyGuide(chapterId) {
     const g = window.STUDY_GUIDES && window.STUDY_GUIDES[chapterId];
     if (!g) return '';
+    const allGuideQIds = [...new Set(g.sections.flatMap((s) => (s.questionIds || []).filter((id) => QUESTION_MAP.has(id))))];
+    const drillAllBtn = allGuideQIds.length
+      ? `<button type="button" class="btn btn--primary btn--sm" id="${MD.escapeHtml(g.id)}-drill-all" data-drill-qs="${MD.escapeHtml(allGuideQIds.join(','))}" data-drill-title="${MD.escapeHtml(g.title + ' · 全套连刷')}">连刷全部 (${allGuideQIds.length})</button>`
+      : '';
     const navHtml = g.sections.map((s) =>
       `<button type="button" class="guide-nav__pill" data-guide-sec="${MD.escapeHtml(g.id + '-' + s.key)}">${MD.escapeHtml(s.tab)}</button>`
     ).join('');
@@ -2782,7 +2804,7 @@
           ).join('')}</div>`
         : '';
       const qChipsHtml = qIds.length
-        ? `<div class="guide-qchips">${qIds.map((id) => `<button type="button" class="guide-qchip" data-open-q="${MD.escapeHtml(id)}" title="查看原题与解析">${MD.escapeHtml(id.replace(/^q-/, ''))}</button>`).join('')}</div>`
+        ? `<div class="guide-qchips">${qIds.map((id) => `<button type="button" class="guide-qchip" data-open-q="${MD.escapeHtml(id)}" title="从本题开始连续刷本组">${MD.escapeHtml(id.replace(/^q-/, ''))}</button>`).join('')}</div>`
         : '';
       const drillBtn = qIds.length
         ? `<button type="button" class="btn btn--ghost btn--sm" data-drill-qs="${MD.escapeHtml(qIds.join(','))}" data-drill-title="${MD.escapeHtml(s.title)}">${MD.escapeHtml(s.drillLabel || ('练这组 (' + qIds.length + ')'))}</button>`
@@ -2812,7 +2834,10 @@
         </summary>
         <div class="guide-card__body">
           ${g.excludedNote ? `<div class="guide-card__note">${MD.escapeHtml(g.excludedNote)}</div>` : ''}
-          <nav class="guide-nav" aria-label="手册目录">${navHtml}</nav>
+          <div class="row-between">
+            <nav class="guide-nav" aria-label="手册目录">${navHtml}</nav>
+            ${drillAllBtn}
+          </div>
           ${secsHtml}
         </div>
       </details>
