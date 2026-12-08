@@ -26,6 +26,7 @@ for (const rel of [
   'assets/katex/katex.min.js',
   'markdown.js',
   'data/bundle.js',
+  'assets/lesson/study-guides.js',
   'assets/lesson/first-follow-lab.js',
   'assets/lesson/lesson.js',
   'assets/lesson/question-trace.js'
@@ -190,6 +191,23 @@ dProds.forEach((_, i) => {
   demoCells += dSel[i].res.length;
 });
 assert.equal(demoCells, 20, 'expected 20 filled cells in q-ch05-025-demo.html');
+
+// 6d. study-guides.js KaTeX + question ID reference checks
+const GUIDES = sandbox.STUDY_GUIDES;
+assert.ok(GUIDES && GUIDES.ch05 && GUIDES.ch06, 'missing ch05/ch06 study guides');
+for (const [chId, g] of Object.entries(GUIDES)) {
+  assert.ok(g.sections.length >= 5, `${chId} guide too short`);
+  for (const sec of g.sections) {
+    checkField(`guide.${chId}.${sec.key}`, sec.md);
+    for (const qid of sec.questionIds || []) {
+      assert.ok(qMap.has(qid), `guide.${chId}.${sec.key} references missing question: ${qid}`);
+    }
+    for (const lk of sec.links || []) {
+      if (lk.href) assert.ok(fs.existsSync(path.join(WEB, lk.href)), `missing guide link: ${lk.href}`);
+    }
+  }
+}
+assert.equal(katexErrorCount, 0, `expected 0 KaTeX errors including study guides, got ${katexErrorCount}`);
 
 // 7. Exam-focus exclusions & unit coverage sanity check against app.js
 const appSrc = fs.readFileSync(path.join(WEB, 'app.js'), 'utf8');

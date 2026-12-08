@@ -867,6 +867,8 @@
             <div class="home-directory__links">
               <button class="text-link" id="homeFirstFollowLab" type="button">FIRST/FOLLOW/SELECT 推导 ${ICON.arrowRight}</button>
               <button class="text-link" id="homeSyntaxLesson" type="button">例 5.17 语法分析全过程 ${ICON.arrowRight}</button>
+              <button class="text-link" id="homeGuideCh05" type="button">第5章题型手册 ${ICON.arrowRight}</button>
+              <button class="text-link" id="homeGuideCh06" type="button">SDD 焚决 ${ICON.arrowRight}</button>
             </div>
           </header>
           <div class="directory-grid">${directory}</div>
@@ -926,6 +928,8 @@
 
     document.getElementById('homeFirstFollowLab').onclick = openFirstFollowLab;
     document.getElementById('homeSyntaxLesson').onclick = openSyntaxLesson;
+    document.getElementById('homeGuideCh05').onclick = () => openStudyGuide('ch05');
+    document.getElementById('homeGuideCh06').onclick = () => openStudyGuide('ch06');
     document.getElementById('homeEnterStudyBtn').onclick = () => setView('knowledge');
     document.getElementById('homeEnterFocusBtn').onclick = () => { ui.practice = null; setView('focus'); };
     const homeResumeBtn = document.getElementById('homeResumeBtn');
@@ -1008,6 +1012,15 @@
 
         if (isCurrent && (c.keyPoints || []).length) {
           sidebarGroupsHtml += '<div class="kp-toc">';
+          const chGuide = window.STUDY_GUIDES && window.STUDY_GUIDES[c.id];
+          if (chGuide) {
+            sidebarGroupsHtml += `
+              <button class="kp-toc__item kp-toc__item--lab" data-open-guide="${MD.escapeHtml(chGuide.id)}" type="button">
+                <span class="kp-toc__dot" aria-hidden="true"></span>
+                <span>${MD.escapeHtml(chGuide.tocLabel)}</span>
+              </button>
+            `;
+          }
           if (c.id === 'ch05') {
             sidebarGroupsHtml += `
               <button class="kp-toc__item kp-toc__item--lab" data-scroll-el="first-follow-lab" type="button">
@@ -1084,6 +1097,7 @@
               </div>
             </section>
 
+            ${renderStudyGuide(ch.id)}
             ${ch.id === 'ch05' ? '<first-follow-lab id="first-follow-lab"></first-follow-lab><syntax-lesson id="syntax-lesson"></syntax-lesson>' : ''}
             ${filteredKps.length
               ? filteredKps.map((kp) => renderKeyPointArticle(kp, false)).join('')
@@ -1116,6 +1130,37 @@
         saveState();
         renderKnowledge();
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+    });
+
+    appRoot.querySelectorAll('[data-open-guide]').forEach((btn) => {
+      btn.onclick = () => {
+        const el = document.getElementById(btn.dataset.openGuide);
+        if (el) {
+          el.open = true;
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+    });
+
+    appRoot.querySelectorAll('[data-guide-sec]').forEach((btn) => {
+      btn.onclick = () => {
+        const el = document.getElementById(btn.dataset.guideSec);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
+    });
+
+    appRoot.querySelectorAll('[data-open-q]').forEach((btn) => {
+      btn.onclick = () => {
+        const qid = btn.dataset.openQ;
+        if (QUESTION_MAP.has(qid)) startPracticeSession('原题速查 · ' + qid, 'study', [qid], true, btn);
+      };
+    });
+
+    appRoot.querySelectorAll('[data-drill-qs]').forEach((btn) => {
+      btn.onclick = () => {
+        const ids = btn.dataset.drillQs.split(',').filter((id) => QUESTION_MAP.has(id));
+        if (ids.length) startPracticeSession(btn.dataset.drillTitle || '专题速练', 'guide', ids, false, btn);
       };
     });
 
@@ -2703,15 +2748,85 @@
     }
   });
 
+  function renderStudyGuide(chapterId) {
+    const g = window.STUDY_GUIDES && window.STUDY_GUIDES[chapterId];
+    if (!g) return '';
+    const navHtml = g.sections.map((s) =>
+      `<button type="button" class="guide-nav__pill" data-guide-sec="${MD.escapeHtml(g.id + '-' + s.key)}">${MD.escapeHtml(s.tab)}</button>`
+    ).join('');
+    const secsHtml = g.sections.map((s) => {
+      const qIds = (s.questionIds || []).filter((id) => QUESTION_MAP.has(id));
+      const flowHtml = (s.flow && s.flow.length)
+        ? `<div class="guide-flow">${s.flow.map((item, i) => `<span class="guide-flow__node">${MD.escapeHtml(item)}</span>${i < s.flow.length - 1 ? '<span class="guide-flow__arr" aria-hidden="true">→</span>' : ''}`).join('')}</div>`
+        : '';
+      const linksHtml = (s.links && s.links.length)
+        ? `<div class="guide-links">${s.links.map((lk) => lk.href
+            ? `<a class="btn btn--secondary btn--sm" href="${MD.escapeHtml(lk.href)}" target="_blank" rel="noopener">${MD.escapeHtml(lk.label)}</a>`
+            : `<button class="btn btn--secondary btn--sm" type="button" data-scroll-el="${MD.escapeHtml(lk.scrollEl)}">${MD.escapeHtml(lk.label)}</button>`
+          ).join('')}</div>`
+        : '';
+      const qChipsHtml = qIds.length
+        ? `<div class="guide-qchips">${qIds.map((id) => `<button type="button" class="guide-qchip" data-open-q="${MD.escapeHtml(id)}" title="查看原题与解析">${MD.escapeHtml(id.replace(/^q-/, ''))}</button>`).join('')}</div>`
+        : '';
+      const drillBtn = qIds.length
+        ? `<button type="button" class="btn btn--ghost btn--sm" data-drill-qs="${MD.escapeHtml(qIds.join(','))}" data-drill-title="${MD.escapeHtml(s.title)}">${MD.escapeHtml(s.drillLabel || ('练这组 (' + qIds.length + ')'))}</button>`
+        : '';
+      return `
+        <section class="guide-sec" id="${MD.escapeHtml(g.id + '-' + s.key)}">
+          <div class="guide-sec__head">
+            <h3>${MD.escapeHtml(s.title)}</h3>
+            ${drillBtn}
+          </div>
+          ${flowHtml}
+          <div class="md-content">${MD.renderMarkdown(s.md)}</div>
+          ${linksHtml}
+          ${qChipsHtml}
+        </section>
+      `;
+    }).join('');
+    return `
+      <details class="guide-card" id="${MD.escapeHtml(g.id)}">
+        <summary class="guide-card__sum">
+          <div class="guide-card__meta">
+            <span class="guide-card__eyebrow">${MD.escapeHtml(g.eyebrow)}</span>
+            <h2 class="guide-card__title">${MD.escapeHtml(g.title)}</h2>
+            <p class="guide-card__desc">${MD.escapeHtml(g.summary)}</p>
+          </div>
+          <span class="guide-card__toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="guide-card__body">
+          ${g.excludedNote ? `<div class="guide-card__note">${MD.escapeHtml(g.excludedNote)}</div>` : ''}
+          <nav class="guide-nav" aria-label="手册目录">${navHtml}</nav>
+          ${secsHtml}
+        </div>
+      </details>
+    `;
+  }
+
   function openCh05Tool(id) {
     ui.knowledgeChapterId = 'ch05';
     setView('knowledge');
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ block: 'start' });
   }
+  function openStudyGuide(chId) {
+    ui.knowledgeChapterId = chId;
+    setView('knowledge');
+    const el = document.getElementById('guide-' + chId);
+    if (el) {
+      el.open = true;
+      el.scrollIntoView({ block: 'start' });
+    }
+  }
   function openFirstFollowLab() { openCh05Tool('first-follow-lab'); }
   function openSyntaxLesson() { openCh05Tool('syntax-lesson'); }
-  if (location.hash === '#first-follow-lab') openFirstFollowLab();
-  else if (location.hash === '#syntax-lesson') openSyntaxLesson();
-  else render();
+  function applyHashRoute() {
+    if (location.hash === '#first-follow-lab') { openFirstFollowLab(); return true; }
+    if (location.hash === '#syntax-lesson') { openSyntaxLesson(); return true; }
+    if (location.hash === '#guide-ch05') { openStudyGuide('ch05'); return true; }
+    if (location.hash === '#guide-ch06') { openStudyGuide('ch06'); return true; }
+    return false;
+  }
+  window.addEventListener('hashchange', applyHashRoute);
+  if (!applyHashRoute()) render();
 })();
